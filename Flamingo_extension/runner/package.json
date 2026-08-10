@@ -1,0 +1,35 @@
+{
+  "name": "voltus-cdp-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CDP runner — the developer tool for onboarding portals (design doc §9.2)",
+  "scripts": {
+    "capture": "tsx src/capture.ts",
+    "model": "tsx src/capture-model.ts",
+    "learn": "tsx src/learn.ts",
+    "learn2": "tsx src/learn2.ts",
+    "dryrun": "tsx src/dry-run.ts",
+    "ratify": "tsx src/ratify.ts",
+    "inspect": "tsx src/inspect.ts",
+    "check:cdp": "tsx src/mock-cdp-check.ts",
+    "check:mock": "tsx src/mock-check.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "trace": "tsx src/trace.ts",
+    "probe": "tsx src/probe-widgets.ts",
+    "explore2": "tsx src/explore2.ts",
+    "sap-recon": "tsx src/sap-recon.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.1",
+    "playwright-core": "^1.61.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "jsdom": "^27.4.0",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

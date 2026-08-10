@@ -1,0 +1,185 @@
+{
+  "id": "hrms-voltusfreight-com__ok__1786107257644",
+  "portalId": "hrms-voltusfreight-com",
+  "formId": "ok",
+  "formName": "Create Account Group",
+  "status": "ratified",
+  "createdAt": "2026-08-07T12:54:17.644Z",
+  "draft": {
+    "portalId": "hrms-voltusfreight-com",
+    "entryUrl": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=a7388aa2-ae8a-4223-b250-08b9d8617904",
+    "readySelector": "getByRole:heading[name=\"Create Account Group\"]",
+    "steps": [
+      {
+        "id": "elements-of-financial-statement",
+        "bindsTo": "elements-of-financial-statement",
+        "locator": {
+          "primary": "getByLabel:Elements of Financial Statement",
+          "fallbacks": [
+            "input[placeholder=\"Select elements of financial statement\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-group-code",
+        "bindsTo": "account-group-code",
+        "locator": {
+          "primary": "getByLabel:Account Group Code *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., AG-001\"]",
+            "#account_group_code",
+            "input[name=\"account_group_code\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-group-name",
+        "bindsTo": "account-group-name",
+        "locator": {
+          "primary": "getByLabel:Account Group Name *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Cash and Bank\"]",
+            "#account_group_name",
+            "input[name=\"account_group_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Account Group",
+      "url": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=a7388aa2-ae8a-4223-b250-08b9d8617904"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Elements of Financial Statement",
+        "label": "Elements of Financial Statement",
+        "placeholder": "Select elements of financial statement",
+        "readonly": true,
+        "section": "Create Account Group",
+        "locator": "getByLabel:Elements of Financial Statement",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select elements of financial statement\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Group Code *",
+        "label": "Account Group Code",
+        "placeholder": "e.g., AG-001",
+        "section": "Create Account Group",
+        "domId": "account_group_code",
+        "nameAttr": "account_group_code",
+        "locator": "getByLabel:Account Group Code *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., AG-001\"]",
+          "#account_group_code",
+          "input[name=\"account_group_code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Group Name *",
+        "label": "Account Group Name",
+        "placeholder": "e.g., Cash and Bank",
+        "section": "Create Account Group",
+        "domId": "account_group_name",
+        "nameAttr": "account_group_name",
+        "locator": "getByLabel:Account Group Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Cash and Bank\"]",
+          "#account_group_name",
+          "input[name=\"account_group_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 3,
+    "reachableControls": 3,
+    "mappedColumns": 3,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "hrms-voltusfreight-com/ok",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 0,
+    "total": 3,
+    "steps": [
+      {
+        "id": "elements-of-financial-statement",
+        "action": "fill",
+        "ok": false,
+        "note": "typed but read-back did not match"
+      },
+      {
+        "id": "account-group-code",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "account-group-name",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      }
+    ],
+    "source": "ai"
+  },
+  "ratifiedAt": "2026-08-07T12:54:26.029Z",
+  "ratifiedVersion": 1
+}

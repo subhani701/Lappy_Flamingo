@@ -1,0 +1,429 @@
+{
+  "id": "hrms-voltusfreight-com__ar__1786107392370",
+  "portalId": "hrms-voltusfreight-com",
+  "formId": "ar",
+  "formName": "Account Sub Groups",
+  "status": "proposed",
+  "createdAt": "2026-08-07T12:56:32.370Z",
+  "draft": {
+    "portalId": "hrms-voltusfreight-com",
+    "entryUrl": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5d4d5365-9b32-432d-b744-13f52a2c3e2a",
+    "readySelector": "getByRole:heading[name=\"Account Sub Groups\"]",
+    "steps": [
+      {
+        "id": "options",
+        "bindsTo": "options",
+        "locator": {
+          "primary": "getByLabel:options",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "chart-of-accounts-1",
+        "bindsTo": "chart-of-accounts-1",
+        "locator": {
+          "primary": "getByLabel:Chart Of Accounts",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "search-1",
+        "bindsTo": "search-1",
+        "locator": {
+          "primary": "input[placeholder=\"Search...\"]",
+          "fallbacks": [
+            "getByLabel:Search..."
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "account-sub-groups",
+        "bindsTo": "account-sub-groups",
+        "locator": {
+          "primary": "getByLabel:Account Sub Groups",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "show",
+        "bindsTo": "show",
+        "locator": {
+          "primary": "getByLabel:Show",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Submit\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "",
+      "heading": "Account Sub Groups",
+      "url": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5d4d5365-9b32-432d-b744-13f52a2c3e2a"
+    },
+    "controls": [
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "options",
+        "options": [
+          "Home",
+          "SS",
+          "Masters"
+        ],
+        "composite": "button-group",
+        "locator": "getByLabel:options",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Chart Of Accounts 1",
+        "label": "Chart Of Accounts",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r1p:",
+        "locator": "getByLabel:Chart Of Accounts",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Chart Of Accounts 2",
+        "label": "Chart Of Accounts",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r1t:",
+        "locator": "getByLabel:Chart Of Accounts",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Chart Of Accounts 3",
+        "label": "Chart Of Accounts",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r2i:",
+        "locator": "getByLabel:Chart Of Accounts",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Search... 1",
+        "placeholder": "Search...",
+        "locator": "input[placeholder=\"Search...\"]",
+        "locatorFallbacks": [
+          "getByLabel:Search..."
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Account Sub Groups",
+        "label": "Account Sub Groups",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r5b:",
+        "section": "Account Sub Groups",
+        "locator": "getByLabel:Account Sub Groups",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Search... 2",
+        "placeholder": "Search...",
+        "section": "Account Sub Groups",
+        "locator": "input[placeholder=\"Search...\"]",
+        "locatorFallbacks": [
+          "getByLabel:Search..."
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Export",
+        "ariaHasPopup": "menu",
+        "section": "Account Sub Groups",
+        "domId": "radix-:r5d:",
+        "locator": "getByLabel:Export",
+        "locatorFallbacks": [
+          "[id=\"radix-:r5d:\"]"
+        ],
+        "widgetClass": "unknown",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": false,
+          "note": "unclassified control"
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Show",
+        "label": "Show",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r5j:",
+        "section": "Account Sub Groups",
+        "locator": "getByLabel:Show",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c9"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 8,
+    "reachableControls": 9,
+    "mappedColumns": 3,
+    "pending": [],
+    "unmatched": [
+      {
+        "column": "Export",
+        "reason": "unknown not yet drivable"
+      }
+    ],
+    "unmappedControls": [
+      {
+        "id": "c8",
+        "name": "Export",
+        "widgetClass": "unknown"
+      }
+    ],
+    "locatorIssues": [
+      {
+        "stepId": "chart-of-accounts-1",
+        "column": "chart-of-accounts-1",
+        "primary": "getByLabel:Chart Of Accounts",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "chart-of-accounts-2",
+        "column": "chart-of-accounts-2",
+        "primary": "getByLabel:Chart Of Accounts",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "chart-of-accounts-3",
+        "column": "chart-of-accounts-3",
+        "primary": "getByLabel:Chart Of Accounts",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "search-1",
+        "column": "search-1",
+        "primary": "input[placeholder=\"Search...\"]",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "search-2",
+        "column": "search-2",
+        "primary": "input[placeholder=\"Search...\"]",
+        "reason": "duplicate locator"
+      }
+    ],
+    "coveragePct": 0.375,
+    "threshold": 0.95,
+    "passed": false,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "hrms-voltusfreight-com/ar",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 0,
+    "total": 5,
+    "steps": [
+      {
+        "id": "options",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "no option matched the value"
+      },
+      {
+        "id": "chart-of-accounts-1",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "search-1",
+        "action": "combobox",
+        "ok": false,
+        "note": "no matching option appeared"
+      },
+      {
+        "id": "account-sub-groups",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "show",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      }
+    ],
+    "source": "ai"
+  }
+}

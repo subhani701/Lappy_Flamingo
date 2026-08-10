@@ -1,0 +1,509 @@
+{
+  "id": "voltus-cloudalm-us10-alm-cloud-sap__rtj__1786352953319-35720d",
+  "portalId": "voltus-cloudalm-us10-alm-cloud-sap",
+  "formId": "rtj",
+  "formName": "New Test Case",
+  "status": "proposed",
+  "createdAt": "2026-08-10T09:09:13.319Z",
+  "draft": {
+    "portalId": "voltus-cloudalm-us10-alm-cloud-sap",
+    "entryUrl": "https://voltus-cloudalm.us10.alm.cloud.sap/launchpad#test-displayTestCaseList?sap-ui-app-id-hint=com.sap.calm.imp.tm.preparation&/mid/create/MidColumnFullScreen",
+    "readySelector": "getByRole:heading[name=\"New Test Case\"]",
+    "steps": [
+      {
+        "id": "manual",
+        "bindsTo": "manual",
+        "locator": {
+          "primary": "getByLabel:Manual",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "type-1",
+        "bindsTo": "type-1",
+        "locator": {
+          "primary": "getByLabelNth:Type|1",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectTCType-hiddenSelect"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "type-2",
+        "bindsTo": "type-2",
+        "locator": {
+          "primary": "getByLabelNth:Type|2",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectTCType-hiddenInput"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "title",
+        "bindsTo": "title",
+        "locator": {
+          "primary": "getByLabel:Title",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputMTCTitle-inner"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "project-1",
+        "bindsTo": "project-1",
+        "locator": {
+          "primary": "getByLabelNth:Project|1",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectProjectTestCaseCreate-hiddenSelect"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "project-2",
+        "bindsTo": "project-2",
+        "locator": {
+          "primary": "getByLabelNth:Project|2",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectProjectTestCaseCreate-hiddenInput"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "scope",
+        "bindsTo": "scope",
+        "locator": {
+          "primary": "getByLabel:Scope",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputScope-inner"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "solution-process",
+        "bindsTo": "solution-process",
+        "locator": {
+          "primary": "getByLabel:Solution Process",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputPMScenarioImplementation-inner"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "solution-process-flow-diagram",
+        "bindsTo": "solution-process-flow-diagram",
+        "locator": {
+          "primary": "getByLabel:Solution Process Flow Diagram",
+          "fallbacks": [
+            "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputPMDiagram-inner"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "cancel",
+        "bindsTo": "cancel",
+        "locator": {
+          "primary": "getByLabel:Cancel",
+          "fallbacks": [
+            "#__toolbar4-overflowButtonClone"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Save\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Save",
+      "heading": "New Test Case",
+      "url": "https://voltus-cloudalm.us10.alm.cloud.sap/launchpad#test-displayTestCaseList?sap-ui-app-id-hint=com.sap.calm.imp.tm.preparation&/mid/create/MidColumnFullScreen"
+    },
+    "controls": [
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Manual",
+        "options": [
+          "Automated",
+          "Manual"
+        ],
+        "section": "New Test Case",
+        "composite": "button-group",
+        "locator": "getByLabel:Manual",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "div",
+        "role": "combobox",
+        "accessibleName": "Type 1",
+        "label": "Type",
+        "required": true,
+        "ariaHasPopup": "listbox",
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectTCType-hiddenSelect",
+        "locator": "getByLabelNth:Type|1",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectTCType-hiddenSelect"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Type 2",
+        "label": "Manual",
+        "readonly": true,
+        "value": "M",
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectTCType-hiddenInput",
+        "locator": "getByLabelNth:Type|2",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectTCType-hiddenInput"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Title",
+        "label": "Title",
+        "required": true,
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputMTCTitle-inner",
+        "locator": "getByLabel:Title",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputMTCTitle-inner"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "div",
+        "role": "combobox",
+        "accessibleName": "Project 1",
+        "label": "Project",
+        "disabled": true,
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectProjectTestCaseCreate-hiddenSelect",
+        "locator": "getByLabelNth:Project|1",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectProjectTestCaseCreate-hiddenSelect"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Project 2",
+        "label": "Implementation Project",
+        "disabled": true,
+        "readonly": true,
+        "value": "11111111-1111-1111-1111-111111111111",
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectProjectTestCaseCreate-hiddenInput",
+        "locator": "getByLabelNth:Project|2",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--selectProjectTestCaseCreate-hiddenInput"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "role": "combobox",
+        "accessibleName": "Scope",
+        "label": "Scope",
+        "required": true,
+        "ariaHasPopup": "dialog",
+        "ariaAutocomplete": "both",
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputScope-inner",
+        "locator": "getByLabel:Scope",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputScope-inner"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Solution Process",
+        "label": "Solution Process",
+        "disabled": true,
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputPMScenarioImplementation-inner",
+        "locator": "getByLabel:Solution Process",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputPMScenarioImplementation-inner"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Solution Process Flow Diagram",
+        "label": "Solution Process Flow Diagram",
+        "disabled": true,
+        "section": "New Test Case",
+        "domId": "application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputPMDiagram-inner",
+        "locator": "getByLabel:Solution Process Flow Diagram",
+        "locatorFallbacks": [
+          "#application-test-displayTestCaseList-component---viewPreparationTestCaseCreatedMid--inputPMDiagram-inner"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "button",
+        "accessibleName": "Cancel",
+        "label": "Cancel",
+        "ariaHasPopup": "menu",
+        "ariaPressed": true,
+        "section": "New Test Case",
+        "domId": "__toolbar4-overflowButtonClone",
+        "locator": "getByLabel:Cancel",
+        "locatorFallbacks": [
+          "#__toolbar4-overflowButtonClone"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c10"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 10,
+    "reachableControls": 10,
+    "mappedColumns": 10,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "voltus-cloudalm-us10-alm-cloud-sap/rtj",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 1,
+    "total": 10,
+    "steps": [
+      {
+        "id": "manual",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "no option matched the value"
+      },
+      {
+        "id": "type-1",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "type-2",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "title",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "project-1",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "project-2",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "scope",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "solution-process",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "solution-process-flow-diagram",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "cancel",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": true
+      }
+    ],
+    "source": "ai"
+  }
+}

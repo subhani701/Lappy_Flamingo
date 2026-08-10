@@ -1,0 +1,717 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+  "readySelector": "getByLabel:Additional Package",
+  "steps": [
+    {
+      "id": "additional-package",
+      "bindsTo": "Additional Package",
+      "locator": {
+        "primary": "getByLabel:Additional Package",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "additional-information",
+      "bindsTo": "Additional information",
+      "locator": {
+        "primary": "getByLabel:Additional information",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "category-2",
+      "bindsTo": "Category 2",
+      "locator": {
+        "primary": "getByLabel:Category",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "click",
+        "discovery": "static",
+        "optionContainer": "[class*=\"enquiry-dropdown-portal-enquiry-hs-category\"]",
+        "optionRow": "[class*=\"flex\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "certification",
+      "bindsTo": "Certification",
+      "locator": {
+        "primary": "getByLabel:Certification",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "customs-clearance",
+      "bindsTo": "Customs Clearance",
+      "locator": {
+        "primary": "getByLabel:Customs Clearance",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "destination-city",
+      "bindsTo": "Destination City",
+      "locator": {
+        "primary": "getByLabel:Destination City",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "inspection-services",
+      "bindsTo": "Inspection Services",
+      "locator": {
+        "primary": "getByLabel:Inspection Services",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "insurance",
+      "bindsTo": "Insurance",
+      "locator": {
+        "primary": "getByLabel:Insurance",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "currency",
+      "bindsTo": "Currency",
+      "locator": {
+        "primary": "[class*=\"popover-container-cargoCurrency\"] input",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "click",
+        "discovery": "static",
+        "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "cargo-value",
+      "bindsTo": "Cargo Value *",
+      "locator": {
+        "primary": "getByLabel:Cargo Value *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "lashing",
+      "bindsTo": "Lashing",
+      "locator": {
+        "primary": "getByLabel:Lashing",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "load-type",
+      "bindsTo": "Load Type",
+      "locator": {
+        "primary": "getByLabel:Load Type",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "click",
+        "discovery": "static",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "mode-of-shipment",
+      "bindsTo": "Mode of Shipment",
+      "locator": {
+        "primary": "getByLabel:Mode of Shipment",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "select-by-click"
+    },
+    {
+      "id": "border-charges",
+      "bindsTo": "Border Charges",
+      "locator": {
+        "primary": "getByLabel:Border Charges",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "from",
+      "bindsTo": "From",
+      "locator": {
+        "primary": "getByLabel:From",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "incoterms",
+      "bindsTo": "Incoterms",
+      "locator": {
+        "primary": "getByLabel:Incoterms",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "select-by-click"
+    },
+    {
+      "id": "direction",
+      "bindsTo": "Direction",
+      "locator": {
+        "primary": "getByLabel:Direction",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "select-by-click"
+    },
+    {
+      "id": "enquiry-type",
+      "bindsTo": "Enquiry Type",
+      "locator": {
+        "primary": "getByLabel:Enquiry Type",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "select-by-click"
+    },
+    {
+      "id": "enquiry-type-select-multiple",
+      "bindsTo": "Enquiry Type *(select multiple)",
+      "locator": {
+        "primary": "getByLabel:Enquiry Type *(select multiple)",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "select-by-click"
+    },
+    {
+      "id": "origin-city",
+      "bindsTo": "Origin City",
+      "locator": {
+        "primary": "getByLabel:Origin City",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "others",
+      "bindsTo": "Others",
+      "locator": {
+        "primary": "getByLabel:Others",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "pod",
+      "bindsTo": "POD",
+      "locator": {
+        "primary": "getByLabel:POD",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "pol",
+      "bindsTo": "POL",
+      "locator": {
+        "primary": "getByLabel:POL",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "preferred-airline",
+      "bindsTo": "Preferred Airline",
+      "locator": {
+        "primary": "getByLabel:Preferred Airline",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+        "optionRow": "[class*=\"block\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "preferred-carrier",
+      "bindsTo": "Preferred Carrier",
+      "locator": {
+        "primary": "getByLabel:Preferred Carrier",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+        "optionRow": "[class*=\"block\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "preferred-road-carrier",
+      "bindsTo": "Preferred Road Carrier",
+      "locator": {
+        "primary": "getByLabel:Preferred Road Carrier",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+        "optionRow": "[class*=\"block\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "ready-to-load",
+      "bindsTo": "Ready to Load",
+      "locator": {
+        "primary": "getByLabel:Ready to Load",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "click",
+        "discovery": "static",
+        "optionContainer": "[class*=\"fixed\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "sealead",
+      "bindsTo": "SEALEAD",
+      "locator": {
+        "primary": "getByLabel:SEALEAD",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "shipment-type",
+      "bindsTo": "Shipment Type",
+      "locator": {
+        "primary": "getByLabel:Shipment Type",
+        "fallbacks": []
+      },
+      "action": "select",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "to",
+      "bindsTo": "To",
+      "locator": {
+        "primary": "getByLabel:To",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"absolute\"][class*=\"border\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "transshipment",
+      "bindsTo": "Transshipment",
+      "locator": {
+        "primary": "getByLabel:Transshipment",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "remarks",
+      "bindsTo": "Remarks",
+      "locator": {
+        "primary": "getByLabel:Remarks",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "transit-port",
+      "bindsTo": "Transit Port",
+      "locator": {
+        "primary": "getByLabel:Transit Port",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      },
+      "widgetContract": {
+        "open": "type",
+        "discovery": "type-to-search",
+        "optionContainer": "[class*=\"absolute\"][class*=\"border\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "select": "contains",
+        "commit": "click-option",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    },
+    {
+      "id": "vessel-certificate",
+      "bindsTo": "Vessel Certificate",
+      "locator": {
+        "primary": "getByLabel:Vessel Certificate",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "blackout",
+      "bindsTo": "blackout",
+      "locator": {
+        "primary": "getByLabel:blackout",
+        "fallbacks": []
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "new-enquiry-enquiry",
+      "bindsTo": "New Enquiry Enquiry",
+      "locator": {
+        "primary": "input[placeholder=\"0\"]",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Submit\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  }
+}

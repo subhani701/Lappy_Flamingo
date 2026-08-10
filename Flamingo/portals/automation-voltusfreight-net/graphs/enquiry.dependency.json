@@ -1,0 +1,830 @@
+{
+  "schemaVersion": "1.0",
+  "trace": "automation-voltusfreight-net/enquiry",
+  "rules": [
+    {
+      "id": "r_1b87f6c5",
+      "type": "ordering",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "orderBefore",
+        "target": "getByLabel:Incoterms",
+        "source": "getByLabel:Mode of Shipment"
+      },
+      "support": 2,
+      "contradictions": 0,
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        },
+        {
+          "probeIndex": 3,
+          "interaction": "Mode of Shipment == \"Air\""
+        }
+      ],
+      "derivation": "ordering:from-behavioral-dependency",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_2f8b3a0c",
+      "type": "ordering",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "orderBefore",
+        "target": "getByLabel:Direction",
+        "source": "getByLabel:Incoterms"
+      },
+      "support": 2,
+      "contradictions": 0,
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "probeIndex": 0,
+          "interaction": "Incoterms == \"EXW\""
+        },
+        {
+          "probeIndex": 1,
+          "interaction": "Incoterms == \"FCA\""
+        }
+      ],
+      "derivation": "ordering:from-behavioral-dependency",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_625d0b99",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "in",
+        "value": [
+          "Air",
+          "Road"
+        ]
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Vessel Certificate"
+      },
+      "support": 2,
+      "contradictions": 0,
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        },
+        {
+          "probeIndex": 3,
+          "interaction": "Mode of Shipment == \"Air\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_a1f54e12",
+      "type": "behavioral",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "constrainOptions",
+        "target": "getByLabel:Incoterms",
+        "source": "getByLabel:Mode of Shipment"
+      },
+      "support": 2,
+      "contradictions": 0,
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        },
+        {
+          "probeIndex": 3,
+          "interaction": "Mode of Shipment == \"Air\""
+        }
+      ],
+      "derivation": "behavioral:option-set-change",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_bb2ed503",
+      "type": "behavioral",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "constrainOptions",
+        "target": "getByLabel:Direction",
+        "source": "getByLabel:Incoterms"
+      },
+      "support": 2,
+      "contradictions": 0,
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "probeIndex": 0,
+          "interaction": "Incoterms == \"EXW\""
+        },
+        {
+          "probeIndex": 1,
+          "interaction": "Incoterms == \"FCA\""
+        }
+      ],
+      "derivation": "behavioral:option-set-change",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_dc0c2735",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "in",
+        "value": [
+          "Air",
+          "Road"
+        ]
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Preferred Carrier"
+      },
+      "support": 2,
+      "contradictions": 0,
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        },
+        {
+          "probeIndex": 3,
+          "interaction": "Mode of Shipment == \"Air\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_0164c28b",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:POD"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_01784a43",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:POL"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_01dd5c92",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Insurance",
+        "op": "checked"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Cargo Value *"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 7,
+          "interaction": "Insurance (checked)"
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_09866846",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "==",
+        "value": "FCA"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Enquiry Type *(select multiple)"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 1,
+          "interaction": "Incoterms == \"FCA\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_1301bd2d",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:From"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_232cb49b",
+      "type": "ordering",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "orderBefore",
+        "target": "getByLabel:Shipment Type",
+        "source": "getByLabel:Mode of Shipment"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "ordering:from-behavioral-dependency",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_2ee95268",
+      "type": "ordering",
+      "predicate": {
+        "control": "getByLabel:Direction",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "orderBefore",
+        "target": "getByLabel:Enquiry Type",
+        "source": "getByLabel:Direction"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 4,
+          "interaction": "Direction == \"Import\""
+        }
+      ],
+      "derivation": "ordering:from-behavioral-dependency",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_32cbd437",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "==",
+        "value": "FCA"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Select Ex Works Address"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 1,
+          "interaction": "Incoterms == \"FCA\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_449c67aa",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Air"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Preferred Airline"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 3,
+          "interaction": "Mode of Shipment == \"Air\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_44f50653",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "==",
+        "value": "EXW"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Enquiry Type *(select multiple)"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 0,
+          "interaction": "Incoterms == \"EXW\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_4d08dd42",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:To"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_55720e2b",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "==",
+        "value": "EXW"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Enquiry Type"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 0,
+          "interaction": "Incoterms == \"EXW\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_58bced06",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Transshipment"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_5a10aadc",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Border Charges"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_5c38ce40",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Direction",
+        "op": "==",
+        "value": "Crosstrade"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Enquiry Type *(select multiple)"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 5,
+          "interaction": "Direction == \"Crosstrade\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_66cae7c6",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Insurance",
+        "op": "checked"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "[class*=\"popover-container-cargoCurrency\"] input"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 7,
+          "interaction": "Insurance (checked)"
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_6f27f132",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Border Charges",
+        "op": "checked"
+      },
+      "context": [
+        {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        }
+      ],
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Charges"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 8,
+          "interaction": "getByLabel:Mode of Shipment=Road → Border Charges (checked)"
+        }
+      ],
+      "derivation": "structural-reveal:2hop-diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_744e0be3",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Transshipment",
+        "op": "checked"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Transit Port"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 6,
+          "interaction": "Transshipment (checked)"
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_8de21cd0",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "==",
+        "value": "FCA"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Enquiry Type"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 1,
+          "interaction": "Incoterms == \"FCA\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_99b800f6",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Preferred Road Carrier"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_a8389693",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Destination City"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_ae429a9f",
+      "type": "behavioral",
+      "predicate": {
+        "control": "getByLabel:Direction",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "constrainOptions",
+        "target": "getByLabel:Enquiry Type",
+        "source": "getByLabel:Direction"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 4,
+          "interaction": "Direction == \"Import\""
+        }
+      ],
+      "derivation": "behavioral:option-set-change",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_c8e04d22",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Incoterms",
+        "op": "==",
+        "value": "EXW"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Select Ex Works Address"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 0,
+          "interaction": "Incoterms == \"EXW\""
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_d32ff470",
+      "type": "behavioral",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "set"
+      },
+      "effect": {
+        "kind": "constrainOptions",
+        "target": "getByLabel:Shipment Type",
+        "source": "getByLabel:Mode of Shipment"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "behavioral:option-set-change",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_d3a3b5b2",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Direction",
+        "op": "==",
+        "value": "Crosstrade"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Enquiry Type"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 5,
+          "interaction": "Direction == \"Crosstrade\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_d44cf1d5",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Mode of Shipment",
+        "op": "==",
+        "value": "Road"
+      },
+      "effect": {
+        "kind": "hide",
+        "target": "getByLabel:Origin City"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 2,
+          "interaction": "Mode of Shipment == \"Road\""
+        }
+      ],
+      "derivation": "structural-hide:diff-remove",
+      "trace": "automation-voltusfreight-net/enquiry"
+    },
+    {
+      "id": "r_de17bd48",
+      "type": "structural",
+      "predicate": {
+        "control": "getByLabel:Transshipment",
+        "op": "checked"
+      },
+      "effect": {
+        "kind": "reveal",
+        "target": "getByLabel:Remarks"
+      },
+      "support": 1,
+      "contradictions": 0,
+      "confidence": 0.6666666666666666,
+      "evidence": [
+        {
+          "probeIndex": 6,
+          "interaction": "Transshipment (checked)"
+        }
+      ],
+      "derivation": "structural-reveal:diff-add",
+      "trace": "automation-voltusfreight-net/enquiry"
+    }
+  ]
+}

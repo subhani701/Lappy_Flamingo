@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --brand: #0b2d5b;
+        --brand-600: #14396e;
+        --brand-050: #eef3fb;
+        --ink: #131a26;
+        --muted: #667085;
+        --faint: #98a0ae;
+        --line: #e4e7ec;
+        --line-2: #eef0f3;
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --green: #167a4b;
+        --green-bg: #eaf6ef;
+        --green-line: #bfe4cf;
+        --amber: #b25e09;
+        --amber-bg: #fdf3e7;
+        --amber-line: #f0d5b0;
+        --red: #b42318;
+        --red-bg: #fdecea;
+        --red-line: #f3c9c4;
+        --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand: #2b5c9e;
+          --brand-600: #366bb0;
+          --brand-050: #16233a;
+          --ink: #e7ebf2;
+          --muted: #96a0b2;
+          --faint: #6b7688;
+          --line: #2a3342;
+          --line-2: #232b38;
+          --bg: #0e131b;
+          --card: #161c26;
+          --green: #4ac088;
+          --green-bg: #16281f;
+          --green-line: #244f38;
+          --amber: #e59b4a;
+          --amber-bg: #2c2113;
+          --amber-line: #55401f;
+          --red: #f0837a;
+          --red-bg: #2c1715;
+          --red-line: #57291f;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+
+      /* Chrome caps extension popups at ~600px tall with NO automatic
+         scrollbar — content past that height is silently clipped, not just
+         scrolled out of view. Without this, a run result with several steps
+         plus the reason text can push the footer off-screen unrecoverably. */
+      html {
+        max-height: 600px;
+        overflow-y: auto;
+      }
+
+      body {
+        width: 360px; margin: 0;
+        max-height: 600px;
+        overflow-y: auto;
+        font: 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink); background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---- header ---- */
+      header {
+        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-600) 100%);
+        color: #fff; padding: 14px 16px;
+        display: flex; align-items: center; gap: 11px;
+      }
+      .logo {
+        width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto;
+        background: rgba(255, 255, 255, 0.16);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 15px; letter-spacing: -0.5px;
+      }
+      header .title { flex: 1 1 auto; min-width: 0; }
+      header h1 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -0.1px; }
+      header p { margin: 1px 0 0; font-size: 11px; opacity: 0.72; }
+      .conn {
+        display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+        font-size: 10.5px; font-weight: 600; padding: 4px 8px; border-radius: 20px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .conn .dot { width: 6px; height: 6px; border-radius: 50%; background: #5ce0a0; }
+      .conn.off .dot { background: #ffb4ae; }
+
+      main { padding: 14px 16px 4px; }
+
+      .label {
+        font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px;
+        color: var(--muted); margin: 0 0 6px; font-weight: 700;
+        display: flex; justify-content: space-between; align-items: baseline;
+      }
+      .label .count { text-transform: none; letter-spacing: 0; color: var(--faint); font-weight: 600; }
+
+      /* ---- portal / form context ---- */
+      .context {
+        display: flex; align-items: center; gap: 10px;
+        padding: 11px 12px; background: var(--card); border: 1px solid var(--line);
+        border-radius: 10px; margin-bottom: 15px; box-shadow: var(--shadow);
+      }
+      .context .badge {
+        width: 32px; height: 32px; border-radius: 8px; flex: 0 0 auto;
+        background: var(--brand-050); color: var(--brand);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+      }
+      .context .meta { min-width: 0; flex: 1 1 auto; }
+      .context .portal-name { font-weight: 650; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .context .form-name { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .context.unknown { background: var(--red-bg); border-color: var(--red-line); }
+      .context.unknown .badge { background: transparent; color: var(--red); font-size: 16px; }
+      .context.unknown .portal-name { color: var(--red); }
+
+      /* ---- select ---- */
+      .field { margin-bottom: 15px; }
+      .select-wrap { position: relative; }
+      select {
+        width: 100%; padding: 10px 34px 10px 11px; border: 1px solid var(--line);
+        border-radius: 10px; font-size: 13px; background: var(--card); color: var(--ink);
+        appearance: none; cursor: pointer; box-shadow: var(--shadow);
+      }
+      select:hover { border-color: #cfd4dd; }
+      select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      select:disabled { cursor: not-allowed; opacity: 0.6; }
+      .select-wrap::after {
+        content: ""; position: absolute; right: 13px; top: 50%; width: 8px; height: 8px;
+        border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+        transform: translateY(-65%) rotate(45deg); pointer-events: none;
+      }
+
+      /* ---- mode ---- */
+      .mode {
+        border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+        padding: 12px 13px; margin-bottom: 14px; box-shadow: var(--shadow);
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .switch .text { font-weight: 600; font-size: 12.5px; }
+      .switch .text small { display: block; font-weight: 500; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+      .toggle { position: relative; width: 42px; height: 24px; flex: 0 0 auto; }
+      .toggle input { opacity: 0; width: 0; height: 0; }
+      .track {
+        position: absolute; inset: 0; border-radius: 24px; background: var(--green);
+        transition: background 0.15s; cursor: pointer;
+      }
+      .track::before {
+        content: ""; position: absolute; width: 20px; height: 20px; left: 2px; top: 2px;
+        background: #fff; border-radius: 50%; transition: transform 0.18s;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+      .toggle input:checked + .track { background: var(--red); }
+      .toggle input:checked + .track::before { transform: translateX(18px); }
+      .toggle input:focus-visible + .track { outline: 2px solid var(--brand); outline-offset: 2px; }
+      .mode .why { margin: 10px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+      .mode.armed { border-color: var(--red-line); background: var(--red-bg); }
+      .mode.armed .why { color: var(--red); font-weight: 500; }
+
+      /* ---- CTA ---- */
+      button.go {
+        width: 100%; padding: 12px; border: 0; border-radius: 10px;
+        font-size: 14px; font-weight: 650; cursor: pointer; letter-spacing: 0.1px;
+        background: var(--brand); color: #fff; transition: background 0.15s, transform 0.05s;
+        box-shadow: var(--shadow);
+      }
+      button.go:hover { background: var(--brand-600); }
+      button.go:active { transform: translateY(1px); }
+      button.go:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+      button.go.armed { background: var(--red); }
+      button.go.armed:hover { filter: brightness(1.06); }
+      button.go:disabled { background: #b6bcc7; color: #f2f3f5; cursor: not-allowed; box-shadow: none; }
+
+      /* ---- result ---- */
+      .result {
+        margin-top: 15px; border-radius: 10px; border: 1px solid var(--line);
+        overflow: hidden; display: none; box-shadow: var(--shadow);
+      }
+      .result.show { display: block; }
+      .result .head {
+        padding: 11px 13px; font-weight: 650; font-size: 12.5px;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .result .head .stat {
+        margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      .result.ok { border-color: var(--green-line); }
+      .result.ok .head { background: var(--green-bg); color: var(--green); }
+      .result.warn { border-color: var(--amber-line); }
+      .result.warn .head { background: var(--amber-bg); color: var(--amber); }
+      .result.bad { border-color: var(--red-line); }
+      .result.bad .head { background: var(--red-bg); color: var(--red); }
+      .result .conf {
+        font-family: ui-monospace, "SF Mono", monospace; font-size: 18px; font-weight: 700;
+        padding: 8px 13px 12px; letter-spacing: 0.5px; background: var(--card);
+      }
+      .result .reason { padding: 10px 13px; font-size: 12px; color: var(--ink); background: var(--card); }
+
+      .steps {
+        list-style: none; margin: 0; padding: 2px 0; background: var(--card);
+        max-height: 230px; overflow-y: auto;
+      }
+      .steps li {
+        display: flex; align-items: center; gap: 9px; padding: 7px 13px;
+        border-top: 1px solid var(--line-2); font-size: 12px;
+      }
+      .steps li:first-child { border-top: 0; }
+      .steps .mark { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; }
+      .steps .mark.ok { background: var(--green); }
+      .steps .mark.no { background: var(--red); }
+      .steps .name { color: var(--ink); font-weight: 500; flex: 0 0 auto; }
+      .steps .drift { color: var(--amber); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+      .steps .val {
+        margin-left: auto; color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px;
+        max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right;
+      }
+
+      footer { padding: 10px 16px 14px; font-size: 10px; color: var(--faint); text-align: center; }
+      footer strong { color: var(--muted); font-weight: 600; }
+
+      /* ---- design-time (learn) ---- */
+      .section-toggle {
+        width: 100%; text-align: left; background: none; border: 0; padding: 10px 0;
+        font-size: 11.5px; font-weight: 650; color: var(--muted); cursor: pointer;
+        display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line);
+      }
+      .section-toggle .chev { transition: transform 0.15s; font-size: 10px; }
+      .section-toggle.open .chev { transform: rotate(90deg); }
+      .learn { display: none; }
+      .learn.open { display: block; }
+      .learn input[type="text"], .learn textarea {
+        width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
+        font-size: 12.5px; background: var(--card); color: var(--ink); margin-bottom: 10px;
+        font-family: inherit; box-shadow: var(--shadow);
+      }
+      .learn textarea { min-height: 48px; resize: vertical; font-family: ui-monospace, monospace; font-size: 11.5px; }
+      .learn .hint { font-size: 10.5px; color: var(--muted); margin: -6px 0 10px; }
+      button.learn-go {
+        width: 100%; padding: 11px; border: 0; border-radius: 10px;
+        font-size: 13px; font-weight: 650; cursor: pointer;
+        background: var(--brand-050); color: var(--brand); box-shadow: var(--shadow);
+      }
+      button.learn-go:hover { filter: brightness(0.97); }
+      button.learn-go:disabled { background: #e9ebee; color: var(--faint); cursor: not-allowed; }
+      .coverage {
+        margin-top: 12px; border-radius: 10px; border: 1px solid var(--line);
+        overflow: hidden; display: none; box-shadow: var(--shadow);
+      }
+      .coverage.show { display: block; }
+      .coverage .head {
+        padding: 10px 13px; font-weight: 650; font-size: 12px; display: flex; align-items: center; gap: 8px;
+      }
+      .coverage.ok .head { background: var(--green-bg); color: var(--green); }
+      .coverage.bad .head { background: var(--amber-bg); color: var(--amber); }
+      .coverage .body { padding: 9px 13px 12px; font-size: 11.5px; color: var(--ink); background: var(--card); line-height: 1.6; }
+      .coverage .body div { display: flex; justify-content: space-between; }
+      .coverage .body .muted { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">V</div>
+      <div class="title">
+        <h1>Voltus Freight RPA</h1>
+        <p>Portal data entry &middot; run-time monitor</p>
+      </div>
+      <span class="conn off" id="conn"><span class="dot"></span><span id="conn-text">…</span></span>
+    </header>
+
+    <main>
+      <p class="label">Target</p>
+      <div class="context unknown" id="context">
+        <div class="badge" id="context-badge">?</div>
+        <div class="meta">
+          <div class="portal-name" id="portal-name">detecting…</div>
+          <div class="form-name" id="form-name">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <p class="label">Form <span class="count" id="form-count"></span></p>
+        <div class="select-wrap">
+          <select id="form" aria-label="Form to fill"><option>loading…</option></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <p class="label">Record <span class="count" id="record-count"></span></p>
+        <div class="select-wrap">
+          <select id="record" aria-label="Record to fill"><option>loading…</option></select>
+        </div>
+      </div>
+
+      <div class="mode" id="mode">
+        <div class="switch">
+          <span class="text" id="mode-text">Dry run<small>Fill only — nothing is submitted</small></span>
+          <label class="toggle">
+            <input type="checkbox" id="live" aria-label="Arm live submit" />
+            <span class="track"></span>
+          </label>
+        </div>
+        <p class="why" id="mode-why">
+          Fills the form and stops. Nothing is submitted. These portals have no test
+          mode — a submitted record is real and binding (§7.3).
+        </p>
+      </div>
+
+      <button class="go" id="go">Fill form</button>
+
+      <div class="result" id="result">
+        <div class="head" id="result-head"></div>
+        <div class="conf" id="result-conf"></div>
+        <div class="reason" id="result-reason"></div>
+        <ul class="steps" id="result-steps"></ul>
+      </div>
+
+      <button class="section-toggle" id="learn-toggle" aria-expanded="false" aria-controls="learn-panel">
+        <span class="chev">&#9656;</span> Design-time &middot; teach a new form
+      </button>
+      <div class="learn" id="learn-panel">
+        <p class="label">Portal &amp; form id</p>
+        <input type="text" id="learn-portal" placeholder="portalId (e.g. automation-voltusfreight-net)" />
+        <input type="text" id="learn-form" placeholder="formId (e.g. enquiry)" />
+        <p class="label">Record schema</p>
+        <textarea id="learn-schema" placeholder="One CSV column name per line, or comma-separated (e.g. POL, POD, Cargo_Description)"></textarea>
+        <p class="hint">The columns this recipe should learn to fill — matches your CSV header row.</p>
+        <button class="learn-go" id="learn-go">Teach this form</button>
+        <div class="coverage" id="coverage">
+          <div class="head" id="coverage-head"></div>
+          <div class="body" id="coverage-body"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer">A person chooses the record and presses the button. Nothing runs on its own.</footer>
+
+    <script src="../dist/popup.js"></script>
+  </body>
+</html>

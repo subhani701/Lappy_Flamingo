@@ -1,0 +1,342 @@
+{
+  "id": "automation-voltusfreight-net__bank__1786106474396",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "bank",
+  "formName": "Create Bank Account",
+  "status": "proposed",
+  "createdAt": "2026-08-07T12:41:14.396Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=3e827f28-96da-440e-ad5c-d39c3b914642",
+    "readySelector": "getByRole:heading[name=\"Create Bank Account\"]",
+    "steps": [
+      {
+        "id": "bank",
+        "bindsTo": "bank",
+        "locator": {
+          "primary": "getByLabel:Bank",
+          "fallbacks": [
+            "input[placeholder=\"Select bank\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-number",
+        "bindsTo": "account-number",
+        "locator": {
+          "primary": "getByLabel:Account Number",
+          "fallbacks": [
+            "input[placeholder=\"Enter account number\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-type",
+        "bindsTo": "account-type",
+        "locator": {
+          "primary": "getByLabel:Account Type",
+          "fallbacks": [
+            "input[placeholder=\"Enter account name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "currency",
+        "bindsTo": "currency",
+        "locator": {
+          "primary": "getByLabel:Currency",
+          "fallbacks": [
+            "input[placeholder=\"Select currency\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "iban",
+        "bindsTo": "iban",
+        "locator": {
+          "primary": "getByLabel:IBAN",
+          "fallbacks": [
+            "input[placeholder=\"Enter IBAN\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "swift",
+        "bindsTo": "swift",
+        "locator": {
+          "primary": "getByLabel:Swift",
+          "fallbacks": [
+            "input[placeholder=\"Enter SWIFT code\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "bank-address",
+        "bindsTo": "bank-address",
+        "locator": {
+          "primary": "getByLabel:Bank Address",
+          "fallbacks": [
+            "textarea[placeholder=\"Search bank address...\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "create-bank-account-1",
+        "bindsTo": "create-bank-account-1",
+        "locator": {
+          "primary": "getByLabel:Create Bank Account",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create Bank Account\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create Bank Account",
+      "heading": "Create Bank Account",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=3e827f28-96da-440e-ad5c-d39c3b914642"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Bank",
+        "label": "Bank",
+        "placeholder": "Select bank",
+        "readonly": true,
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Bank",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select bank\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Number",
+        "label": "Account Number",
+        "placeholder": "Enter account number",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Account Number",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter account number\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Type",
+        "label": "Account Type",
+        "placeholder": "Enter account name",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Account Type",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter account name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Currency",
+        "label": "Currency",
+        "placeholder": "Select currency",
+        "readonly": true,
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Currency",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select currency\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "IBAN",
+        "label": "IBAN",
+        "placeholder": "Enter IBAN",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:IBAN",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter IBAN\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Swift",
+        "label": "Swift",
+        "placeholder": "Enter SWIFT code",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Swift",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter SWIFT code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Bank Address",
+        "label": "Bank Address",
+        "placeholder": "Search bank address...",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Bank Address",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Search bank address...\"]"
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "switch",
+        "accessibleName": "Create Bank Account 1",
+        "label": "Create Bank Account",
+        "value": "on",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Create Bank Account",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Create Bank Account 2",
+        "label": "Create Bank Account",
+        "value": "on",
+        "section": "Create Bank Account",
+        "locator": "getByLabel:Create Bank Account",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 9,
+    "reachableControls": 9,
+    "mappedColumns": 7,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [
+      {
+        "stepId": "create-bank-account-1",
+        "column": "create-bank-account-1",
+        "primary": "getByLabel:Create Bank Account",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "create-bank-account-2",
+        "column": "create-bank-account-2",
+        "primary": "getByLabel:Create Bank Account",
+        "reason": "duplicate locator"
+      }
+    ],
+    "coveragePct": 0.7777777777777778,
+    "threshold": 0.95,
+    "passed": false,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/bank",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 5,
+    "total": 8,
+    "source": "ai"
+  }
+}

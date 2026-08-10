@@ -1,0 +1,439 @@
+{
+  "id": "automation-voltusfreight-net__contacts__1786183434180",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "contacts",
+  "formName": "Create Contact",
+  "status": "proposed",
+  "createdAt": "2026-08-08T10:03:54.180Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"Create Contact\"]",
+    "steps": [
+      {
+        "id": "contact-name",
+        "bindsTo": "contact-name",
+        "locator": {
+          "primary": "getByLabel:Contact Name*",
+          "fallbacks": [
+            "input[placeholder=\"Enter contact name\"]",
+            "[id=\":r165:-form-item\"]",
+            "input[name=\"contact_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "department",
+        "bindsTo": "department",
+        "locator": {
+          "primary": "getByLabel:Department",
+          "fallbacks": [
+            "[class*=\"popover-container-department\"] input",
+            "input[placeholder=\"Select department\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "role",
+        "bindsTo": "role",
+        "locator": {
+          "primary": "[class*=\"popover-container-role\"] input",
+          "fallbacks": [
+            "input[placeholder=\"Select role\"]",
+            "getByLabel:Role"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "decision-maker",
+        "bindsTo": "decision-maker",
+        "locator": {
+          "primary": "getByLabel:Decision Maker",
+          "fallbacks": [
+            "[id=\":r16b:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "professional-information-professional",
+        "bindsTo": "professional-information-professional",
+        "locator": {
+          "primary": "getByLabel:Professional Information Professional",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "primary-contact",
+        "bindsTo": "primary-contact",
+        "locator": {
+          "primary": "getByLabel:Primary Contact",
+          "fallbacks": [
+            "[id=\":r16c:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "professional-information-information",
+        "bindsTo": "professional-information-information",
+        "locator": {
+          "primary": "getByLabel:Professional Information Information",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "active",
+        "bindsTo": "active",
+        "locator": {
+          "primary": "getByLabel:Active",
+          "fallbacks": [
+            "[id=\":r16d:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "status",
+        "bindsTo": "status",
+        "locator": {
+          "primary": "getByLabel:Status",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Contact",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Contact Name*",
+        "label": "Contact Name",
+        "placeholder": "Enter contact name",
+        "section": "Basic Information",
+        "domId": ":r165:-form-item",
+        "nameAttr": "contact_name",
+        "locator": "getByLabel:Contact Name*",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter contact name\"]",
+          "[id=\":r165:-form-item\"]",
+          "input[name=\"contact_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Department",
+        "label": "Department",
+        "placeholder": "Select department",
+        "section": "Professional Information",
+        "containerClass": "popover-container-department",
+        "locator": "getByLabel:Department",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-department\"] input",
+          "input[placeholder=\"Select department\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Role",
+        "label": "Role",
+        "placeholder": "Select role",
+        "section": "Professional Information",
+        "containerClass": "popover-container-role",
+        "locator": "[class*=\"popover-container-role\"] input",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select role\"]",
+          "getByLabel:Role"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Decision Maker",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "domId": ":r16b:-form-item",
+        "locator": "getByLabel:Decision Maker",
+        "locatorFallbacks": [
+          "[id=\":r16b:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Professional Information Professional",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "locator": "getByLabel:Professional Information Professional",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Primary Contact",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "domId": ":r16c:-form-item",
+        "locator": "getByLabel:Primary Contact",
+        "locatorFallbacks": [
+          "[id=\":r16c:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Professional Information Information",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "locator": "getByLabel:Professional Information Information",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "switch",
+        "accessibleName": "Active",
+        "label": "Status",
+        "disabled": true,
+        "value": "on",
+        "section": "Status",
+        "domId": ":r16d:-form-item",
+        "locator": "getByLabel:Active",
+        "locatorFallbacks": [
+          "[id=\":r16d:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Status",
+        "label": "Status",
+        "disabled": true,
+        "value": "on",
+        "section": "Status",
+        "locator": "getByLabel:Status",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 9,
+    "reachableControls": 9,
+    "mappedColumns": 9,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/contacts",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 5,
+    "total": 9,
+    "steps": [
+      {
+        "id": "contact-name",
+        "action": "fill",
+        "ok": true,
+        "value": "Sarah Jenkins"
+      },
+      {
+        "id": "department",
+        "action": "combobox",
+        "ok": true,
+        "value": "+ Add New Item"
+      },
+      {
+        "id": "role",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "decision-maker",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "professional-information-professional",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "primary-contact",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "professional-information-information",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "active",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "status",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      }
+    ],
+    "source": "ai"
+  }
+}

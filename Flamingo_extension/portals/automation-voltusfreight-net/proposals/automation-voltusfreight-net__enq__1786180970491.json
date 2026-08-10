@@ -1,0 +1,4244 @@
+{
+  "id": "automation-voltusfreight-net__enq__1786180970491",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "enq",
+  "formName": "New Enquiry",
+  "status": "proposed",
+  "createdAt": "2026-08-08T09:22:50.491Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"New Enquiry\"]",
+    "steps": [
+      {
+        "id": "incoterms",
+        "bindsTo": "incoterms",
+        "locator": {
+          "primary": "getByLabel:Incoterms",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "mode-of-shipment",
+        "bindsTo": "mode-of-shipment",
+        "locator": {
+          "primary": "getByLabel:Mode of Shipment",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "direction",
+        "bindsTo": "direction",
+        "locator": {
+          "primary": "getByLabel:Direction",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "enquiry-type",
+        "bindsTo": "enquiry-type",
+        "locator": {
+          "primary": "getByLabel:Enquiry Type",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "new-enquiry",
+        "bindsTo": "new-enquiry",
+        "locator": {
+          "primary": "getByLabel:New Enquiry",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "shipment-type",
+        "bindsTo": "shipment-type",
+        "locator": {
+          "primary": "getByLabel:Shipment Type",
+          "fallbacks": []
+        },
+        "action": "select",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "load-type",
+        "bindsTo": "load-type",
+        "locator": {
+          "primary": "getByLabel:Load Type",
+          "fallbacks": [
+            "[data-field=\"transportation\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "country-of-origin",
+        "bindsTo": "country-of-origin",
+        "locator": {
+          "primary": "getByLabel:Country of Origin",
+          "fallbacks": [
+            "[class*=\"popover-container-country\"] input",
+            "input[placeholder=\"Select a country\"]",
+            "[data-field=\"country-of-origin\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "pol",
+        "bindsTo": "pol",
+        "locator": {
+          "primary": "getByLabel:POL",
+          "fallbacks": [
+            "input[placeholder=\"Country, Port, Airport\"]",
+            "[data-field=\"from-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "pod",
+        "bindsTo": "pod",
+        "locator": {
+          "primary": "getByLabel:POD",
+          "fallbacks": [
+            "input[placeholder=\"Country, Port, Airport\"]",
+            "[data-field=\"to-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"border\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "id": "origin-city",
+        "bindsTo": "origin-city",
+        "locator": {
+          "primary": "getByLabel:Origin City",
+          "fallbacks": [
+            "input[placeholder=\"Country, City\"]",
+            "[data-field=\"from-city-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "destination-city",
+        "bindsTo": "destination-city",
+        "locator": {
+          "primary": "getByLabel:Destination City",
+          "fallbacks": [
+            "input[placeholder=\"Country, City\"]",
+            "[data-field=\"to-city-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "transshipment",
+        "bindsTo": "transshipment",
+        "locator": {
+          "primary": "getByLabel:Transshipment",
+          "fallbacks": [
+            "#transshipment"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "category-1",
+        "bindsTo": "category-1",
+        "locator": {
+          "primary": "getByLabelNth:Category|1",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "category-2",
+        "bindsTo": "category-2",
+        "locator": {
+          "primary": "getByLabelNth:Category|2",
+          "fallbacks": [
+            "[class*=\"popover-container-enquiry\"] input",
+            "input[placeholder=\"Select a category\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "ready-to-load",
+        "bindsTo": "ready-to-load",
+        "locator": {
+          "primary": "getByLabel:Ready to Load",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "new-enquiry-new",
+        "bindsTo": "new-enquiry-new",
+        "locator": {
+          "primary": "input[placeholder=\"0\"]",
+          "fallbacks": [
+            "getByLabel:New Enquiry New"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "preferred-carrier",
+        "bindsTo": "preferred-carrier",
+        "locator": {
+          "primary": "getByLabel:Preferred Carrier",
+          "fallbacks": [
+            "input[placeholder=\"Choose sea carriers\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "insurance",
+        "bindsTo": "insurance",
+        "locator": {
+          "primary": "getByLabel:Insurance",
+          "fallbacks": [
+            "[id=\"1\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "customs-clearance",
+        "bindsTo": "customs-clearance",
+        "locator": {
+          "primary": "getByLabel:Customs Clearance",
+          "fallbacks": [
+            "[id=\"2\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "certification",
+        "bindsTo": "certification",
+        "locator": {
+          "primary": "getByLabel:Certification",
+          "fallbacks": [
+            "[id=\"3\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "inspection-services",
+        "bindsTo": "inspection-services",
+        "locator": {
+          "primary": "getByLabel:Inspection Services",
+          "fallbacks": [
+            "[id=\"4\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "additional-package",
+        "bindsTo": "additional-package",
+        "locator": {
+          "primary": "getByLabel:Additional Package",
+          "fallbacks": [
+            "[id=\"5\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "vessel-certificate",
+        "bindsTo": "vessel-certificate",
+        "locator": {
+          "primary": "getByLabel:Vessel Certificate",
+          "fallbacks": [
+            "[id=\"6\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "others",
+        "bindsTo": "others",
+        "locator": {
+          "primary": "getByLabel:Others",
+          "fallbacks": [
+            "[id=\"7\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "blackout",
+        "bindsTo": "blackout",
+        "locator": {
+          "primary": "getByLabel:blackout",
+          "fallbacks": [
+            "[id=\"50\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sealead",
+        "bindsTo": "sealead",
+        "locator": {
+          "primary": "getByLabel:SEALEAD",
+          "fallbacks": [
+            "[id=\"51\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "lashing",
+        "bindsTo": "lashing",
+        "locator": {
+          "primary": "getByLabel:Lashing",
+          "fallbacks": [
+            "[id=\"52\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "additional-information",
+        "bindsTo": "additional-information",
+        "locator": {
+          "primary": "getByLabel:Additional information",
+          "fallbacks": [
+            "textarea[placeholder=\"Anything else we need to know (target date, detailed commodity description, etc.)\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "enquiry-type-select-multiple",
+        "bindsTo": "enquiry-type-select-multiple",
+        "locator": {
+          "primary": "getByLabel:Enquiry Type *(select multiple)",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "ex-works-address",
+        "bindsTo": "ex-works-address",
+        "locator": {
+          "primary": "getByLabel:Ex Works Address",
+          "fallbacks": [
+            "textarea[placeholder=\"Enter address\"]",
+            "[data-field=\"incoterms\"] textarea"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "from",
+        "bindsTo": "from",
+        "locator": {
+          "primary": "getByLabel:From",
+          "fallbacks": [
+            "input[placeholder=\"Country, City\"]",
+            "[data-field=\"from-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "to",
+        "bindsTo": "to",
+        "locator": {
+          "primary": "getByLabel:To",
+          "fallbacks": [
+            "input[placeholder=\"Country, City\"]",
+            "[data-field=\"to-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "border-charges",
+        "bindsTo": "border-charges",
+        "locator": {
+          "primary": "getByLabel:Border Charges",
+          "fallbacks": [
+            "#borderCharges"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "preferred-road-carrier",
+        "bindsTo": "preferred-road-carrier",
+        "locator": {
+          "primary": "getByLabel:Preferred Road Carrier",
+          "fallbacks": [
+            "input[placeholder=\"Choose road carriers\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "charges",
+        "bindsTo": "charges",
+        "locator": {
+          "primary": "getByLabel:Charges",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "preferred-airline",
+        "bindsTo": "preferred-airline",
+        "locator": {
+          "primary": "getByLabel:Preferred Airline",
+          "fallbacks": [
+            "input[placeholder=\"Choose preferred airlines\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "transit-port",
+        "bindsTo": "transit-port",
+        "locator": {
+          "primary": "getByLabel:Transit Port",
+          "fallbacks": [
+            "input[placeholder=\"Ports\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "remarks",
+        "bindsTo": "remarks",
+        "locator": {
+          "primary": "getByLabel:Remarks",
+          "fallbacks": [
+            "textarea[placeholder=\"Enter your remarks here...\"]",
+            "#remarks"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "cargo-value",
+        "bindsTo": "cargo-value",
+        "locator": {
+          "primary": "getByLabel:Cargo Value *",
+          "fallbacks": [
+            "input[placeholder=\"Enter cargo value\"]",
+            "#invoiceAmount",
+            "[data-field=\"invoice-amount\"] input"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "currency",
+        "bindsTo": "currency",
+        "locator": {
+          "primary": "[class*=\"popover-container-cargoCurrency\"] input",
+          "fallbacks": [
+            "input[placeholder=\"Currency\"]",
+            "[data-field=\"currency\"] input",
+            "getByLabel:Currency"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Submit\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Submit",
+      "heading": "New Enquiry",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Incoterms",
+        "options": [
+          "EXW",
+          "FCA",
+          "FAS",
+          "FOB",
+          "CFR",
+          "CIF",
+          "CPT",
+          "CIP",
+          "DAP",
+          "DPU",
+          "DDP",
+          "HTP"
+        ],
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Incoterms",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Mode of Shipment",
+        "options": [
+          "Sea",
+          "Road",
+          "Air"
+        ],
+        "value": "Sea",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Mode of Shipment",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Direction",
+        "options": [
+          "Export",
+          "Import",
+          "Crosstrade"
+        ],
+        "value": "Export",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Direction",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Enquiry Type",
+        "options": [
+          "Freight",
+          "Import Clearance",
+          "Clearance And Delivery",
+          "Delivery"
+        ],
+        "value": "Freight",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Enquiry Type",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "New Enquiry",
+        "label": "New Enquiry",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r2dk:",
+        "section": "New Enquiry",
+        "locator": "getByLabel:New Enquiry",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "select",
+        "accessibleName": "Shipment Type",
+        "label": "Shipment Type",
+        "value": "2",
+        "options": [
+          "Direct",
+          "Indirect"
+        ],
+        "section": "New Enquiry",
+        "locator": "getByLabel:Shipment Type",
+        "locatorFallbacks": [],
+        "widgetClass": "native-select",
+        "strategy": {
+          "action": "select",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Load Type",
+        "label": "Load Type",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r2dl:",
+        "section": "New Enquiry",
+        "dataField": "transportation",
+        "locator": "getByLabel:Load Type",
+        "locatorFallbacks": [
+          "[data-field=\"transportation\"] input"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "role": "combobox",
+        "accessibleName": "Country of Origin",
+        "label": "Country of Origin",
+        "placeholder": "Select a country",
+        "section": "New Enquiry",
+        "dataField": "country-of-origin",
+        "containerClass": "popover-container-country",
+        "locator": "getByLabel:Country of Origin",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-country\"] input",
+          "input[placeholder=\"Select a country\"]",
+          "[data-field=\"country-of-origin\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "POL",
+        "label": "POL",
+        "placeholder": "Country, Port, Airport",
+        "section": "New Enquiry",
+        "dataField": "from-location",
+        "locator": "getByLabel:POL",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, Port, Airport\"]",
+          "[data-field=\"from-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "POD",
+        "label": "POD",
+        "placeholder": "Country, Port, Airport",
+        "section": "New Enquiry",
+        "dataField": "to-location",
+        "locator": "getByLabel:POD",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, Port, Airport\"]",
+          "[data-field=\"to-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c10",
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"border\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Origin City",
+        "label": "Origin City",
+        "placeholder": "Country, City",
+        "section": "New Enquiry",
+        "dataField": "from-city-location",
+        "locator": "getByLabel:Origin City",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"from-city-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c11"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Destination City",
+        "label": "Destination City",
+        "placeholder": "Country, City",
+        "section": "New Enquiry",
+        "dataField": "to-city-location",
+        "locator": "getByLabel:Destination City",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"to-city-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c12"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Transshipment",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "transshipment",
+        "locator": "getByLabel:Transshipment",
+        "locatorFallbacks": [
+          "#transshipment"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c13"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Category 1",
+        "label": "Category",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r2dm:",
+        "section": "New Enquiry",
+        "locator": "getByLabelNth:Category|1",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c14"
+      },
+      {
+        "tag": "input",
+        "role": "combobox",
+        "accessibleName": "Category 2",
+        "placeholder": "Select a category",
+        "section": "New Enquiry",
+        "containerClass": "popover-container-enquiry",
+        "locator": "getByLabelNth:Category|2",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-enquiry\"] input",
+          "input[placeholder=\"Select a category\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c15"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Ready to Load",
+        "label": "Ready to Load",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r2dp:",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Ready to Load",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c16"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "New Enquiry New",
+        "label": "Preferred Transit Time",
+        "placeholder": "0",
+        "section": "New Enquiry",
+        "locator": "input[placeholder=\"0\"]",
+        "locatorFallbacks": [
+          "getByLabel:New Enquiry New"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c17"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "New Enquiry Enquiry",
+        "label": "Preferred Free Time",
+        "placeholder": "0",
+        "section": "New Enquiry",
+        "locator": "input[placeholder=\"0\"]",
+        "locatorFallbacks": [
+          "getByLabel:New Enquiry Enquiry"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c18"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Preferred Carrier",
+        "label": "Preferred Carrier",
+        "placeholder": "Choose sea carriers",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Preferred Carrier",
+        "locatorFallbacks": [
+          "input[placeholder=\"Choose sea carriers\"]"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c19"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Insurance",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "1",
+        "locator": "getByLabel:Insurance",
+        "locatorFallbacks": [
+          "[id=\"1\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c20"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Customs Clearance",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "2",
+        "locator": "getByLabel:Customs Clearance",
+        "locatorFallbacks": [
+          "[id=\"2\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c21"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Certification",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "3",
+        "locator": "getByLabel:Certification",
+        "locatorFallbacks": [
+          "[id=\"3\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c22"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Inspection Services",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "4",
+        "locator": "getByLabel:Inspection Services",
+        "locatorFallbacks": [
+          "[id=\"4\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c23"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Additional Package",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "5",
+        "locator": "getByLabel:Additional Package",
+        "locatorFallbacks": [
+          "[id=\"5\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c24"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Vessel Certificate",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "6",
+        "locator": "getByLabel:Vessel Certificate",
+        "locatorFallbacks": [
+          "[id=\"6\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c25"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Others",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "7",
+        "locator": "getByLabel:Others",
+        "locatorFallbacks": [
+          "[id=\"7\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c26"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "blackout",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "50",
+        "locator": "getByLabel:blackout",
+        "locatorFallbacks": [
+          "[id=\"50\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c27"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "SEALEAD",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "51",
+        "locator": "getByLabel:SEALEAD",
+        "locatorFallbacks": [
+          "[id=\"51\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c28"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Lashing",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "52",
+        "locator": "getByLabel:Lashing",
+        "locatorFallbacks": [
+          "[id=\"52\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c29"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Additional information",
+        "label": "Additional information",
+        "placeholder": "Anything else we need to know (target date, detailed commodity description, etc.)",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Additional information",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Anything else we need to know (target date, detailed commodity description, etc.)\"]"
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c30"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Enquiry Type *(select multiple)",
+        "options": [
+          "Freight",
+          "Pick up And ED",
+          "Clearance And Delivery"
+        ],
+        "value": "Freight",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Enquiry Type *(select multiple)",
+        "locatorFallbacks": [],
+        "activationPath": [
+          {
+            "control": "Incoterms",
+            "equals": "EXW",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Incoterms",
+            "triggerAction": "select-by-click",
+            "value": "EXW"
+          }
+        ],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c31"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Ex Works Address",
+        "label": "Ex Works Address",
+        "placeholder": "Enter address",
+        "section": "New Enquiry",
+        "dataField": "incoterms",
+        "locator": "getByLabel:Ex Works Address",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Enter address\"]",
+          "[data-field=\"incoterms\"] textarea"
+        ],
+        "activationPath": [
+          {
+            "control": "Incoterms",
+            "equals": "EXW",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Incoterms",
+            "triggerAction": "select-by-click",
+            "value": "EXW"
+          }
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c32"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "From",
+        "label": "From",
+        "placeholder": "Country, City",
+        "section": "New Enquiry",
+        "dataField": "from-location",
+        "locator": "getByLabel:From",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"from-location\"] input"
+        ],
+        "activationPath": [
+          {
+            "control": "Mode of Shipment",
+            "equals": "Road",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Mode of Shipment",
+            "triggerAction": "select-by-click",
+            "value": "Road"
+          }
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c33"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "To",
+        "label": "To",
+        "placeholder": "Country, City",
+        "section": "New Enquiry",
+        "dataField": "to-location",
+        "locator": "getByLabel:To",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"to-location\"] input"
+        ],
+        "activationPath": [
+          {
+            "control": "Mode of Shipment",
+            "equals": "Road",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Mode of Shipment",
+            "triggerAction": "select-by-click",
+            "value": "Road"
+          }
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c34"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Border Charges",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "borderCharges",
+        "locator": "getByLabel:Border Charges",
+        "locatorFallbacks": [
+          "#borderCharges"
+        ],
+        "activationPath": [
+          {
+            "control": "Mode of Shipment",
+            "equals": "Road",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Mode of Shipment",
+            "triggerAction": "select-by-click",
+            "value": "Road"
+          }
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c35"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Preferred Road Carrier",
+        "label": "Preferred Road Carrier",
+        "placeholder": "Choose road carriers",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Preferred Road Carrier",
+        "locatorFallbacks": [
+          "input[placeholder=\"Choose road carriers\"]"
+        ],
+        "activationPath": [
+          {
+            "control": "Mode of Shipment",
+            "equals": "Road",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Mode of Shipment",
+            "triggerAction": "select-by-click",
+            "value": "Road"
+          }
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c36"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Charges",
+        "label": "Charges",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r2g5:",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Charges",
+        "locatorFallbacks": [],
+        "activationPath": [
+          {
+            "control": "Mode of Shipment",
+            "equals": "Road",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Mode of Shipment",
+            "triggerAction": "select-by-click",
+            "value": "Road"
+          },
+          {
+            "control": "Border Charges",
+            "equals": "checked",
+            "kind": "check",
+            "triggerLocator": "getByLabel:Border Charges"
+          }
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c37"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Preferred Airline",
+        "label": "Preferred Airline",
+        "placeholder": "Choose preferred airlines",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Preferred Airline",
+        "locatorFallbacks": [
+          "input[placeholder=\"Choose preferred airlines\"]"
+        ],
+        "activationPath": [
+          {
+            "control": "Mode of Shipment",
+            "equals": "Air",
+            "kind": "select-value",
+            "triggerLocator": "getByLabel:Mode of Shipment",
+            "triggerAction": "select-by-click",
+            "value": "Air"
+          }
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c38"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Transit Port",
+        "label": "Transit Port",
+        "placeholder": "Ports",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Transit Port",
+        "locatorFallbacks": [
+          "input[placeholder=\"Ports\"]"
+        ],
+        "activationPath": [
+          {
+            "control": "Transshipment",
+            "equals": "checked",
+            "kind": "check",
+            "triggerLocator": "getByLabel:Transshipment"
+          }
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c39"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Remarks",
+        "label": "Remarks",
+        "placeholder": "Enter your remarks here...",
+        "section": "New Enquiry",
+        "domId": "remarks",
+        "locator": "getByLabel:Remarks",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Enter your remarks here...\"]",
+          "#remarks"
+        ],
+        "activationPath": [
+          {
+            "control": "Transshipment",
+            "equals": "checked",
+            "kind": "check",
+            "triggerLocator": "getByLabel:Transshipment"
+          }
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c40"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Cargo Value *",
+        "label": "Cargo Value",
+        "placeholder": "Enter cargo value",
+        "section": "New Enquiry",
+        "domId": "invoiceAmount",
+        "dataField": "invoice-amount",
+        "locator": "getByLabel:Cargo Value *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter cargo value\"]",
+          "#invoiceAmount",
+          "[data-field=\"invoice-amount\"] input"
+        ],
+        "activationPath": [
+          {
+            "control": "Insurance",
+            "equals": "checked",
+            "kind": "check",
+            "triggerLocator": "getByLabel:Insurance"
+          }
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c41"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Currency",
+        "placeholder": "Currency",
+        "value": "INR",
+        "section": "New Enquiry",
+        "dataField": "currency",
+        "containerClass": "popover-container-cargoCurrency",
+        "locator": "[class*=\"popover-container-cargoCurrency\"] input",
+        "locatorFallbacks": [
+          "input[placeholder=\"Currency\"]",
+          "[data-field=\"currency\"] input",
+          "getByLabel:Currency"
+        ],
+        "activationPath": [
+          {
+            "control": "Insurance",
+            "equals": "checked",
+            "kind": "check",
+            "triggerLocator": "getByLabel:Insurance"
+          }
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c42"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 42,
+    "reachableControls": 42,
+    "mappedColumns": 40,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [
+      {
+        "stepId": "new-enquiry-new",
+        "column": "new-enquiry-new",
+        "primary": "input[placeholder=\"0\"]",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "new-enquiry-enquiry",
+        "column": "new-enquiry-enquiry",
+        "primary": "input[placeholder=\"0\"]",
+        "reason": "duplicate locator"
+      }
+    ],
+    "coveragePct": 0.9523809523809523,
+    "threshold": 0.95,
+    "passed": false,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/enq",
+    "rules": [
+      {
+        "id": "r_0a493407",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Estimated Duties & Taxes"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_4139972a",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Clearance Entry Type"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_4c4bb819",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Export Declaration Number"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_669ccd3d",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Consignee"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_8d2fcf7e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Destination Country"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_ac1b4939",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Currency"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_ae3a50ab",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Shipper"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_c47ea1f3",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:ETD Date"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_dae74dea",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:CHA (Custom Housing Agent)"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_e26b36f7",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Voyage"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_fccceb2e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Vessel"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_fe1cb2eb",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "input[placeholder=\"Enter reference number\"]"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_ff40aad1",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Export Declaration",
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Consignee Tax ID"
+        },
+        "support": 3,
+        "contradictions": 0,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_2727f38a",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Transporter"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_3e7c07e1",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "in",
+          "value": [
+            "Air",
+            "Road"
+          ]
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Vessel Certificate"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          },
+          {
+            "probeIndex": 3,
+            "interaction": "Mode of Shipment == \"Air\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_59ebc85b",
+        "type": "ordering",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "orderBefore",
+          "target": "getByLabel:Incoterms",
+          "source": "getByLabel:Mode of Shipment"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          },
+          {
+            "probeIndex": 3,
+            "interaction": "Mode of Shipment == \"Air\""
+          }
+        ],
+        "derivation": "ordering:from-behavioral-dependency",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_5f59810b",
+        "type": "behavioral",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "constrainOptions",
+          "target": "getByLabel:Direction",
+          "source": "getByLabel:Incoterms"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 0,
+            "interaction": "Incoterms == \"EXW\""
+          },
+          {
+            "probeIndex": 1,
+            "interaction": "Incoterms == \"FCA\""
+          }
+        ],
+        "derivation": "behavioral:option-set-change",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_64608b5a",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Driver"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_6fa11a68",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Vehicle"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_78b21b16",
+        "type": "ordering",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "orderBefore",
+          "target": "getByLabel:Direction",
+          "source": "getByLabel:Incoterms"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 0,
+            "interaction": "Incoterms == \"EXW\""
+          },
+          {
+            "probeIndex": 1,
+            "interaction": "Incoterms == \"FCA\""
+          }
+        ],
+        "derivation": "ordering:from-behavioral-dependency",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_964bcd0e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Pick upUpload supporting documents"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_96e120da",
+        "type": "behavioral",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "constrainOptions",
+          "target": "getByLabel:Incoterms",
+          "source": "getByLabel:Mode of Shipment"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          },
+          {
+            "probeIndex": 3,
+            "interaction": "Mode of Shipment == \"Air\""
+          }
+        ],
+        "derivation": "behavioral:option-set-change",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_9ef43e9e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "in",
+          "value": [
+            "Pick up",
+            "Pick up And ED"
+          ]
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:ED Number"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 6,
+            "interaction": "Enquiry Type == \"Pick up\""
+          },
+          {
+            "probeIndex": 8,
+            "interaction": "Enquiry Type == \"Pick up And ED\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_d0e6400d",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "in",
+          "value": [
+            "Air",
+            "Road"
+          ]
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Preferred Carrier"
+        },
+        "support": 2,
+        "contradictions": 0,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          },
+          {
+            "probeIndex": 3,
+            "interaction": "Mode of Shipment == \"Air\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_0030b0d7",
+        "type": "behavioral",
+        "predicate": {
+          "control": "getByLabel:Direction",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "constrainOptions",
+          "target": "getByLabel:Enquiry Type",
+          "source": "getByLabel:Direction"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 4,
+            "interaction": "Direction == \"Import\""
+          }
+        ],
+        "derivation": "behavioral:option-set-change",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_00ddabbe",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Transshipment"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_0568506a",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Direction",
+          "op": "==",
+          "value": "Crosstrade"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Enquiry Type"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 5,
+            "interaction": "Direction == \"Crosstrade\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_0c645322",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "==",
+          "value": "Export Declaration"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Export DeclarationUpload supporting documents"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_13886b7d",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:P.U Wt (kg)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_159bb51d",
+        "type": "ordering",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "orderBefore",
+          "target": "getByLabel:Shipment Type",
+          "source": "getByLabel:Mode of Shipment"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "ordering:from-behavioral-dependency",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_1718925e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Gross Wt (kg)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_2079726c",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:stackability"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_26aef7b2",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Package"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_2ab8373d",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Origin City"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_2d98f6a2",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:New Enquiry"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_2e36ade3",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "==",
+          "value": "EXW"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Enquiry Type"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 0,
+            "interaction": "Incoterms == \"EXW\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_34769e3f",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "==",
+          "value": "Export Declaration"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Master BL Number"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_38a284a2",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Chg Wt (kg)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_3a2ed3cb",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Transshipment",
+          "op": "checked"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Transit Port"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 9,
+            "interaction": "Transshipment (checked)"
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_3b7ced1b",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Destination City"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_4330b7ea",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Insurance",
+          "op": "checked"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Cargo Value *"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 10,
+            "interaction": "Insurance (checked)"
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_48534390",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Transshipment",
+          "op": "checked"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Remarks"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 9,
+            "interaction": "Transshipment (checked)"
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_4d76c80b",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "==",
+          "value": "FCA"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Ex Works Address"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 1,
+            "interaction": "Incoterms == \"FCA\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_50ebfc1e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "==",
+          "value": "Export Declaration"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "input[placeholder=\"0\"]"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_5343c3ae",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "==",
+          "value": "FCA"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Enquiry Type *(select multiple)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 1,
+            "interaction": "Incoterms == \"FCA\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_548aa644",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Border Charges"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_553734cb",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Load Type"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_56cbd732",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Qty"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_5a870e80",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "==",
+          "value": "EXW"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Ex Works Address"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 0,
+            "interaction": "Incoterms == \"EXW\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_6237d2a8",
+        "type": "behavioral",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "constrainOptions",
+          "target": "getByLabel:Shipment Type",
+          "source": "getByLabel:Mode of Shipment"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "behavioral:option-set-change",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_65f8115e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Option Name"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_67afd36e",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Insurance",
+          "op": "checked"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "[class*=\"popover-container-cargoCurrency\"] input"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 10,
+            "interaction": "Insurance (checked)"
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_6cb1f0e4",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Volume (cm³)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_6e832afe",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Preferred Road Carrier"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_72452182",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Air"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Preferred Airline"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 3,
+            "interaction": "Mode of Shipment == \"Air\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_727d4a58",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Direction",
+          "op": "==",
+          "value": "Crosstrade"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Enquiry Type *(select multiple)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 5,
+            "interaction": "Direction == \"Crosstrade\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_7c4d3398",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Description"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_7f067890",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Dimensions UOM"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_8a5fcbb5",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:From"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_9719a60f",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "==",
+          "value": "Export Declaration"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "input[placeholder=\"Enter ED number\"]"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_9e803585",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Less Container LoadLCL"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_9f7958d6",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Package Type"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_a04dd865",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Vol Wt (kg)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_ace769cb",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "==",
+          "value": "EXW"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Enquiry Type *(select multiple)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 0,
+            "interaction": "Incoterms == \"EXW\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_b1eb99e8",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabelNth:New Enquiry|1"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_b3f258d3",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabelNth:New Enquiry|2"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_b4387379",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "==",
+          "value": "Export Declaration"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Preferred Transit Time"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_b5f01d62",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabelNth:New Enquiry|3"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_caad946d",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Volume UOM"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_daa69f4b",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Weight UOM"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_db9f1ca5",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:Dim (cm)"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_dda927ba",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:To"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_e1b79bc6",
+        "type": "ordering",
+        "predicate": {
+          "control": "getByLabel:Direction",
+          "op": "set"
+        },
+        "effect": {
+          "kind": "orderBefore",
+          "target": "getByLabel:Enquiry Type",
+          "source": "getByLabel:Direction"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 4,
+            "interaction": "Direction == \"Import\""
+          }
+        ],
+        "derivation": "ordering:from-behavioral-dependency",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_eb3fc42c",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:By units"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_f151a4aa",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Enquiry Type",
+          "op": "==",
+          "value": "Export Declaration"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Preferred Free Time"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 7,
+            "interaction": "Enquiry Type == \"Export Declaration\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_f60df418",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Incoterms",
+          "op": "==",
+          "value": "FCA"
+        },
+        "effect": {
+          "kind": "reveal",
+          "target": "getByLabel:Enquiry Type"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 1,
+            "interaction": "Incoterms == \"FCA\""
+          }
+        ],
+        "derivation": "structural-reveal:diff-add",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_fd6cf52b",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:POL"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      },
+      {
+        "id": "r_fd820fe3",
+        "type": "structural",
+        "predicate": {
+          "control": "getByLabel:Mode of Shipment",
+          "op": "==",
+          "value": "Road"
+        },
+        "effect": {
+          "kind": "hide",
+          "target": "getByLabel:POD"
+        },
+        "support": 1,
+        "contradictions": 0,
+        "confidence": 0.6666666666666666,
+        "evidence": [
+          {
+            "probeIndex": 2,
+            "interaction": "Mode of Shipment == \"Road\""
+          }
+        ],
+        "derivation": "structural-hide:diff-remove",
+        "trace": "automation-voltusfreight-net/enq"
+      }
+    ]
+  },
+  "dryRun": {
+    "held": 22,
+    "total": 41,
+    "steps": [
+      {
+        "id": "incoterms",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "FOB"
+      },
+      {
+        "id": "mode-of-shipment",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "Sea"
+      },
+      {
+        "id": "direction",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "Export"
+      },
+      {
+        "id": "enquiry-type",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "Freight"
+      },
+      {
+        "id": "new-enquiry",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "shipment-type",
+        "action": "select",
+        "ok": true,
+        "value": "Direct",
+        "drift": false
+      },
+      {
+        "id": "load-type",
+        "action": "combobox",
+        "ok": true,
+        "value": "Full Container LoadFCL"
+      },
+      {
+        "id": "country-of-origin",
+        "action": "combobox",
+        "ok": true,
+        "value": "Germany"
+      },
+      {
+        "id": "pol",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "pod",
+        "action": "combobox",
+        "ok": true,
+        "value": "EXW"
+      },
+      {
+        "id": "origin-city",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "destination-city",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "transshipment",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "category-1",
+        "action": "combobox",
+        "ok": true,
+        "value": "+ Add New Cargo Commodity"
+      },
+      {
+        "id": "category-2",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "ready-to-load",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "new-enquiry-new",
+        "action": "fill",
+        "ok": true,
+        "value": "1024"
+      },
+      {
+        "id": "preferred-carrier",
+        "action": "combobox",
+        "ok": true,
+        "value": "on"
+      },
+      {
+        "id": "insurance",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "customs-clearance",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "certification",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "inspection-services",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "additional-package",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "vessel-certificate",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "others",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "blackout",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "sealead",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "lashing",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "additional-information",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "enquiry-type-select-multiple",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "ex-works-address",
+        "action": "fill",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "from",
+        "action": "combobox",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "to",
+        "action": "combobox",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "border-charges",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "preferred-road-carrier",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "charges",
+        "action": "combobox",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "preferred-airline",
+        "action": "combobox",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "transit-port",
+        "action": "combobox",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "remarks",
+        "action": "fill",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "cargo-value",
+        "action": "fill",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      },
+      {
+        "id": "currency",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      }
+    ],
+    "source": "ai"
+  }
+}

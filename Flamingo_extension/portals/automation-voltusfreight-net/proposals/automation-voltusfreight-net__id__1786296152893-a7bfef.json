@@ -1,0 +1,1548 @@
+{
+  "id": "automation-voltusfreight-net__id__1786296152893-a7bfef",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "id",
+  "formName": "New Enquiry",
+  "status": "proposed",
+  "createdAt": "2026-08-09T17:22:32.893Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=Leads&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fxaTFoMW3BD1JxadHTUtQXUdSxZ9CFhQcQkhXQATFmRRTXB8AxYtVQlYbVkURFUIHxbvFswoYxL3FvgvFp8SNWVZFUhgOQBcASgRbEMWLQR5bSBsbCVxfAE0MEBcdRlVSR1zEt0wbFcSzxKBfxL7EvwEbW1hDGUVQxY1AXUcAUwZLxYwJVkpXT8STQ8WZT0vEphQdFx9eGwTEnMWfSgBBA0DHocSqxJAeR1LEnMSox6YQGcS4UkvFiMe3BkcDTMekxLYRxLsHF8SmJwsdWScAD0gEx77EvlBBChZGTMewAFXHlMeOxLrFuQlWSwBbVse-xKRBxL4RQsSyDg&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"New Enquiry\"]",
+    "steps": [
+      {
+        "id": "incoterms",
+        "bindsTo": "incoterms",
+        "locator": {
+          "primary": "getByLabel:Incoterms",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "mode-of-shipment",
+        "bindsTo": "mode-of-shipment",
+        "locator": {
+          "primary": "getByLabel:Mode of Shipment",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "direction",
+        "bindsTo": "direction",
+        "locator": {
+          "primary": "getByLabel:Direction",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "enquiry-type",
+        "bindsTo": "enquiry-type",
+        "locator": {
+          "primary": "getByLabel:Enquiry Type",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "new-enquiry",
+        "bindsTo": "new-enquiry",
+        "locator": {
+          "primary": "getByLabel:New Enquiry",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "shipment-type",
+        "bindsTo": "shipment-type",
+        "locator": {
+          "primary": "getByLabel:Shipment Type",
+          "fallbacks": []
+        },
+        "action": "select",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "load-type",
+        "bindsTo": "load-type",
+        "locator": {
+          "primary": "getByLabel:Load Type",
+          "fallbacks": [
+            "[data-field=\"transportation\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "country-of-origin",
+        "bindsTo": "country-of-origin",
+        "locator": {
+          "primary": "getByLabel:Country of Origin",
+          "fallbacks": [
+            "[class*=\"popover-container-country\"] input",
+            "input[placeholder=\"Select a country\"]",
+            "[data-field=\"country-of-origin\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "pol",
+        "bindsTo": "pol",
+        "locator": {
+          "primary": "getByLabel:POL",
+          "fallbacks": [
+            "input[placeholder=\"Country, Port, Airport\"]",
+            "[data-field=\"from-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "pod",
+        "bindsTo": "pod",
+        "locator": {
+          "primary": "getByLabel:POD",
+          "fallbacks": [
+            "input[placeholder=\"Country, Port, Airport\"]",
+            "[data-field=\"to-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "origin-city",
+        "bindsTo": "origin-city",
+        "locator": {
+          "primary": "getByLabel:Origin City",
+          "fallbacks": [
+            "input[placeholder=\"Country, City\"]",
+            "[data-field=\"from-city-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "destination-city",
+        "bindsTo": "destination-city",
+        "locator": {
+          "primary": "getByLabel:Destination City",
+          "fallbacks": [
+            "input[placeholder=\"Country, City\"]",
+            "[data-field=\"to-city-location\"] input"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"border\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "id": "transshipment",
+        "bindsTo": "transshipment",
+        "locator": {
+          "primary": "getByLabel:Transshipment",
+          "fallbacks": [
+            "#transshipment"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "category-1",
+        "bindsTo": "category-1",
+        "locator": {
+          "primary": "getByLabelNth:Category|1",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "category-2",
+        "bindsTo": "category-2",
+        "locator": {
+          "primary": "getByLabelNth:Category|2",
+          "fallbacks": [
+            "[class*=\"popover-container-enquiry\"] input",
+            "input[placeholder=\"Select a category\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "ready-to-load",
+        "bindsTo": "ready-to-load",
+        "locator": {
+          "primary": "getByLabel:Ready to Load",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "new-enquiry-new",
+        "bindsTo": "new-enquiry-new",
+        "locator": {
+          "primary": "input[placeholder=\"0\"]",
+          "fallbacks": [
+            "getByLabel:New Enquiry New"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "preferred-carrier",
+        "bindsTo": "preferred-carrier",
+        "locator": {
+          "primary": "getByLabel:Preferred Carrier",
+          "fallbacks": [
+            "input[placeholder=\"Choose sea carriers\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "insurance",
+        "bindsTo": "insurance",
+        "locator": {
+          "primary": "getByLabel:Insurance",
+          "fallbacks": [
+            "[id=\"1\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "customs-clearance",
+        "bindsTo": "customs-clearance",
+        "locator": {
+          "primary": "getByLabel:Customs Clearance",
+          "fallbacks": [
+            "[id=\"2\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "certification",
+        "bindsTo": "certification",
+        "locator": {
+          "primary": "getByLabel:Certification",
+          "fallbacks": [
+            "[id=\"3\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "inspection-services",
+        "bindsTo": "inspection-services",
+        "locator": {
+          "primary": "getByLabel:Inspection Services",
+          "fallbacks": [
+            "[id=\"4\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "additional-package",
+        "bindsTo": "additional-package",
+        "locator": {
+          "primary": "getByLabel:Additional Package",
+          "fallbacks": [
+            "[id=\"5\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "vessel-certificate",
+        "bindsTo": "vessel-certificate",
+        "locator": {
+          "primary": "getByLabel:Vessel Certificate",
+          "fallbacks": [
+            "[id=\"6\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "others",
+        "bindsTo": "others",
+        "locator": {
+          "primary": "getByLabel:Others",
+          "fallbacks": [
+            "[id=\"7\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "blackout",
+        "bindsTo": "blackout",
+        "locator": {
+          "primary": "getByLabel:blackout",
+          "fallbacks": [
+            "[id=\"50\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sealead",
+        "bindsTo": "sealead",
+        "locator": {
+          "primary": "getByLabel:SEALEAD",
+          "fallbacks": [
+            "[id=\"51\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "lashing",
+        "bindsTo": "lashing",
+        "locator": {
+          "primary": "getByLabel:Lashing",
+          "fallbacks": [
+            "[id=\"52\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "additional-information",
+        "bindsTo": "additional-information",
+        "locator": {
+          "primary": "getByLabel:Additional information",
+          "fallbacks": [
+            "textarea[placeholder=\"Anything else we need to know (target date, detailed commodity description, etc.)\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Submit\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Submit",
+      "heading": "New Enquiry",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=Leads&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fxaTFoMW3BD1JxadHTUtQXUdSxZ9CFhQcQkhXQATFmRRTXB8AxYtVQlYbVkURFUIHxbvFswoYxL3FvgvFp8SNWVZFUhgOQBcASgRbEMWLQR5bSBsbCVxfAE0MEBcdRlVSR1zEt0wbFcSzxKBfxL7EvwEbW1hDGUVQxY1AXUcAUwZLxYwJVkpXT8STQ8WZT0vEphQdFx9eGwTEnMWfSgBBA0DHocSqxJAeR1LEnMSox6YQGcS4UkvFiMe3BkcDTMekxLYRxLsHF8SmJwsdWScAD0gEx77EvlBBChZGTMewAFXHlMeOxLrFuQlWSwBbVse-xKRBxL4RQsSyDg&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Incoterms",
+        "options": [
+          "EXW",
+          "FCA",
+          "FAS",
+          "FOB",
+          "CFR",
+          "CIF",
+          "CPT",
+          "CIP",
+          "DAP",
+          "DPU",
+          "DDP",
+          "HTP"
+        ],
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Incoterms",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Mode of Shipment",
+        "options": [
+          "Sea",
+          "Road",
+          "Air"
+        ],
+        "value": "Sea",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Mode of Shipment",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Direction",
+        "options": [
+          "Export",
+          "Import",
+          "Crosstrade"
+        ],
+        "value": "Export",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Direction",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Enquiry Type",
+        "options": [
+          "Freight",
+          "Import Clearance",
+          "Clearance And Delivery",
+          "Delivery"
+        ],
+        "value": "Freight",
+        "section": "New Enquiry",
+        "composite": "button-group",
+        "locator": "getByLabel:Enquiry Type",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "New Enquiry",
+        "label": "New Enquiry",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:rm4:",
+        "section": "New Enquiry",
+        "locator": "getByLabel:New Enquiry",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "select",
+        "accessibleName": "Shipment Type",
+        "label": "Shipment Type",
+        "value": "2",
+        "options": [
+          "Direct",
+          "Indirect"
+        ],
+        "section": "New Enquiry",
+        "locator": "getByLabel:Shipment Type",
+        "locatorFallbacks": [],
+        "widgetClass": "native-select",
+        "strategy": {
+          "action": "select",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Load Type",
+        "label": "Load Type",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:rm5:",
+        "section": "New Enquiry",
+        "dataField": "transportation",
+        "locator": "getByLabel:Load Type",
+        "locatorFallbacks": [
+          "[data-field=\"transportation\"] input"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "role": "combobox",
+        "accessibleName": "Country of Origin",
+        "label": "Country of Origin",
+        "placeholder": "Select a country",
+        "section": "New Enquiry",
+        "dataField": "country-of-origin",
+        "containerClass": "popover-container-country",
+        "locator": "getByLabel:Country of Origin",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-country\"] input",
+          "input[placeholder=\"Select a country\"]",
+          "[data-field=\"country-of-origin\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "POL",
+        "label": "POL",
+        "placeholder": "Country, Port, Airport",
+        "section": "New Enquiry",
+        "dataField": "from-location",
+        "locator": "getByLabel:POL",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, Port, Airport\"]",
+          "[data-field=\"from-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "POD",
+        "label": "POD",
+        "placeholder": "Country, Port, Airport",
+        "section": "New Enquiry",
+        "dataField": "to-location",
+        "locator": "getByLabel:POD",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, Port, Airport\"]",
+          "[data-field=\"to-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c10"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Origin City",
+        "label": "Origin City",
+        "placeholder": "Country, City",
+        "section": "New Enquiry",
+        "dataField": "from-city-location",
+        "locator": "getByLabel:Origin City",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"from-city-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c11"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Destination City",
+        "label": "Destination City",
+        "placeholder": "Country, City",
+        "section": "New Enquiry",
+        "dataField": "to-city-location",
+        "locator": "getByLabel:Destination City",
+        "locatorFallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"to-city-location\"] input"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c12",
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"border\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Transshipment",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "transshipment",
+        "locator": "getByLabel:Transshipment",
+        "locatorFallbacks": [
+          "#transshipment"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c13"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Category 1",
+        "label": "Category",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:rm6:",
+        "section": "New Enquiry",
+        "locator": "getByLabelNth:Category|1",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c14"
+      },
+      {
+        "tag": "input",
+        "role": "combobox",
+        "accessibleName": "Category 2",
+        "placeholder": "Select a category",
+        "section": "New Enquiry",
+        "containerClass": "popover-container-enquiry",
+        "locator": "getByLabelNth:Category|2",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-enquiry\"] input",
+          "input[placeholder=\"Select a category\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c15"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Ready to Load",
+        "label": "Ready to Load",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:rm9:",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Ready to Load",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c16"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "New Enquiry New",
+        "label": "Preferred Transit Time",
+        "placeholder": "0",
+        "section": "New Enquiry",
+        "locator": "input[placeholder=\"0\"]",
+        "locatorFallbacks": [
+          "getByLabel:New Enquiry New"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c17"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "New Enquiry Enquiry",
+        "label": "Preferred Free Time",
+        "placeholder": "0",
+        "section": "New Enquiry",
+        "locator": "input[placeholder=\"0\"]",
+        "locatorFallbacks": [
+          "getByLabel:New Enquiry Enquiry"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c18"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "Preferred Carrier",
+        "label": "Preferred Carrier",
+        "placeholder": "Choose sea carriers",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Preferred Carrier",
+        "locatorFallbacks": [
+          "input[placeholder=\"Choose sea carriers\"]"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c19"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Insurance",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "1",
+        "locator": "getByLabel:Insurance",
+        "locatorFallbacks": [
+          "[id=\"1\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c20"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Customs Clearance",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "2",
+        "locator": "getByLabel:Customs Clearance",
+        "locatorFallbacks": [
+          "[id=\"2\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c21"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Certification",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "3",
+        "locator": "getByLabel:Certification",
+        "locatorFallbacks": [
+          "[id=\"3\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c22"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Inspection Services",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "4",
+        "locator": "getByLabel:Inspection Services",
+        "locatorFallbacks": [
+          "[id=\"4\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c23"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Additional Package",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "5",
+        "locator": "getByLabel:Additional Package",
+        "locatorFallbacks": [
+          "[id=\"5\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c24"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Vessel Certificate",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "6",
+        "locator": "getByLabel:Vessel Certificate",
+        "locatorFallbacks": [
+          "[id=\"6\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c25"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Others",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "7",
+        "locator": "getByLabel:Others",
+        "locatorFallbacks": [
+          "[id=\"7\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c26"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "blackout",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "50",
+        "locator": "getByLabel:blackout",
+        "locatorFallbacks": [
+          "[id=\"50\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c27"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "SEALEAD",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "51",
+        "locator": "getByLabel:SEALEAD",
+        "locatorFallbacks": [
+          "[id=\"51\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c28"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Lashing",
+        "value": "on",
+        "section": "New Enquiry",
+        "domId": "52",
+        "locator": "getByLabel:Lashing",
+        "locatorFallbacks": [
+          "[id=\"52\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c29"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Additional information",
+        "label": "Additional information",
+        "placeholder": "Anything else we need to know (target date, detailed commodity description, etc.)",
+        "section": "New Enquiry",
+        "locator": "getByLabel:Additional information",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Anything else we need to know (target date, detailed commodity description, etc.)\"]"
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c30"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 30,
+    "reachableControls": 30,
+    "mappedColumns": 28,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [
+      {
+        "stepId": "new-enquiry-new",
+        "column": "new-enquiry-new",
+        "primary": "input[placeholder=\"0\"]",
+        "reason": "duplicate locator",
+        "detail": {
+          "code": "duplicate-locator"
+        }
+      },
+      {
+        "stepId": "new-enquiry-enquiry",
+        "column": "new-enquiry-enquiry",
+        "primary": "input[placeholder=\"0\"]",
+        "reason": "duplicate locator",
+        "detail": {
+          "code": "duplicate-locator"
+        }
+      }
+    ],
+    "coveragePct": 0.9333333333333333,
+    "threshold": 0.95,
+    "passed": false,
+    "problems": []
+  },
+  "dryRun": {
+    "held": 23,
+    "total": 29,
+    "steps": [
+      {
+        "id": "incoterms",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "CIF"
+      },
+      {
+        "id": "mode-of-shipment",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "Sea"
+      },
+      {
+        "id": "direction",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "Export"
+      },
+      {
+        "id": "enquiry-type",
+        "action": "select-by-click",
+        "ok": true,
+        "value": "Freight"
+      },
+      {
+        "id": "new-enquiry",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "shipment-type",
+        "action": "select",
+        "ok": true,
+        "value": "Direct",
+        "drift": false
+      },
+      {
+        "id": "load-type",
+        "action": "combobox",
+        "ok": true,
+        "value": "Full Container LoadFCL"
+      },
+      {
+        "id": "country-of-origin",
+        "action": "combobox",
+        "ok": true,
+        "value": "Germany"
+      },
+      {
+        "id": "pol",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "pod",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "origin-city",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "destination-city",
+        "action": "combobox",
+        "ok": true,
+        "value": "EXW"
+      },
+      {
+        "id": "transshipment",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "category-1",
+        "action": "combobox",
+        "ok": true,
+        "value": "Animal originated products; not elsewhere specified or included (05)"
+      },
+      {
+        "id": "category-2",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "ready-to-load",
+        "action": "combobox",
+        "ok": false,
+        "note": "no options offered to pick (async search returned nothing for any probe)"
+      },
+      {
+        "id": "new-enquiry-new",
+        "action": "fill",
+        "ok": true,
+        "value": "1"
+      },
+      {
+        "id": "preferred-carrier",
+        "action": "combobox",
+        "ok": true,
+        "value": "carrier"
+      },
+      {
+        "id": "insurance",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "customs-clearance",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "certification",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "inspection-services",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "additional-package",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "vessel-certificate",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "others",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "blackout",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "sealead",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "lashing",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "additional-information",
+        "action": "fill",
+        "ok": true,
+        "value": "Fragile items, handle with care."
+      }
+    ],
+    "source": "ai"
+  },
+  "identityWarnings": [
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "aeqrtw",
+      "message": "This looks like the same form already learned as \"aeqrtw\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar2",
+      "message": "This looks like the same form already learned as \"ar2\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar3",
+      "message": "This looks like the same form already learned as \"ar3\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar4",
+      "message": "This looks like the same form already learned as \"ar4\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar7",
+      "message": "This looks like the same form already learned as \"ar7\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ard",
+      "message": "This looks like the same form already learned as \"ard\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "arqw",
+      "message": "This looks like the same form already learned as \"arqw\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "arq",
+      "message": "This looks like the same form already learned as \"arq\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "arwe",
+      "message": "This looks like the same form already learned as \"arwe\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar",
+      "message": "This looks like the same form already learned as \"ar\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "bank",
+      "message": "This looks like the same form already learned as \"bank\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "bat",
+      "message": "This looks like the same form already learned as \"bat\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "bi",
+      "message": "This looks like the same form already learned as \"bi\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "cci",
+      "message": "This looks like the same form already learned as \"cci\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "cc",
+      "message": "This looks like the same form already learned as \"cc\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "contacts",
+      "message": "This looks like the same form already learned as \"contacts\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "enq",
+      "message": "This looks like the same form already learned as \"enq\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "fgzxch",
+      "message": "This looks like the same form already learned as \"fgzxch\" (same URL) — consider re-learning under that id instead of creating a new one."
+    }
+  ]
+}

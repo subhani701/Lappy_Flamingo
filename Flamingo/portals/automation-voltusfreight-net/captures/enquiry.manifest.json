@@ -1,0 +1,32 @@
+{
+  "portal": "automation-voltusfreight-net",
+  "form": "enquiry",
+  "capturedAt": "2026-08-08T10:11:44.763Z",
+  "snapshotVersion": 1,
+  "artifacts": {
+    "snapshot": {
+      "file": "captures/enquiry.snapshot.json",
+      "sha256": "8a24e508dab94de3fe027057d589f667d54a90eb566993887ba1d9549cea50dc"
+    },
+    "widgetGraph": {
+      "file": "graphs/enquiry.widget.json",
+      "sha256": "8746e7f0a670f4456c8aa637c5a24eff4f3d7d2a26a230ab889506561730b115"
+    },
+    "stateGraph": {
+      "file": "graphs/enquiry.state.json",
+      "sha256": "06978a9d0beca37853c1a1ed9f8ac2602cd338d0c84c4fa473afb3db83b9f58f"
+    },
+    "dependencyGraph": {
+      "file": "graphs/enquiry.dependency.json",
+      "sha256": "818e116e78502686bea9cea55b7a412f0a85025dd930cf204c608401a1872088"
+    },
+    "ufm": {
+      "file": "ufm/enquiry.ufm.json",
+      "sha256": "bf13f158d6a74f4fa3b655337863076c4acf30045e895e2d9920b869b4e4b102"
+    },
+    "bindings": {
+      "file": "bindings/enquiry.bindings.json",
+      "sha256": "76914aa6d4f66ccf684c8004f98b7e8677e58cad7c19c138037be3c28f42e163"
+    }
+  }
+}

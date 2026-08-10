@@ -1,0 +1,162 @@
+{
+  "portalId": "calogi",
+  "version": 2,
+  "createdBy": "human",
+  "createdAt": "2026-07-22T00:00:00Z",
+  "entryUrl": "https://www.calogi.com/booking/air",
+  "readySelector": "form#air-booking",
+
+  "steps": [
+    {
+      "id": "mawb",
+      "bindsTo": "masterAirWaybill",
+      "locator": {
+        "primary": "getByLabel:Master Air Waybill",
+        "fallbacks": ["#mawb", "input[name='awb']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "flight-number",
+      "bindsTo": "flightNumber",
+      "locator": {
+        "primary": "getByLabel:Flight Number",
+        "fallbacks": ["#flight-number", "input[name='flightNumber']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "shipper-name",
+      "bindsTo": "shipperName",
+      "locator": {
+        "primary": "getByLabel:Shipper Name",
+        "fallbacks": ["#shipper-name", "input[name='shipperName']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "consignee-name",
+      "bindsTo": "consigneeName",
+      "locator": {
+        "primary": "getByLabel:Consignee Name",
+        "fallbacks": ["#consignee-name", "input[name='consigneeName']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "origin",
+      "bindsTo": "origin",
+      "locator": {
+        "primary": "getByLabel:Airport of Departure",
+        "fallbacks": ["#origin", "select[name='origin']"]
+      },
+      "action": "select",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "destination",
+      "bindsTo": "destination",
+      "locator": {
+        "primary": "getByLabel:Airport of Destination",
+        "fallbacks": ["#destination", "select[name='destination']"]
+      },
+      "action": "select",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "pieces",
+      "bindsTo": "pieces",
+      "locator": {
+        "primary": "getByLabel:Number of Pieces",
+        "fallbacks": ["#pieces", "input[name='pieces']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "gross-weight",
+      "bindsTo": "grossWeightKg",
+      "locator": {
+        "primary": "getByLabel:Gross Weight (kg)",
+        "fallbacks": ["#gross-weight", "input[name='grossWeight']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "chargeable-weight",
+      "bindsTo": "chargeableWeightKg",
+      "locator": {
+        "primary": "getByLabel:Chargeable Weight (kg)",
+        "fallbacks": ["#chargeable-weight", "input[name='chargeableWeight']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "nature-of-goods",
+      "bindsTo": "natureOfGoods",
+      "locator": {
+        "primary": "getByLabel:Nature and Quantity of Goods",
+        "fallbacks": ["#nature-of-goods", "input[name='natureOfGoods']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "declared-value",
+      "bindsTo": "declaredValueForCarriage",
+      "locator": {
+        "primary": "getByLabel:Declared Value for Carriage",
+        "fallbacks": ["#declared-value", "input[name='declaredValue']"]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false
+    },
+    {
+      "id": "dangerous-goods",
+      "bindsTo": "dangerousGoods",
+      "locator": {
+        "primary": "getByLabel:Dangerous Goods",
+        "fallbacks": ["#dangerous-goods", "input[name='dangerousGoods']"]
+      },
+      "action": "check",
+      "idempotent": true,
+      "required": false
+    }
+  ],
+
+  "submit": {
+    "locator": { "primary": "getByRole:button[name=Book]" },
+    "idempotent": false
+  },
+
+  "successCheck": {
+    "confirmationRegex": "^[A-Z]{3}-\\d{6,}$",
+    "readFrom": ".confirmation-panel",
+    "mustContainText": ["Booking confirmed"],
+    "errorMarkers": ["Booking failed", "Please correct the errors below"]
+  },
+
+  "healingPolicy": {
+    "autoHealActions": ["fill", "select", "check"],
+    "neverAutoHeal": ["submit"],
+    "minConfidence": 0.8,
+    "retryBudget": 2
+  }
+}

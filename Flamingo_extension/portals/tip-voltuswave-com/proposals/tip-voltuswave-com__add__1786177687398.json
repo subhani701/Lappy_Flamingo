@@ -1,0 +1,438 @@
+{
+  "id": "tip-voltuswave-com__add__1786177687398",
+  "portalId": "tip-voltuswave-com",
+  "formId": "add",
+  "formName": "Add SAP System",
+  "status": "proposed",
+  "createdAt": "2026-08-08T08:28:07.398Z",
+  "draft": {
+    "portalId": "tip-voltuswave-com",
+    "entryUrl": "https://tip.voltuswave.com/SolutionAppsList/bf49643f-8945-445f-bb0d-bb7223b910b2/menu?type=Config%20Systems&data=Ak0GEUUWCAI8BBlISV9beSE1LTUVDgEUQgEIQV5HA8S1ABYJTAsAOwHFtU1FFx1EBAdBXVkaUgAbAFlUFFRUVhdHGl5VURYBTcSAU1FIGg7FvsWzxabFvA7Fk8WaFUYDxKZFVhDEn8WIxZTFgcSXRQRLxITEuMSsxKITxaXEucSpxb8BChhYHwwWQ8S6xajFgV3FlllGxYQaQlxaX1EWFFjEhUjFtMeoU8WLBBxeEUNIR1PErhMVBMWZSQcfGVFTRlYfQk1LGUbHpceHx5IHFh3EsceMTh9axJ9LVEkNR8S_TsSBERHEnzAaRB8pHFsNCcelVxwORcS6SRZIURRSQMatxL_Fk8e7G8WZA8ebBkxZEUZJEQZXUBg",
+    "readySelector": "getByRole:heading[name=\"Add SAP System\"]",
+    "steps": [
+      {
+        "id": "add-sap-system",
+        "bindsTo": "add-sap-system",
+        "locator": {
+          "primary": "getByLabel:Add SAP System",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sid",
+        "bindsTo": "sid",
+        "locator": {
+          "primary": "getByLabel:SID *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., DEV\"]",
+            "#sid"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "instance-number",
+        "bindsTo": "instance-number",
+        "locator": {
+          "primary": "getByLabel:Instance Number *",
+          "fallbacks": [
+            "input[placeholder=\"00\"]",
+            "#system_number"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "system-name",
+        "bindsTo": "system-name",
+        "locator": {
+          "primary": "getByLabel:System Name *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Development System\"]",
+            "#system_name"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "application-server-host",
+        "bindsTo": "application-server-host",
+        "locator": {
+          "primary": "getByLabel:Application Server Host *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., dev-s4.company.com\"]",
+            "#host"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "client-number",
+        "bindsTo": "client-number",
+        "locator": {
+          "primary": "getByLabel:Client Number *",
+          "fallbacks": [
+            "input[placeholder=\"100\"]",
+            "#client"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "release-version",
+        "bindsTo": "release-version",
+        "locator": {
+          "primary": "getByLabel:Release Version",
+          "fallbacks": [
+            "input[placeholder=\"e.g., S/4HANA 2023\"]",
+            "#version"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sap-username",
+        "bindsTo": "sap-username",
+        "locator": {
+          "primary": "getByLabel:SAP Username *",
+          "fallbacks": [
+            "input[placeholder=\"SAP user\"]",
+            "#username"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sap-password",
+        "bindsTo": "sap-password",
+        "locator": {
+          "primary": "getByLabel:SAP Password *",
+          "fallbacks": [
+            "input[placeholder=\"Password\"]",
+            "#password"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Submit\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "",
+      "heading": "Add SAP System",
+      "url": "https://tip.voltuswave.com/SolutionAppsList/bf49643f-8945-445f-bb0d-bb7223b910b2/menu?type=Config%20Systems&data=Ak0GEUUWCAI8BBlISV9beSE1LTUVDgEUQgEIQV5HA8S1ABYJTAsAOwHFtU1FFx1EBAdBXVkaUgAbAFlUFFRUVhdHGl5VURYBTcSAU1FIGg7FvsWzxabFvA7Fk8WaFUYDxKZFVhDEn8WIxZTFgcSXRQRLxITEuMSsxKITxaXEucSpxb8BChhYHwwWQ8S6xajFgV3FlllGxYQaQlxaX1EWFFjEhUjFtMeoU8WLBBxeEUNIR1PErhMVBMWZSQcfGVFTRlYfQk1LGUbHpceHx5IHFh3EsceMTh9axJ9LVEkNR8S_TsSBERHEnzAaRB8pHFsNCcelVxwORcS6SRZIURRSQMatxL_Fk8e7G8WZA8ebBkxZEUZJEQZXUBg"
+    },
+    "controls": [
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Add SAP System",
+        "options": [
+          "DEV - development",
+          "No",
+          "Validate Connection"
+        ],
+        "section": "Add SAP System",
+        "composite": "button-group",
+        "locator": "getByLabel:Add SAP System",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "SID *",
+        "label": "SID",
+        "placeholder": "e.g., DEV",
+        "section": "Add SAP System",
+        "domId": "sid",
+        "locator": "getByLabel:SID *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., DEV\"]",
+          "#sid"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Instance Number *",
+        "label": "Instance Number",
+        "placeholder": "00",
+        "value": "00",
+        "section": "Add SAP System",
+        "domId": "system_number",
+        "locator": "getByLabel:Instance Number *",
+        "locatorFallbacks": [
+          "input[placeholder=\"00\"]",
+          "#system_number"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "System Name *",
+        "label": "System Name",
+        "placeholder": "e.g., Development System",
+        "section": "Add SAP System",
+        "domId": "system_name",
+        "locator": "getByLabel:System Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Development System\"]",
+          "#system_name"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Application Server Host *",
+        "label": "Application Server Host",
+        "placeholder": "e.g., dev-s4.company.com",
+        "section": "Add SAP System",
+        "domId": "host",
+        "locator": "getByLabel:Application Server Host *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., dev-s4.company.com\"]",
+          "#host"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Client Number *",
+        "label": "Client Number",
+        "placeholder": "100",
+        "value": "100",
+        "section": "Add SAP System",
+        "domId": "client",
+        "locator": "getByLabel:Client Number *",
+        "locatorFallbacks": [
+          "input[placeholder=\"100\"]",
+          "#client"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Release Version",
+        "label": "Release Version",
+        "placeholder": "e.g., S/4HANA 2023",
+        "section": "Add SAP System",
+        "domId": "version",
+        "locator": "getByLabel:Release Version",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., S/4HANA 2023\"]",
+          "#version"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "SAP Username *",
+        "label": "SAP Username",
+        "placeholder": "SAP user",
+        "section": "Add SAP System",
+        "domId": "username",
+        "locator": "getByLabel:SAP Username *",
+        "locatorFallbacks": [
+          "input[placeholder=\"SAP user\"]",
+          "#username"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "password",
+        "accessibleName": "SAP Password *",
+        "label": "SAP Password",
+        "placeholder": "Password",
+        "section": "Add SAP System",
+        "domId": "password",
+        "locator": "getByLabel:SAP Password *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Password\"]",
+          "#password"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 9,
+    "reachableControls": 9,
+    "mappedColumns": 9,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "tip-voltuswave-com/add",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 0,
+    "total": 9,
+    "steps": [
+      {
+        "id": "add-sap-system",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "no option matched the value"
+      },
+      {
+        "id": "sid",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "instance-number",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "system-name",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "application-server-host",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "client-number",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "release-version",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sap-username",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sap-password",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      }
+    ],
+    "source": "ai"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "voltus-shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The recipe contract — shared by all three planes (design doc §3)",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "verify": "tsx verify.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

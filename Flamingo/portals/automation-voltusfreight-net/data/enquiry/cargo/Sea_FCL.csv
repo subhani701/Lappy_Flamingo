@@ -1,0 +1,8 @@
+Enquiry_ID,Sea_Type,Option_no,Row_no,FCL_Option_Name,FCL_Description,FCL_Container_Type,FCL_Container_Quantity,FCL_Weight_(mt)
+ENQ0001,FCL,1,1,FCL_Option_Name_1,FCL_Description_1,20ft Standard Container,1,2000
+ENQ0001,FCL,1,2,FCL_Option_Name_1,FCL_Description_1,40ft Standard Container,2,3000
+ENQ0001,FCL,2,1,FCL_Option_Name_2,FCL_Description_2,40ft High Cube Container,3,3200
+ENQ0002,FCL,1,1,FCL_Export_1,FCL_Export_Desc_1,20ft Standard Container,2,2500
+ENQ0002,FCL,1,2,FCL_Export_1,FCL_Export_Desc_1,40ft Standard Container,1,3500
+ENQ0003,FCL,1,1,FCL_Cross_1,FCL_Cross_Desc_1,40ft High Cube Container,2,4000
+ENQ0003,FCL,1,2,FCL_Cross_1,FCL_Cross_Desc_1,20ft Standard Container,3,2800

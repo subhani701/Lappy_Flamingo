@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Flamingo RPA",
+  "version": "0.5.0",
+  "description": "Universal RPA operator plane — learns & fills login-gated portal forms (design doc §9.1)",
+
+  "permissions": ["storage", "tabs", "scripting"],
+
+  "host_permissions": [
+    "http://localhost:4100/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+
+  "action": {
+    "default_title": "Flamingo RPA",
+    "default_popup": "popup/popup.html"
+  },
+
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "capturedAt": "2026-08-08T10:11:44.763Z",
+  "base": [
+    {
+      "locator": "getByLabel:Incoterms",
+      "name": "Incoterms",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "EXW",
+        "FCA",
+        "FAS",
+        "FOB",
+        "CFR",
+        "CIF",
+        "CPT",
+        "CIP",
+        "DAP",
+        "DPU",
+        "DDP",
+        "HTP"
+      ]
+    },
+    {
+      "locator": "getByLabel:Mode of Shipment",
+      "name": "Mode of Shipment",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Sea",
+        "Road",
+        "Air"
+      ]
+    },
+    {
+      "locator": "getByLabel:Direction",
+      "name": "Direction",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Export",
+        "Import",
+        "Crosstrade"
+      ]
+    },
+    {
+      "locator": "getByLabel:Enquiry Type",
+      "name": "Enquiry Type",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Freight",
+        "Import Clearance",
+        "Clearance And Delivery",
+        "Delivery"
+      ]
+    },
+    {
+      "locator": "getByLabel:New Enquiry",
+      "name": "New Enquiry",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Shipment Type",
+      "name": "Shipment Type",
+      "widgetClass": "native-select",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Direct",
+        "Indirect"
+      ]
+    },
+    {
+      "locator": "getByLabel:Load Type",
+      "name": "Load Type",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Country of Origin",
+      "name": "Country of Origin",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:POL",
+      "name": "POL",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:POD",
+      "name": "POD",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Origin City",
+      "name": "Origin City",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Destination City",
+      "name": "Destination City",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Transshipment",
+      "name": "Transshipment",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Category",
+      "name": "Category 2",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Ready to Load",
+      "name": "Ready to Load",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "input[placeholder=\"0\"]",
+      "name": "New Enquiry Enquiry",
+      "widgetClass": "number",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Preferred Carrier",
+      "name": "Preferred Carrier",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Insurance",
+      "name": "Insurance",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Customs Clearance",
+      "name": "Customs Clearance",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Certification",
+      "name": "Certification",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Inspection Services",
+      "name": "Inspection Services",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Additional Package",
+      "name": "Additional Package",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Vessel Certificate",
+      "name": "Vessel Certificate",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Others",
+      "name": "Others",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:blackout",
+      "name": "blackout",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:SEALEAD",
+      "name": "SEALEAD",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Lashing",
+      "name": "Lashing",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Additional information",
+      "name": "Additional information",
+      "widgetClass": "textarea",
+      "enabled": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "merged": [
+    {
+      "locator": "getByLabel:Incoterms",
+      "name": "Incoterms",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "EXW",
+        "FCA",
+        "FAS",
+        "FOB",
+        "CFR",
+        "CIF",
+        "CPT",
+        "CIP",
+        "DAP",
+        "DPU",
+        "DDP",
+        "HTP"
+      ]
+    },
+    {
+      "locator": "getByLabel:Mode of Shipment",
+      "name": "Mode of Shipment",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Sea",
+        "Road",
+        "Air"
+      ]
+    },
+    {
+      "locator": "getByLabel:Direction",
+      "name": "Direction",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Export",
+        "Import",
+        "Crosstrade"
+      ]
+    },
+    {
+      "locator": "getByLabel:Enquiry Type",
+      "name": "Enquiry Type",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Freight",
+        "Import Clearance",
+        "Clearance And Delivery",
+        "Delivery"
+      ]
+    },
+    {
+      "locator": "getByLabel:New Enquiry",
+      "name": "New Enquiry",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Shipment Type",
+      "name": "Shipment Type",
+      "widgetClass": "native-select",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Direct",
+        "Indirect"
+      ]
+    },
+    {
+      "locator": "getByLabel:Load Type",
+      "name": "Load Type",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Country of Origin",
+      "name": "Country of Origin",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:POL",
+      "name": "POL",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:POD",
+      "name": "POD",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Origin City",
+      "name": "Origin City",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Destination City",
+      "name": "Destination City",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Transshipment",
+      "name": "Transshipment",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Category",
+      "name": "Category 2",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Ready to Load",
+      "name": "Ready to Load",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "input[placeholder=\"0\"]",
+      "name": "New Enquiry Enquiry",
+      "widgetClass": "number",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Preferred Carrier",
+      "name": "Preferred Carrier",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Insurance",
+      "name": "Insurance",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Customs Clearance",
+      "name": "Customs Clearance",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Certification",
+      "name": "Certification",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Inspection Services",
+      "name": "Inspection Services",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Additional Package",
+      "name": "Additional Package",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Vessel Certificate",
+      "name": "Vessel Certificate",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Others",
+      "name": "Others",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:blackout",
+      "name": "blackout",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:SEALEAD",
+      "name": "SEALEAD",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Lashing",
+      "name": "Lashing",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Additional information",
+      "name": "Additional information",
+      "widgetClass": "textarea",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Enquiry Type *(select multiple)",
+      "name": "Enquiry Type *(select multiple)",
+      "widgetClass": "button-group",
+      "enabled": true,
+      "required": false,
+      "options": [
+        "Freight",
+        "Pick up And ED",
+        "Clearance And Delivery"
+      ]
+    },
+    {
+      "locator": "getByLabel:Select Ex Works Address",
+      "name": "Select Ex Works Address",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:From",
+      "name": "From",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:To",
+      "name": "To",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Border Charges",
+      "name": "Border Charges",
+      "widgetClass": "checkbox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Preferred Road Carrier",
+      "name": "Preferred Road Carrier",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Preferred Airline",
+      "name": "Preferred Airline",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Transit Port",
+      "name": "Transit Port",
+      "widgetClass": "async-search-select",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Remarks",
+      "name": "Remarks",
+      "widgetClass": "textarea",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Cargo Value *",
+      "name": "Cargo Value *",
+      "widgetClass": "number",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "[class*=\"popover-container-cargoCurrency\"] input",
+      "name": "Currency",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    },
+    {
+      "locator": "getByLabel:Charges",
+      "name": "Charges",
+      "widgetClass": "aria-combobox",
+      "enabled": true,
+      "required": false,
+      "options": []
+    }
+  ],
+  "metrics": {
+    "attempted": 33,
+    "structuralChanges": 7,
+    "behavioralChanges": 5,
+    "edges": 9,
+    "baseControls": 28,
+    "newControls": 12,
+    "mergedControls": 40,
+    "irreversible": 2,
+    "reverted": 34,
+    "driftFromBaseAtEnd": false,
+    "multiHopEdges": 1
+  }
+}

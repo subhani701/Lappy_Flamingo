@@ -1,0 +1,349 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "entryUrl": "",
+  "readySelector": "getByRole:heading[name=\"Add new item\"]",
+  "steps": [
+    {
+      "id": "incoterms",
+      "bindsTo": "Incoterms",
+      "locator": {
+        "primary": "getByLabel:Incoterms",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "select-by-click",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "mode-of-shipment",
+      "bindsTo": "Mode_of_Shipment",
+      "locator": {
+        "primary": "getByLabel:Mode of Shipment",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "select-by-click",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "direction",
+      "bindsTo": "Direction",
+      "locator": {
+        "primary": "getByLabel:Direction",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "select-by-click",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "enquiry-type",
+      "bindsTo": "Enquiry_Type",
+      "locator": {
+        "primary": "getByLabel:Enquiry Type",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "select-by-click",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "shipment-type",
+      "bindsTo": "Shipment_Type",
+      "locator": {
+        "primary": "getByLabel:Shipment Type",
+        "fallbacks": []
+      },
+      "action": "select",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "load-type",
+      "bindsTo": "Transportation_By",
+      "locator": {
+        "primary": "getByLabel:Load Type",
+        "fallbacks": [
+          "[data-field=\"transportation\"] input"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "country-of-origin",
+      "bindsTo": "Country_of_Origin",
+      "locator": {
+        "primary": "getByLabel:Country of Origin",
+        "fallbacks": [
+          "[class*=\"popover-container-country\"] input",
+          "input[placeholder=\"Select a country\"]",
+          "[data-field=\"country-of-origin\"] input"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "pol",
+      "bindsTo": "POL",
+      "locator": {
+        "primary": "getByLabel:POL",
+        "fallbacks": [
+          "input[placeholder=\"Country, Port, Airport\"]",
+          "[data-field=\"from-location\"] input"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "pod",
+      "bindsTo": "POD",
+      "locator": {
+        "primary": "getByLabel:POD",
+        "fallbacks": [
+          "input[placeholder=\"Country, Port, Airport\"]",
+          "[data-field=\"to-location\"] input"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "origin-city",
+      "bindsTo": "From_Address",
+      "locator": {
+        "primary": "getByLabel:Origin City",
+        "fallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"from-city-location\"] input"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "destination-city",
+      "bindsTo": "To_Address",
+      "locator": {
+        "primary": "getByLabel:Destination City",
+        "fallbacks": [
+          "input[placeholder=\"Country, City\"]",
+          "[data-field=\"to-city-location\"] input"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "category-1",
+      "bindsTo": "Category",
+      "locator": {
+        "primary": "getByLabel:Category",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "ready-to-load",
+      "bindsTo": "Ready_to_Load",
+      "locator": {
+        "primary": "getByLabel:Ready to Load",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "preferred-transit-time",
+      "bindsTo": "Preferred_Transit_Time",
+      "locator": {
+        "primary": "getByLabel:Preferred Transit Time",
+        "fallbacks": [
+          "input[placeholder=\"0\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "preferred-free-time",
+      "bindsTo": "Preferred_Free_Time",
+      "locator": {
+        "primary": "getByLabel:Preferred Free Time",
+        "fallbacks": [
+          "input[placeholder=\"0\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "preferred-carrier",
+      "bindsTo": "Preferred_Carrier",
+      "locator": {
+        "primary": "getByLabel:Preferred Carrier",
+        "fallbacks": [
+          "input[placeholder=\"Choose sea carriers\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "open-add-new-service",
+      "locator": {
+        "primary": "getByRole:button[name=\"Add New Service\"]",
+        "fallbacks": []
+      },
+      "action": "click",
+      "idempotent": false,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "associated-services-name",
+      "bindsTo": "Associated_Services",
+      "locator": {
+        "primary": "getByLabel:Associated Services Name *",
+        "fallbacks": [
+          "input[placeholder=\"e.g., Insurance, Warehousing, Customs Clearance, Documentation\"]",
+          "[id=\":r14r:-form-item\"]",
+          "input[name=\"associated_services_name\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "additional-information",
+      "bindsTo": "Additional_Information",
+      "locator": {
+        "primary": "getByLabel:Additional information",
+        "fallbacks": [
+          "textarea[placeholder=\"Anything else we need to know (target date, detailed commodity description, etc.)\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Create\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "version": 1,
+  "createdBy": "human",
+  "createdAt": "2026-07-29T07:30:08.296Z",
+  "entryUrl": "",
+  "readySelector": "getByRole:heading[name=\"Create Competitive Intelligence\"]",
+  "steps": [
+    {
+      "id": "competitor-name",
+      "bindsTo": "Compititer_Name",
+      "locator": {
+        "primary": "getByLabel:Competitor Name *",
+        "fallbacks": [
+          "input[placeholder=\"Enter competitor name\"]",
+          "[id=\":rr7:-form-item\"]",
+          "input[name=\"competitor_name\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "market-share",
+      "bindsTo": "Market_Share",
+      "locator": {
+        "primary": "getByLabel:Market Share (%) *",
+        "fallbacks": [
+          "input[placeholder=\"e.g., 25.5\"]",
+          "[id=\":rr8:-form-item\"]",
+          "input[name=\"competitor_market_share_percent\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "service-offerings",
+      "bindsTo": "Service_Offerings",
+      "locator": {
+        "primary": "getByLabel:Service Offerings",
+        "fallbacks": [
+          "[class*=\"popover-container-service_offerings\"] input",
+          "input[placeholder=\"Select service offerings\"]"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "geographic-coverage",
+      "bindsTo": "Geographical_Coverage",
+      "locator": {
+        "primary": "getByLabel:Geographic Coverage",
+        "fallbacks": [
+          "[class*=\"popover-container-geographical_coverage_id\"] input",
+          "input[placeholder=\"Select geographic coverage\"]"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "pricing-strategies",
+      "bindsTo": "Pricing_Strategies",
+      "locator": {
+        "primary": "getByLabel:Pricing Strategies",
+        "fallbacks": [
+          "[class*=\"popover-container-pricing_strategy_id\"] input",
+          "input[placeholder=\"Select pricing strategies\"]"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "capacity-teus-per-week",
+      "bindsTo": "Capacity",
+      "locator": {
+        "primary": "getByLabel:Capacity (TEUs per week) *",
+        "fallbacks": [
+          "input[placeholder=\"0\"]",
+          "[id=\":rri:-form-item\"]",
+          "input[name=\"capacity_teu_per_week\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "cost-of-transport",
+      "bindsTo": "Cost_of_Transport",
+      "locator": {
+        "primary": "getByLabel:Cost of Transport *",
+        "fallbacks": [
+          "input[placeholder=\"0.00\"]",
+          "[id=\":rrj:-form-item\"]",
+          "input[name=\"cost_of_transport\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "route-name",
+      "bindsTo": "Route_Name",
+      "locator": {
+        "primary": "getByLabel:Route Name *",
+        "fallbacks": [
+          "input[placeholder=\"Enter route name\"]",
+          "[id=\":rrk:-form-item\"]",
+          "input[name=\"shipping_routes.0.route_name\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "transit-time-days",
+      "bindsTo": "Transit_Time",
+      "locator": {
+        "primary": "getByLabel:Transit Time (days) *",
+        "fallbacks": [
+          "input[placeholder=\"e.g., 5\"]",
+          "[id=\":rrl:-form-item\"]",
+          "input[name=\"shipping_routes.0.transit_time\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "origin",
+      "bindsTo": "Origin",
+      "locator": {
+        "primary": "getByLabel:Origin",
+        "fallbacks": [
+          "input[placeholder=\"Search ports...\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "destination",
+      "bindsTo": "Destination",
+      "locator": {
+        "primary": "getByLabel:Destination",
+        "fallbacks": [
+          "input[placeholder=\"Search ports...\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Create\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  },
+  "successCheck": {
+    "confirmationRegex": "^[A-Z]{3}-\\d{4,}$",
+    "readFrom": "css:body",
+    "mustContainText": [
+      "created"
+    ],
+    "errorMarkers": [
+      "error"
+    ]
+  },
+  "healingPolicy": {
+    "autoHealActions": [
+      "fill",
+      "select",
+      "check",
+      "combobox"
+    ],
+    "neverAutoHeal": [
+      "submit"
+    ],
+    "minConfidence": 0.8,
+    "retryBudget": 2
+  }
+}

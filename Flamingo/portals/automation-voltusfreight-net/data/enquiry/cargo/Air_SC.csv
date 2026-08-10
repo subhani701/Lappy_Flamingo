@@ -1,0 +1,7 @@
+Enquiry_ID,Option_no,Row_no,SC_Option_Name,SC_Description,SC_By_units,SC_Package_Type,SC_Stackability,SC_Dimensions_L,SC_Dimensions_B,SC_Dimensions_H,SC_Dimensions_Metrics,SC_Quantity,SC_Gross_Weight,SC_Gross_Weight_Metrics,SC_Weight,SC_Weight_Metrics,SC_Volume,SC_Volume_Metrics
+ENQ0006,1,1,SC_Option_Name_1,SC_Description_1,ON,Cask,Yes,10,10,10,cm,2,20,kg,400,mt,5000,cbm
+ENQ0006,1,2,SC_Option_Name_1_2,SC_Description_1_2,ON,Case,No,20,20,20,m,3,30,mt,500,kg,6000,cm3
+ENQ0006,2,1,SC_Option_Name_2,SC_Description_2,OFF,Create,Yes,30,30,30,m,4,40,mt,600,kg,7000,cm3
+ENQ0006,2,2,SC_Option_Name_2_2,SC_Description_2_2,OFF,Cylinder,No,40,40,40,cm,5,50,kg,700,mt,8000,cbm
+ENQ0011,1,1,SC_Cross_1,SC_Cross_Desc_1,ON,Cask,Yes,15,15,15,cm,3,25,kg,450,mt,5500,cbm
+ENQ0011,1,2,SC_Cross_1_2,SC_Cross_Desc_1_2,ON,Case,No,25,25,25,m,4,35,mt,550,kg,6500,cm3

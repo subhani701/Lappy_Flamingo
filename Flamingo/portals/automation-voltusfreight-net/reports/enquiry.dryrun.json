@@ -1,0 +1,201 @@
+{
+  "ranAt": "2026-08-08T10:21:07.755Z",
+  "fieldsHeld": 18,
+  "fieldsTotal": 29,
+  "reverted": [
+    "category-2",
+    "destination-city",
+    "currency",
+    "load-type",
+    "mode-of-shipment",
+    "direction",
+    "enquiry-type",
+    "pol",
+    "preferred-carrier",
+    "ready-to-load",
+    "new-enquiry-enquiry"
+  ],
+  "readBack": [
+    {
+      "id": "additional-package",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "additional-information",
+      "found": true,
+      "value": "Please ensure the cargo is palletized and wrapped securely for sea transport."
+    },
+    {
+      "id": "category-2",
+      "found": true,
+      "value": ""
+    },
+    {
+      "id": "certification",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "customs-clearance",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "destination-city",
+      "found": true,
+      "value": ""
+    },
+    {
+      "id": "inspection-services",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "insurance",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "currency",
+      "found": true,
+      "value": "INR"
+    },
+    {
+      "id": "cargo-value",
+      "found": true,
+      "value": "25000"
+    },
+    {
+      "id": "lashing",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "load-type",
+      "found": true,
+      "value": "Select Load Type"
+    },
+    {
+      "id": "mode-of-shipment",
+      "found": true,
+      "value": "1"
+    },
+    {
+      "id": "border-charges",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "from",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "incoterms",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "direction",
+      "found": true,
+      "value": "1"
+    },
+    {
+      "id": "enquiry-type",
+      "found": true,
+      "value": "1"
+    },
+    {
+      "id": "enquiry-type-select-multiple",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "origin-city",
+      "found": true,
+      "value": "Hamburg"
+    },
+    {
+      "id": "others",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "pod",
+      "found": true,
+      "value": "Singapore Port"
+    },
+    {
+      "id": "pol",
+      "found": true,
+      "value": ""
+    },
+    {
+      "id": "preferred-airline",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "preferred-carrier",
+      "found": true,
+      "value": ""
+    },
+    {
+      "id": "preferred-road-carrier",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "ready-to-load",
+      "found": true,
+      "value": "2023"
+    },
+    {
+      "id": "sealead",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "shipment-type",
+      "found": true,
+      "value": "Direct"
+    },
+    {
+      "id": "to",
+      "found": false,
+      "value": ""
+    },
+    {
+      "id": "transshipment",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "remarks",
+      "found": true,
+      "value": "Fragile items, handle with care."
+    },
+    {
+      "id": "transit-port",
+      "found": true,
+      "value": "Port Klang"
+    },
+    {
+      "id": "vessel-certificate",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "blackout",
+      "found": true,
+      "value": "Yes"
+    },
+    {
+      "id": "new-enquiry-enquiry",
+      "found": true,
+      "value": "2023"
+    }
+  ],
+  "submitted": false
+}

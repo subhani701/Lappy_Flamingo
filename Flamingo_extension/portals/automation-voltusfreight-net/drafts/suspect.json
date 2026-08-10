@@ -1,0 +1,148 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "entryUrl": "",
+  "readySelector": "getByRole:heading[name=\"New Suspect\"]",
+  "steps": [
+    {
+      "id": "org-name",
+      "bindsTo": "Organization_Name",
+      "locator": {
+        "primary": "getByLabel:Organization Name",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "strategy": "type-and-enter"
+    },
+    {
+      "id": "industry",
+      "bindsTo": "Industry",
+      "locator": {
+        "primary": "getByLabel:Industry",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains"
+      }
+    },
+    {
+      "id": "source",
+      "bindsTo": "Source",
+      "locator": {
+        "primary": "getByLabel:Source",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains"
+      }
+    },
+    {
+      "id": "external-person",
+      "bindsTo": "External_Person",
+      "locator": {
+        "primary": "getByLabel:External Person",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false
+    },
+    {
+      "id": "internal-person",
+      "bindsTo": "Internal_Person",
+      "locator": {
+        "primary": "getByLabel:Internal Person",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "contact-name",
+      "bindsTo": "Contact_Name",
+      "locator": {
+        "primary": "getByLabel:Contact Name",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "email",
+      "bindsTo": "Email",
+      "locator": {
+        "primary": "getByLabel:Email",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "phone",
+      "bindsTo": "Phone",
+      "locator": {
+        "primary": "getByLabel:Phone",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "digits"
+      }
+    },
+    {
+      "id": "notes",
+      "bindsTo": "Notes",
+      "locator": {
+        "primary": "getByLabel:Notes",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    },
+    {
+      "id": "website",
+      "bindsTo": "Website_URL",
+      "locator": {
+        "primary": "getByLabel:Website URL",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Save Suspect\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  }
+}

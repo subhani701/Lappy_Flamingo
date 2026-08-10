@@ -1,0 +1,166 @@
+- region "Notifications alt+T"
+- banner:
+  - button:
+    - img
+  - button:
+    - img
+  - button "Company Logo":
+    - img "Company Logo"
+  - button "Home":
+    - img
+    - text: Home
+  - text: L Leads
+  - combobox:
+    - paragraph: Ras Al Khaimah
+    - img
+  - button:
+    - img
+  - img
+  - text: Ai
+  - switch "Ai"
+  - button "4":
+    - img
+    - text: "4"
+  - button:
+    - img
+  - button:
+    - img
+  - button:
+    - img
+  - button:
+    - img
+  - button "LO"
+- button " Leads"
+- button " My Leads"
+- img
+- textbox "Search..."
+- text:  All Leads  Suspects  Prospects  Opportunity  Customer FindBorderBarSize All Leads Auto_test_0724_1111 Opportunity Details
+- img
+- text: enq-new
+- img
+- img
+- heading "Enquiry" [level=2]
+- combobox: International (SI)
+- text: A
+- paragraph: Auto_test_0724_1111
+- paragraph: "Code: auto_test_0724_1111"
+- button "View History"
+- text: Incoterms *
+- button "EXW"
+- text: Ex Works
+- button "FCA"
+- text: Free Carrier
+- button "FAS"
+- text: Free Alongside Ship
+- button "FOB"
+- text: Free on Board
+- button "CFR"
+- text: Cost and Freight
+- button "CIF"
+- text: Cost, Insurance & Freight
+- button "CPT"
+- text: Carriage Paid To
+- button "CIP"
+- text: Carriage & Insurance Paid To
+- button "DAP"
+- text: Delivered at Place
+- button "DPU"
+- text: Delivered at Place Unloaded
+- button "DDP"
+- text: Delivered Duty Paid
+- button "HTP"
+- text: new test
+- button "Add Incoterm":
+  - img
+- text: Mode of Shipment *
+- img
+- text: Sea
+- img
+- text: Road
+- img
+- text: Air Direction *
+- img
+- text: Export
+- img
+- text: Import
+- img
+- text: Crosstrade Enquiry Type *
+- img
+- text: Freight
+- img
+- text: Import Clearance
+- img
+- text: Clearance And Delivery
+- img
+- text: Delivery Shipment Type *
+- combobox:
+  - option "Direct"
+  - option "Indirect" [selected]
+- text: Load Type *
+- combobox: Select Load Type
+- text: Country of Origin *
+- combobox "Dropdown"
+- text: POL *
+- textbox "Country, Port, Airport"
+- img
+- text: POD *
+- textbox "Country, Port, Airport"
+- img
+- text: Origin City
+- textbox "Country, City"
+- img
+- text: Destination City
+- textbox "Country, City"
+- img
+- checkbox "Transshipment"
+- text: Transshipment Category
+- button "HS CODES"
+- combobox "Category"
+- text: Ready to Load
+- button "dd/MM/yyyy":
+  - img
+  - text: dd/MM/yyyy
+- text: Preferred Transit Time
+- spinbutton
+- text: days Preferred Free Time
+- spinbutton
+- text: days Preferred Carrier
+- textbox "Choose sea carriers"
+- button:
+  - img
+- text: Associated services
+- button "Add New Service":
+  - img
+  - text: Add New Service
+- checkbox "Insurance"
+- text: Insurance
+- checkbox "Customs Clearance"
+- text: Customs Clearance
+- checkbox "Certification"
+- text: Certification
+- checkbox "Inspection Services"
+- text: Inspection Services
+- checkbox "Additional Package"
+- text: Additional Package
+- checkbox "Vessel Certificate"
+- text: Vessel Certificate
+- checkbox "Others"
+- text: Others
+- checkbox "blackout"
+- text: blackout
+- checkbox "SEALEAD"
+- text: SEALEAD
+- checkbox "Lashing"
+- text: Lashing Additional information
+- textbox "Anything else we need to know (target date, detailed commodity description, etc.)"
+- button "Submit"
+- text: All Leads Auto_test_0724_1111 Opportunity Details enq-new
+- button:
+  - img
+- button "Recommendations":
+  - img
+- button "Document Extractions":
+  - img
+  - text: "1"
+- button "Exports":
+  - img

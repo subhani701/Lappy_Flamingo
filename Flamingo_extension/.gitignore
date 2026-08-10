@@ -1,0 +1,12 @@
+node_modules/
+
+# Secrets. An API key is a password; if it lands in git it is in the history
+# forever, and this repo is on GitHub. NEVER commit a real .env.
+.env
+# Auth/session state captures — credentials, never commit.
+*.authx
+claudeb.authx
+dist/
+
+# Trace run artifacts (screenshots + jsonl) — regenerable diagnostics, can be large.
+portals/*/traces/

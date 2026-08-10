@@ -1,0 +1,766 @@
+{
+  "id": "tip-voltuswave-com__sap__1786177386071",
+  "portalId": "tip-voltuswave-com",
+  "formId": "sap",
+  "formName": "Application Launcher",
+  "status": "proposed",
+  "createdAt": "2026-08-08T08:23:06.071Z",
+  "draft": {
+    "portalId": "tip-voltuswave-com",
+    "entryUrl": "https://tip.voltuswave.com/SolutionAppsList/bf49643f-8945-445f-bb0d-bb7223b910b2/menu?type=Config%20Systems&data=Ak0GEUUWCAI8BBlISV9beSE1LTUVDgEUQgEIQV5HA8S1ABYJTAsAOwHFtU1FFx1EBAdBXVkaUgAbAFlUFFRUVhdHGl5VURYBTcSAU1FIGg7FvsWzxabFvA7Fk8WaFUYDxKZFVhDEn8WIxZTFgcSXRQRLxITEuMSsxKITxaXEucSpxb8BChhYHwwWQ8S6xajFgV3FlllGxYQaQlxaX1EWFFjEhUjFtMeoU8WLBBxeEUNIR1PErhMVBMWZSQcfGVFTRlYfQk1LGUbHpceHx5IHFh3EsceMTh9axJ9LVEkNR8S_TsSBERHEnzAaRB8pHFsNCcelVxwORcS6SRZIURRSQMatxL_Fk8e7G8WZA8ebBkxZEUZJEQZXUBg",
+    "readySelector": "getByRole:heading[name=\"Application Launcher\"]",
+    "steps": [
+      {
+        "id": "options",
+        "bindsTo": "options",
+        "locator": {
+          "primary": "getByLabel:options",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "applications",
+        "bindsTo": "applications",
+        "locator": {
+          "primary": "getByLabel:Applications",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "systemenvironmenthostversionstatusproduc",
+        "bindsTo": "systemenvironmenthostversionstatusproduc",
+        "locator": {
+          "primary": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+          "fallbacks": []
+        },
+        "action": "select-by-click",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "select-by-click",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "config-systems",
+        "bindsTo": "config-systems",
+        "locator": {
+          "primary": "getByLabel:Config Systems",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "4-apps",
+        "bindsTo": "4-apps",
+        "locator": {
+          "primary": "getByLabel:4 Apps",
+          "fallbacks": [
+            "input[placeholder=\"Search Apps...\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "total4active1degraded0offline3-1",
+        "bindsTo": "total4active1degraded0offline3-1",
+        "locator": {
+          "primary": "getByLabelNth:Total4Active1Degraded0Offline3|1",
+          "fallbacks": [
+            "input[placeholder=\"Search by SID, name, or host...\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "total4active1degraded0offline3-2",
+        "bindsTo": "total4active1degraded0offline3-2",
+        "locator": {
+          "primary": "getByLabelNth:Total4Active1Degraded0Offline3|2",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "all-environments",
+        "bindsTo": "all-environments",
+        "locator": {
+          "primary": "getByLabel:All Environments",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sap-systems-1",
+        "bindsTo": "sap-systems-1",
+        "locator": {
+          "primary": "getByLabelNth:SAP Systems|1",
+          "fallbacks": [
+            "[id=\"radix-:r4m:\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sap-systems-2",
+        "bindsTo": "sap-systems-2",
+        "locator": {
+          "primary": "getByLabelNth:SAP Systems|2",
+          "fallbacks": [
+            "[id=\"radix-:r4o:\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sap-systems-3",
+        "bindsTo": "sap-systems-3",
+        "locator": {
+          "primary": "getByLabelNth:SAP Systems|3",
+          "fallbacks": [
+            "[id=\"radix-:r4q:\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sap-systems-4",
+        "bindsTo": "sap-systems-4",
+        "locator": {
+          "primary": "getByLabelNth:SAP Systems|4",
+          "fallbacks": [
+            "[id=\"radix-:r4s:\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "menu-trigger",
+        "verify": {
+          "readBack": "text",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Submit\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "",
+      "heading": "Application Launcher",
+      "url": "https://tip.voltuswave.com/SolutionAppsList/bf49643f-8945-445f-bb0d-bb7223b910b2/menu?type=Config%20Systems&data=Ak0GEUUWCAI8BBlISV9beSE1LTUVDgEUQgEIQV5HA8S1ABYJTAsAOwHFtU1FFx1EBAdBXVkaUgAbAFlUFFRUVhdHGl5VURYBTcSAU1FIGg7FvsWzxabFvA7Fk8WaFUYDxKZFVhDEn8WIxZTFgcSXRQRLxITEuMSsxKITxaXEucSpxb8BChhYHwwWQ8S6xajFgV3FlllGxYQaQlxaX1EWFFjEhUjFtMeoU8WLBBxeEUNIR1PErhMVBMWZSQcfGVFTRlYfQk1LGUbHpceHx5IHFh3EsceMTh9axJ9LVEkNR8S_TsSBERHEnzAaRB8pHFsNCcelVxwORcS6SRZIURRSQMatxL_Fk8e7G8WZA8ebBkxZEUZJEQZXUBg"
+    },
+    "controls": [
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "options",
+        "options": [
+          "Home",
+          "VT",
+          "tip_dev"
+        ],
+        "composite": "button-group",
+        "locator": "getByLabel:options",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "Applications",
+        "options": [
+          "SAP System",
+          "Clients List",
+          "RFC Destinations",
+          "Technical Users",
+          "CALM Landscape"
+        ],
+        "section": "Applications",
+        "composite": "button-group",
+        "locator": "getByLabel:Applications",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "SystemEnvironmentHostVersionStatusProductionUpdated 1",
+        "options": [
+          "S4H",
+          "CAL-2023-FPS02"
+        ],
+        "section": "SAP Systems",
+        "composite": "button-group",
+        "locator": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "SystemEnvironmentHostVersionStatusProductionUpdated 2",
+        "options": [
+          "S4H",
+          "CAL-2023-FPS03"
+        ],
+        "section": "SAP Systems",
+        "composite": "button-group",
+        "locator": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "SystemEnvironmentHostVersionStatusProductionUpdated 3",
+        "options": [
+          "S4H",
+          "S4H VOLTUS"
+        ],
+        "section": "SAP Systems",
+        "composite": "button-group",
+        "locator": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "div",
+        "role": "group",
+        "accessibleName": "SystemEnvironmentHostVersionStatusProductionUpdated 4",
+        "options": [
+          "S4H",
+          "SAP S/4HANA 2025 CAL"
+        ],
+        "section": "SAP Systems",
+        "composite": "button-group",
+        "locator": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "locatorFallbacks": [],
+        "widgetClass": "button-group",
+        "strategy": {
+          "action": "select-by-click",
+          "inputTier": "native",
+          "strategy": "select-by-click",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "Config Systems",
+        "label": "Config Systems",
+        "ariaHasPopup": "dialog",
+        "listboxId": "radix-:r2a:",
+        "locator": "getByLabel:Config Systems",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "accessibleName": "4 Apps",
+        "label": "4 Apps",
+        "placeholder": "Search Apps...",
+        "section": "Applications",
+        "locator": "getByLabel:4 Apps",
+        "locatorFallbacks": [
+          "input[placeholder=\"Search Apps...\"]"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Total4Active1Degraded0Offline3 1",
+        "label": "Total4Active1Degraded0Offline3",
+        "placeholder": "Search by SID, name, or host...",
+        "section": "SAP Systems",
+        "locator": "getByLabelNth:Total4Active1Degraded0Offline3|1",
+        "locatorFallbacks": [
+          "input[placeholder=\"Search by SID, name, or host...\"]"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Total4Active1Degraded0Offline3 2",
+        "label": "Total4Active1Degraded0Offline3",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r45:",
+        "section": "SAP Systems",
+        "locator": "getByLabelNth:Total4Active1Degraded0Offline3|2",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c10"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "All Environments",
+        "label": "All Environments",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r46:",
+        "section": "SAP Systems",
+        "locator": "getByLabel:All Environments",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c11"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "SAP Systems 1",
+        "label": "-",
+        "ariaHasPopup": "menu",
+        "section": "SAP Systems",
+        "domId": "radix-:r4m:",
+        "locator": "getByLabelNth:SAP Systems|1",
+        "locatorFallbacks": [
+          "[id=\"radix-:r4m:\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "supported": true,
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          }
+        },
+        "id": "c12"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "SAP Systems 2",
+        "label": "-",
+        "ariaHasPopup": "menu",
+        "section": "SAP Systems",
+        "domId": "radix-:r4o:",
+        "locator": "getByLabelNth:SAP Systems|2",
+        "locatorFallbacks": [
+          "[id=\"radix-:r4o:\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "supported": true,
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          }
+        },
+        "id": "c13"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "SAP Systems 3",
+        "label": "-",
+        "ariaHasPopup": "menu",
+        "section": "SAP Systems",
+        "domId": "radix-:r4q:",
+        "locator": "getByLabelNth:SAP Systems|3",
+        "locatorFallbacks": [
+          "[id=\"radix-:r4q:\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "supported": true,
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          }
+        },
+        "id": "c14"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "accessibleName": "SAP Systems 4",
+        "label": "-",
+        "ariaHasPopup": "menu",
+        "section": "SAP Systems",
+        "domId": "radix-:r4s:",
+        "locator": "getByLabelNth:SAP Systems|4",
+        "locatorFallbacks": [
+          "[id=\"radix-:r4s:\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "supported": true,
+          "strategy": "menu-trigger",
+          "verify": {
+            "readBack": "text",
+            "match": "contains",
+            "normalize": "none"
+          }
+        },
+        "id": "c15"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 15,
+    "reachableControls": 15,
+    "mappedColumns": 11,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [
+      {
+        "stepId": "systemenvironmenthostversionstatusproduc",
+        "column": "systemenvironmenthostversionstatusproduc",
+        "primary": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "systemenvironmenthostversionstatusproduc-2",
+        "column": "systemenvironmenthostversionstatusproduc-2",
+        "primary": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "systemenvironmenthostversionstatusproduc-2-2",
+        "column": "systemenvironmenthostversionstatusproduc-2-2",
+        "primary": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "systemenvironmenthostversionstatusproduc-2-2-2",
+        "column": "systemenvironmenthostversionstatusproduc-2-2-2",
+        "primary": "getByLabel:SystemEnvironmentHostVersionStatusProductionUpdated",
+        "reason": "duplicate locator"
+      }
+    ],
+    "coveragePct": 0.7333333333333333,
+    "threshold": 0.95,
+    "passed": false,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "tip-voltuswave-com/sap",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 0,
+    "total": 12,
+    "steps": [
+      {
+        "id": "options",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "no option matched the value"
+      },
+      {
+        "id": "applications",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "no option matched the value"
+      },
+      {
+        "id": "systemenvironmenthostversionstatusproduc",
+        "action": "select-by-click",
+        "ok": false,
+        "note": "no option matched the value"
+      },
+      {
+        "id": "config-systems",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "4-apps",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "total4active1degraded0offline3-1",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "total4active1degraded0offline3-2",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "all-environments",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sap-systems-1",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sap-systems-2",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sap-systems-3",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sap-systems-4",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      }
+    ],
+    "source": "ai"
+  }
+}

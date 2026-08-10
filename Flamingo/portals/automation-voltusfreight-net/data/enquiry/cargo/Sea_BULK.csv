@@ -1,0 +1,4 @@
+Enquiry_ID,Option_no,Row_no,BULK_Option_Name,BULK_Description,BULK_Ship_type,BULK_Gross_weight,BULK_Loading_rate,BULK_Discharging_rate
+ENQ0003,1,1,BULK_Option_Name_1,BULK_Description_1,Container Ship,2000,500,3000
+ENQ0003,1,2,BULK_Option_Name_1_2,BULK_Option_Name_1_2,Bulk Carrier,4000,700,4000
+ENQ0003,2,1,BULK_Option_Name_2,BULK_Option_Name_2,Tanker,10000,800,5000

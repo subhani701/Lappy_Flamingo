@@ -1,0 +1,33 @@
+- region "Notifications alt+T"
+- dialog "New Suspect":
+  - heading "New Suspect" [level=2]
+  - text: Organization Name *
+  - textbox "Organization Name *":
+    - /placeholder: Enter organization name
+  - text: Industry
+  - textbox "Select industry"
+  - img
+  - text: Source
+  - combobox "Source": Select source
+  - text: Contact Name
+  - textbox "Contact Name":
+    - /placeholder: Enter contact name
+  - text: Email *
+  - textbox "Enter email address"
+  - text: Phone
+  - button "IN +91":
+    - img "IN"
+    - text: "+91"
+    - img
+  - textbox "Enter phone number"
+  - text: Notes
+  - textbox "Notes":
+    - /placeholder: Add any additional information about this suspect...
+  - text: Website URL
+  - textbox "Website URL":
+    - /placeholder: Enter website URL
+  - button "Cancel"
+  - button "Save Suspect"
+  - button "Close":
+    - img
+    - text: Close

@@ -1,0 +1,51 @@
+- banner:
+  - heading "CALOGI" [level=1]
+  - paragraph: dnata Cargo · Air Waybill Booking
+- main:
+  - heading "Air Waybill" [level=2]
+  - text: Master Air Waybill
+  - textbox "Master Air Waybill"
+  - text: Flight Number
+  - textbox "Flight Number"
+  - heading "Parties" [level=2]
+  - text: Shipper Name
+  - textbox "Shipper Name"
+  - text: Consignee Name
+  - textbox "Consignee Name"
+  - heading "Routing" [level=2]
+  - text: Airport of Departure
+  - combobox "Airport of Departure":
+    - option "— select —" [selected]
+    - option "DXB — Dubai International"
+    - option "DWC — Al Maktoum International"
+    - option "AUH — Abu Dhabi"
+    - option "SHJ — Sharjah"
+    - option "HYD — Hyderabad"
+    - option "BOM — Mumbai"
+    - option "DEL — Delhi"
+    - option "MAA — Chennai"
+  - text: Airport of Destination
+  - combobox "Airport of Destination":
+    - option "— select —" [selected]
+    - option "DXB — Dubai International"
+    - option "DWC — Al Maktoum International"
+    - option "AUH — Abu Dhabi"
+    - option "SHJ — Sharjah"
+    - option "HYD — Hyderabad"
+    - option "BOM — Mumbai"
+    - option "DEL — Delhi"
+    - option "MAA — Chennai"
+  - heading "Cargo" [level=2]
+  - text: Number of Pieces
+  - spinbutton "Number of Pieces"
+  - text: Gross Weight (kg)
+  - spinbutton "Gross Weight (kg)"
+  - text: Chargeable Weight (kg)
+  - spinbutton "Chargeable Weight (kg)"
+  - text: Nature and Quantity of Goods
+  - textbox "Nature and Quantity of Goods"
+  - text: Declared Value for Carriage
+  - textbox "Declared Value for Carriage"
+  - text: Dangerous Goods
+  - checkbox "Dangerous Goods"
+  - button "Book"

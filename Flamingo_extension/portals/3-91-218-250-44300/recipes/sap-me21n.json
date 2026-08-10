@@ -1,0 +1,3600 @@
+{
+  "portalId": "3-91-218-250-44300",
+  "version": 1,
+  "createdBy": "human",
+  "createdAt": "2026-08-07T14:06:09.099Z",
+  "entryUrl": "https://3.91.218.250:44300/sap/bc/gui/sap/its/webgui/?sap-client=100&sap-language=EN#",
+  "readySelector": "getByRole:heading[name=\"Create Purchase Order\"]",
+  "steps": [
+    {
+      "id": "message-bar",
+      "bindsTo": "message-bar",
+      "locator": {
+        "primary": "getByLabel:Message Bar",
+        "fallbacks": []
+      },
+      "action": "select-by-click",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "select-by-click",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "menu",
+      "bindsTo": "menu",
+      "locator": {
+        "primary": "getByLabel:Menu",
+        "fallbacks": [
+          "#ToolbarOkCode"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "create-purchase-order-1",
+      "bindsTo": "create-purchase-order-1",
+      "locator": {
+        "primary": "getByLabel:Create Purchase Order",
+        "fallbacks": [
+          "[id=\"M0:46:1:1:2::0:0\"]"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "supplier",
+      "bindsTo": "supplier",
+      "locator": {
+        "primary": "getByLabel:Supplier",
+        "fallbacks": [
+          "[id=\"M0:46:1:1:2::0:49\"]",
+          "input[name=\"InputField\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "doc-date",
+      "bindsTo": "doc-date",
+      "locator": {
+        "primary": "getByLabel:Doc. Date",
+        "fallbacks": [
+          "[id=\"M0:46:1:1:2::0:89\"]",
+          "input[name=\"InputField\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "purch-org",
+      "bindsTo": "purch-org",
+      "locator": {
+        "primary": "getByLabel:Purch. Org.",
+        "fallbacks": [
+          "[id=\"M0:46:1:2:2:1:1:2B263::0:16\"]",
+          "input[name=\"InputField\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "purch-group",
+      "bindsTo": "purch-group",
+      "locator": {
+        "primary": "getByLabel:Purch. Group",
+        "fallbacks": [
+          "[id=\"M0:46:1:2:2:1:1:2B263::1:16\"]",
+          "input[name=\"InputField\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "company-code",
+      "bindsTo": "company-code",
+      "locator": {
+        "primary": "getByLabel:Company Code",
+        "fallbacks": [
+          "[id=\"M0:46:1:2:2:1:1:2B263::2:16\"]",
+          "input[name=\"InputField\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "display-scope",
+      "bindsTo": "display-scope",
+      "locator": {
+        "primary": "getByLabel:Display Scope",
+        "fallbacks": [
+          "[id=\"M0:46:1:3:2:1::0:16\"]"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "char-display",
+      "bindsTo": "char-display",
+      "locator": {
+        "primary": "getByLabel:Char. Display",
+        "fallbacks": [
+          "[id=\"M0:46:1:3:2:1::0:62\"]"
+        ]
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "to-select-a-row-press-the-space-bar-1",
+      "bindsTo": "to-select-a-row-press-the-space-bar-1",
+      "locator": {
+        "primary": "getByLabel:To select a row, press the space bar.",
+        "fallbacks": [
+          "[id=\"M0:46:1:3:2:1:1[1,2]_c\"]",
+          "input[name=\"InputField\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-1",
+      "bindsTo": "value-help-available-1",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-2",
+      "bindsTo": "value-help-available-2",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-3",
+      "bindsTo": "value-help-available-3",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-4",
+      "bindsTo": "value-help-available-4",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-5",
+      "bindsTo": "value-help-available-5",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-6",
+      "bindsTo": "value-help-available-6",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-7",
+      "bindsTo": "value-help-available-7",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-8",
+      "bindsTo": "value-help-available-8",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-9",
+      "bindsTo": "value-help-available-9",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-10",
+      "bindsTo": "value-help-available-10",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-11",
+      "bindsTo": "value-help-available-11",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-12",
+      "bindsTo": "value-help-available-12",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-13",
+      "bindsTo": "value-help-available-13",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-14",
+      "bindsTo": "value-help-available-14",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-1",
+      "bindsTo": "hotspot-value-help-available-1",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-15",
+      "bindsTo": "value-help-available-15",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-16",
+      "bindsTo": "value-help-available-16",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-17",
+      "bindsTo": "value-help-available-17",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-18",
+      "bindsTo": "value-help-available-18",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-19",
+      "bindsTo": "value-help-available-19",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-20",
+      "bindsTo": "value-help-available-20",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-21",
+      "bindsTo": "value-help-available-21",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-22",
+      "bindsTo": "value-help-available-22",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-23",
+      "bindsTo": "value-help-available-23",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-24",
+      "bindsTo": "value-help-available-24",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[1,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-25",
+      "bindsTo": "value-help-available-25",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-26",
+      "bindsTo": "value-help-available-26",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-27",
+      "bindsTo": "value-help-available-27",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-28",
+      "bindsTo": "value-help-available-28",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-29",
+      "bindsTo": "value-help-available-29",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-30",
+      "bindsTo": "value-help-available-30",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-31",
+      "bindsTo": "value-help-available-31",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-32",
+      "bindsTo": "value-help-available-32",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-33",
+      "bindsTo": "value-help-available-33",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-34",
+      "bindsTo": "value-help-available-34",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-35",
+      "bindsTo": "value-help-available-35",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-36",
+      "bindsTo": "value-help-available-36",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-37",
+      "bindsTo": "value-help-available-37",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-38",
+      "bindsTo": "value-help-available-38",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-2",
+      "bindsTo": "hotspot-value-help-available-2",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-39",
+      "bindsTo": "value-help-available-39",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-40",
+      "bindsTo": "value-help-available-40",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-41",
+      "bindsTo": "value-help-available-41",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-42",
+      "bindsTo": "value-help-available-42",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-43",
+      "bindsTo": "value-help-available-43",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-44",
+      "bindsTo": "value-help-available-44",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-45",
+      "bindsTo": "value-help-available-45",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-46",
+      "bindsTo": "value-help-available-46",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-47",
+      "bindsTo": "value-help-available-47",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-48",
+      "bindsTo": "value-help-available-48",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[2,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-49",
+      "bindsTo": "value-help-available-49",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-50",
+      "bindsTo": "value-help-available-50",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-51",
+      "bindsTo": "value-help-available-51",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-52",
+      "bindsTo": "value-help-available-52",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-53",
+      "bindsTo": "value-help-available-53",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-54",
+      "bindsTo": "value-help-available-54",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-55",
+      "bindsTo": "value-help-available-55",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-56",
+      "bindsTo": "value-help-available-56",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-57",
+      "bindsTo": "value-help-available-57",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-58",
+      "bindsTo": "value-help-available-58",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-59",
+      "bindsTo": "value-help-available-59",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-60",
+      "bindsTo": "value-help-available-60",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-61",
+      "bindsTo": "value-help-available-61",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-62",
+      "bindsTo": "value-help-available-62",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-3",
+      "bindsTo": "hotspot-value-help-available-3",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-63",
+      "bindsTo": "value-help-available-63",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-64",
+      "bindsTo": "value-help-available-64",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-65",
+      "bindsTo": "value-help-available-65",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-66",
+      "bindsTo": "value-help-available-66",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-67",
+      "bindsTo": "value-help-available-67",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-68",
+      "bindsTo": "value-help-available-68",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-69",
+      "bindsTo": "value-help-available-69",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-70",
+      "bindsTo": "value-help-available-70",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-71",
+      "bindsTo": "value-help-available-71",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-72",
+      "bindsTo": "value-help-available-72",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[3,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-73",
+      "bindsTo": "value-help-available-73",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-74",
+      "bindsTo": "value-help-available-74",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-75",
+      "bindsTo": "value-help-available-75",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-76",
+      "bindsTo": "value-help-available-76",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-77",
+      "bindsTo": "value-help-available-77",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-78",
+      "bindsTo": "value-help-available-78",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-79",
+      "bindsTo": "value-help-available-79",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-80",
+      "bindsTo": "value-help-available-80",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-81",
+      "bindsTo": "value-help-available-81",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-82",
+      "bindsTo": "value-help-available-82",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-83",
+      "bindsTo": "value-help-available-83",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-84",
+      "bindsTo": "value-help-available-84",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-85",
+      "bindsTo": "value-help-available-85",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-86",
+      "bindsTo": "value-help-available-86",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-4",
+      "bindsTo": "hotspot-value-help-available-4",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-87",
+      "bindsTo": "value-help-available-87",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-88",
+      "bindsTo": "value-help-available-88",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-89",
+      "bindsTo": "value-help-available-89",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-90",
+      "bindsTo": "value-help-available-90",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-91",
+      "bindsTo": "value-help-available-91",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-92",
+      "bindsTo": "value-help-available-92",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-93",
+      "bindsTo": "value-help-available-93",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-94",
+      "bindsTo": "value-help-available-94",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-95",
+      "bindsTo": "value-help-available-95",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-96",
+      "bindsTo": "value-help-available-96",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[4,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-97",
+      "bindsTo": "value-help-available-97",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-98",
+      "bindsTo": "value-help-available-98",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-99",
+      "bindsTo": "value-help-available-99",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-100",
+      "bindsTo": "value-help-available-100",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-101",
+      "bindsTo": "value-help-available-101",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-102",
+      "bindsTo": "value-help-available-102",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-103",
+      "bindsTo": "value-help-available-103",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-104",
+      "bindsTo": "value-help-available-104",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-105",
+      "bindsTo": "value-help-available-105",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-106",
+      "bindsTo": "value-help-available-106",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-107",
+      "bindsTo": "value-help-available-107",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-108",
+      "bindsTo": "value-help-available-108",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-109",
+      "bindsTo": "value-help-available-109",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-110",
+      "bindsTo": "value-help-available-110",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-5",
+      "bindsTo": "hotspot-value-help-available-5",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-111",
+      "bindsTo": "value-help-available-111",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-112",
+      "bindsTo": "value-help-available-112",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-113",
+      "bindsTo": "value-help-available-113",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-114",
+      "bindsTo": "value-help-available-114",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-115",
+      "bindsTo": "value-help-available-115",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-116",
+      "bindsTo": "value-help-available-116",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-117",
+      "bindsTo": "value-help-available-117",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-118",
+      "bindsTo": "value-help-available-118",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-119",
+      "bindsTo": "value-help-available-119",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-120",
+      "bindsTo": "value-help-available-120",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[5,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-121",
+      "bindsTo": "value-help-available-121",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-122",
+      "bindsTo": "value-help-available-122",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-123",
+      "bindsTo": "value-help-available-123",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-124",
+      "bindsTo": "value-help-available-124",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-125",
+      "bindsTo": "value-help-available-125",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-126",
+      "bindsTo": "value-help-available-126",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-127",
+      "bindsTo": "value-help-available-127",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-128",
+      "bindsTo": "value-help-available-128",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-129",
+      "bindsTo": "value-help-available-129",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-130",
+      "bindsTo": "value-help-available-130",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-131",
+      "bindsTo": "value-help-available-131",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-132",
+      "bindsTo": "value-help-available-132",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-133",
+      "bindsTo": "value-help-available-133",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-134",
+      "bindsTo": "value-help-available-134",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-6",
+      "bindsTo": "hotspot-value-help-available-6",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-135",
+      "bindsTo": "value-help-available-135",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-136",
+      "bindsTo": "value-help-available-136",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-137",
+      "bindsTo": "value-help-available-137",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-138",
+      "bindsTo": "value-help-available-138",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-139",
+      "bindsTo": "value-help-available-139",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-140",
+      "bindsTo": "value-help-available-140",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-141",
+      "bindsTo": "value-help-available-141",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-142",
+      "bindsTo": "value-help-available-142",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-143",
+      "bindsTo": "value-help-available-143",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-144",
+      "bindsTo": "value-help-available-144",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[6,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-145",
+      "bindsTo": "value-help-available-145",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-146",
+      "bindsTo": "value-help-available-146",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-147",
+      "bindsTo": "value-help-available-147",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-148",
+      "bindsTo": "value-help-available-148",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-149",
+      "bindsTo": "value-help-available-149",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-150",
+      "bindsTo": "value-help-available-150",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-151",
+      "bindsTo": "value-help-available-151",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-152",
+      "bindsTo": "value-help-available-152",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-153",
+      "bindsTo": "value-help-available-153",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-154",
+      "bindsTo": "value-help-available-154",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-155",
+      "bindsTo": "value-help-available-155",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-156",
+      "bindsTo": "value-help-available-156",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-157",
+      "bindsTo": "value-help-available-157",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-158",
+      "bindsTo": "value-help-available-158",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-7",
+      "bindsTo": "hotspot-value-help-available-7",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-159",
+      "bindsTo": "value-help-available-159",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-160",
+      "bindsTo": "value-help-available-160",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-161",
+      "bindsTo": "value-help-available-161",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-162",
+      "bindsTo": "value-help-available-162",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-163",
+      "bindsTo": "value-help-available-163",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-164",
+      "bindsTo": "value-help-available-164",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-165",
+      "bindsTo": "value-help-available-165",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-166",
+      "bindsTo": "value-help-available-166",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-167",
+      "bindsTo": "value-help-available-167",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-168",
+      "bindsTo": "value-help-available-168",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[7,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-169",
+      "bindsTo": "value-help-available-169",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-170",
+      "bindsTo": "value-help-available-170",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-171",
+      "bindsTo": "value-help-available-171",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-172",
+      "bindsTo": "value-help-available-172",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-173",
+      "bindsTo": "value-help-available-173",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-174",
+      "bindsTo": "value-help-available-174",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-175",
+      "bindsTo": "value-help-available-175",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-176",
+      "bindsTo": "value-help-available-176",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-177",
+      "bindsTo": "value-help-available-177",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-178",
+      "bindsTo": "value-help-available-178",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-179",
+      "bindsTo": "value-help-available-179",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-180",
+      "bindsTo": "value-help-available-180",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-181",
+      "bindsTo": "value-help-available-181",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-182",
+      "bindsTo": "value-help-available-182",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-8",
+      "bindsTo": "hotspot-value-help-available-8",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-183",
+      "bindsTo": "value-help-available-183",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-184",
+      "bindsTo": "value-help-available-184",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-185",
+      "bindsTo": "value-help-available-185",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-186",
+      "bindsTo": "value-help-available-186",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-187",
+      "bindsTo": "value-help-available-187",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-188",
+      "bindsTo": "value-help-available-188",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-189",
+      "bindsTo": "value-help-available-189",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-190",
+      "bindsTo": "value-help-available-190",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-191",
+      "bindsTo": "value-help-available-191",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-192",
+      "bindsTo": "value-help-available-192",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[8,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-193",
+      "bindsTo": "value-help-available-193",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,5]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-194",
+      "bindsTo": "value-help-available-194",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,6]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-195",
+      "bindsTo": "value-help-available-195",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,9]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-196",
+      "bindsTo": "value-help-available-196",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,11]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-197",
+      "bindsTo": "value-help-available-197",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,12]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-198",
+      "bindsTo": "value-help-available-198",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,16]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-199",
+      "bindsTo": "value-help-available-199",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,17]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-200",
+      "bindsTo": "value-help-available-200",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,18]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-201",
+      "bindsTo": "value-help-available-201",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,19]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-202",
+      "bindsTo": "value-help-available-202",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,20]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-203",
+      "bindsTo": "value-help-available-203",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,21]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-204",
+      "bindsTo": "value-help-available-204",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,22]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-205",
+      "bindsTo": "value-help-available-205",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,23]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-206",
+      "bindsTo": "value-help-available-206",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,26]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "hotspot-value-help-available-9",
+      "bindsTo": "hotspot-value-help-available-9",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,27]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Hotspot Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-207",
+      "bindsTo": "value-help-available-207",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,28]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-208",
+      "bindsTo": "value-help-available-208",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,32]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-209",
+      "bindsTo": "value-help-available-209",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,34]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-210",
+      "bindsTo": "value-help-available-210",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,36]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-211",
+      "bindsTo": "value-help-available-211",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,38]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-212",
+      "bindsTo": "value-help-available-212",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,40]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-213",
+      "bindsTo": "value-help-available-213",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,42]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-214",
+      "bindsTo": "value-help-available-214",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,45]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-215",
+      "bindsTo": "value-help-available-215",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,46]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "value-help-available-216",
+      "bindsTo": "value-help-available-216",
+      "locator": {
+        "primary": "[id=\"M0:46:1:3:2:1:1[9,47]_c\"]",
+        "fallbacks": [
+          "input[name=\"InputField\"]",
+          "getByLabel:Value help available"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Submit\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  },
+  "successCheck": {
+    "confirmationRegex": ".+",
+    "readFrom": "css:body",
+    "mustContainText": [],
+    "errorMarkers": []
+  },
+  "healingPolicy": {
+    "autoHealActions": [
+      "fill",
+      "select",
+      "check",
+      "combobox",
+      "select-by-click"
+    ],
+    "neverAutoHeal": [
+      "submit"
+    ],
+    "minConfidence": 0.8,
+    "retryBudget": 2
+  }
+}

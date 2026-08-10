@@ -1,0 +1,4 @@
+Enquiry_ID,Option_no,Row_no,LTL_By_units,LTL_Option_Name,LTL_Description,LTL_Package_Type,LTL_Stackability,LTL_Length,LTL_Breadth,LTL_Height,LTL_Dimension_Metrics,LTL_Quantity,LTL_Gross_Weight,LTL_Gross_Weight_Metrics,LTL_Weight,LTL_Weight_Metrics,LTL_Volume,LTL_Volume_Metrics
+ENQ0005,1,1,YES,LTL_Option_Name_1,LTL_Description_1,Box,YES,10,10,10,cm,11,110,kg,3000,mt,3300,cbm
+ENQ0005,1,2,YES,LTL_Option_Name_1_2,LTL_Description_1_2,Bundle,NO,20,20,20,m,22,220,mt,5000,kg,5500,cm3
+ENQ0005,2,1,NO,LTL_Option_Name_2,LTL_Description_2,,,,,,,,,6000,kg,6600,cm3

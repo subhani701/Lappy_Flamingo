@@ -1,0 +1,13 @@
+{
+  "name": "voltus-mock-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fake CALOGI portal — Layer 2 of the sandboxing strategy (design doc §7.2)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

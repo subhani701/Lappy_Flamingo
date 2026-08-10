@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "submitName": "Create",
+    "heading": "Create Competitive Intelligence"
+  },
+  "controls": [
+    {
+      "tag": "input",
+      "accessibleName": "Competitor Name *",
+      "label": "Competitor Name",
+      "placeholder": "Enter competitor name",
+      "section": "Basic Information",
+      "domId": ":r2ok:-form-item",
+      "nameAttr": "competitor_name",
+      "locator": "getByLabel:Competitor Name *",
+      "locatorFallbacks": [
+        "input[placeholder=\"Enter competitor name\"]",
+        "[id=\":r2ok:-form-item\"]",
+        "input[name=\"competitor_name\"]"
+      ],
+      "widgetClass": "text",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c1"
+    },
+    {
+      "tag": "input",
+      "type": "number",
+      "accessibleName": "Market Share (%) *",
+      "label": "Market Share (%)",
+      "placeholder": "e.g., 25.5",
+      "value": "1",
+      "section": "Basic Information",
+      "domId": ":r2ol:-form-item",
+      "nameAttr": "competitor_market_share_percent",
+      "locator": "getByLabel:Market Share (%) *",
+      "locatorFallbacks": [
+        "input[placeholder=\"e.g., 25.5\"]",
+        "[id=\":r2ol:-form-item\"]",
+        "input[name=\"competitor_market_share_percent\"]"
+      ],
+      "widgetClass": "number",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c2"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Service Offerings",
+      "label": "Service Offerings",
+      "placeholder": "Select service offerings",
+      "section": "Basic Information",
+      "containerClass": "popover-container-service_offerings",
+      "locator": "getByLabel:Service Offerings",
+      "locatorFallbacks": [
+        "[class*=\"popover-container-service_offerings\"] input",
+        "input[placeholder=\"Select service offerings\"]"
+      ],
+      "widgetClass": "aria-combobox",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c3",
+      "widgetContract": {
+        "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "commit": "click-option"
+      }
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Geographic Coverage",
+      "label": "Geographic Coverage",
+      "placeholder": "Select geographic coverage",
+      "section": "Basic Information",
+      "containerClass": "popover-container-geographical_coverage_id",
+      "locator": "getByLabel:Geographic Coverage",
+      "locatorFallbacks": [
+        "[class*=\"popover-container-geographical_coverage_id\"] input",
+        "input[placeholder=\"Select geographic coverage\"]"
+      ],
+      "widgetClass": "aria-combobox",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c4",
+      "widgetContract": {
+        "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "commit": "click-option"
+      }
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Pricing Strategies",
+      "label": "Pricing Strategies",
+      "placeholder": "Select pricing strategies",
+      "section": "Pricing & Capacity",
+      "containerClass": "popover-container-pricing_strategy_id",
+      "locator": "getByLabel:Pricing Strategies",
+      "locatorFallbacks": [
+        "[class*=\"popover-container-pricing_strategy_id\"] input",
+        "input[placeholder=\"Select pricing strategies\"]"
+      ],
+      "widgetClass": "aria-combobox",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c5"
+    },
+    {
+      "tag": "input",
+      "type": "number",
+      "accessibleName": "Capacity (TEUs per week) *",
+      "label": "Capacity (TEUs per week)",
+      "placeholder": "0",
+      "value": "1",
+      "section": "Pricing & Capacity",
+      "domId": ":r2ov:-form-item",
+      "nameAttr": "capacity_teu_per_week",
+      "locator": "getByLabel:Capacity (TEUs per week) *",
+      "locatorFallbacks": [
+        "input[placeholder=\"0\"]",
+        "[id=\":r2ov:-form-item\"]",
+        "input[name=\"capacity_teu_per_week\"]"
+      ],
+      "widgetClass": "number",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c6"
+    },
+    {
+      "tag": "input",
+      "type": "number",
+      "accessibleName": "Cost of Transport *",
+      "label": "Cost of Transport",
+      "placeholder": "0.00",
+      "value": "1",
+      "section": "Pricing & Capacity",
+      "domId": ":r2p0:-form-item",
+      "nameAttr": "cost_of_transport",
+      "locator": "getByLabel:Cost of Transport *",
+      "locatorFallbacks": [
+        "input[placeholder=\"0.00\"]",
+        "[id=\":r2p0:-form-item\"]",
+        "input[name=\"cost_of_transport\"]"
+      ],
+      "widgetClass": "number",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c7"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Route Name *",
+      "label": "Route Name",
+      "placeholder": "Enter route name",
+      "section": "Route Performance & Transit Time",
+      "domId": ":r2p1:-form-item",
+      "nameAttr": "shipping_routes.0.route_name",
+      "locator": "getByLabel:Route Name *",
+      "locatorFallbacks": [
+        "input[placeholder=\"Enter route name\"]",
+        "[id=\":r2p1:-form-item\"]",
+        "input[name=\"shipping_routes.0.route_name\"]"
+      ],
+      "widgetClass": "text",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c8"
+    },
+    {
+      "tag": "input",
+      "type": "number",
+      "accessibleName": "Transit Time (days) *",
+      "label": "Transit Time (days)",
+      "placeholder": "e.g., 5",
+      "value": "1",
+      "section": "Route Performance & Transit Time",
+      "domId": ":r2p2:-form-item",
+      "nameAttr": "shipping_routes.0.transit_time",
+      "locator": "getByLabel:Transit Time (days) *",
+      "locatorFallbacks": [
+        "input[placeholder=\"e.g., 5\"]",
+        "[id=\":r2p2:-form-item\"]",
+        "input[name=\"shipping_routes.0.transit_time\"]"
+      ],
+      "widgetClass": "number",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c9"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Origin",
+      "label": "Origin",
+      "placeholder": "Search ports...",
+      "section": "Route Performance & Transit Time",
+      "locator": "getByLabel:Origin",
+      "locatorFallbacks": [
+        "input[placeholder=\"Search ports...\"]"
+      ],
+      "widgetClass": "async-search-select",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c10",
+      "widgetContract": {
+        "optionContainer": "[class*=\"absolute\"][class*=\"border-2\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "commit": "click-option"
+      }
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Destination",
+      "label": "Destination",
+      "placeholder": "Search ports...",
+      "section": "Route Performance & Transit Time",
+      "locator": "getByLabel:Destination",
+      "locatorFallbacks": [
+        "input[placeholder=\"Search ports...\"]"
+      ],
+      "widgetClass": "async-search-select",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c11",
+      "widgetContract": {
+        "optionContainer": "[class*=\"absolute\"][class*=\"border-2\"]",
+        "optionRow": "[class*=\"cursor-pointer\"]",
+        "commit": "click-option"
+      }
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Route Name * 1",
+      "label": "Route Name",
+      "placeholder": "Enter route name",
+      "section": "Route Performance & Transit Time",
+      "domId": ":r2p1:-form-item",
+      "nameAttr": "shipping_routes.0.route_name",
+      "locator": "getByLabel:Route Name *",
+      "locatorFallbacks": [
+        "input[placeholder=\"Enter route name\"]",
+        "[id=\":r2p1:-form-item\"]",
+        "input[name=\"shipping_routes.0.route_name\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "text",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c12"
+    },
+    {
+      "tag": "input",
+      "type": "number",
+      "accessibleName": "Transit Time (days) * 1",
+      "label": "Transit Time (days)",
+      "placeholder": "e.g., 5",
+      "value": "1",
+      "section": "Route Performance & Transit Time",
+      "domId": ":r2p2:-form-item",
+      "nameAttr": "shipping_routes.0.transit_time",
+      "locator": "getByLabel:Transit Time (days) *",
+      "locatorFallbacks": [
+        "input[placeholder=\"e.g., 5\"]",
+        "[id=\":r2p2:-form-item\"]",
+        "input[name=\"shipping_routes.0.transit_time\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "number",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c13"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Origin 1",
+      "label": "Origin",
+      "placeholder": "Search ports...",
+      "section": "Route Performance & Transit Time",
+      "locator": "getByLabel:Origin",
+      "locatorFallbacks": [
+        "input[placeholder=\"Search ports...\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "async-search-select",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c14"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Destination 1",
+      "label": "Destination",
+      "placeholder": "Search ports...",
+      "section": "Route Performance & Transit Time",
+      "locator": "getByLabel:Destination",
+      "locatorFallbacks": [
+        "input[placeholder=\"Search ports...\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "async-search-select",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c15"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Route Name * 2",
+      "label": "Route Name",
+      "placeholder": "Enter route name",
+      "section": "Route Performance & Transit Time",
+      "domId": ":r2pi:-form-item",
+      "nameAttr": "shipping_routes.1.route_name",
+      "locator": "getByLabel:Route Name *",
+      "locatorFallbacks": [
+        "input[placeholder=\"Enter route name\"]",
+        "[id=\":r2pi:-form-item\"]",
+        "input[name=\"shipping_routes.1.route_name\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "text",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c16"
+    },
+    {
+      "tag": "input",
+      "type": "number",
+      "accessibleName": "Transit Time (days) * 2",
+      "label": "Transit Time (days)",
+      "placeholder": "e.g., 5",
+      "value": "1",
+      "section": "Route Performance & Transit Time",
+      "domId": ":r2pj:-form-item",
+      "nameAttr": "shipping_routes.1.transit_time",
+      "locator": "getByLabel:Transit Time (days) *",
+      "locatorFallbacks": [
+        "input[placeholder=\"e.g., 5\"]",
+        "[id=\":r2pj:-form-item\"]",
+        "input[name=\"shipping_routes.1.transit_time\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "number",
+      "strategy": {
+        "action": "fill",
+        "inputTier": "native",
+        "supported": true
+      },
+      "id": "c17"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Origin 2",
+      "label": "Origin",
+      "placeholder": "Search ports...",
+      "section": "Route Performance & Transit Time",
+      "locator": "getByLabel:Origin",
+      "locatorFallbacks": [
+        "input[placeholder=\"Search ports...\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "async-search-select",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c18"
+    },
+    {
+      "tag": "input",
+      "accessibleName": "Destination 2",
+      "label": "Destination",
+      "placeholder": "Search ports...",
+      "section": "Route Performance & Transit Time",
+      "locator": "getByLabel:Destination",
+      "locatorFallbacks": [
+        "input[placeholder=\"Search ports...\"]"
+      ],
+      "activation": {
+        "control": "Add Route",
+        "equals": "added",
+        "kind": "add-row",
+        "triggerLocator": "[aria-label=\"Add Route\"]"
+      },
+      "widgetClass": "async-search-select",
+      "strategy": {
+        "action": "combobox",
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "supported": true
+      },
+      "id": "c19"
+    }
+  ]
+}

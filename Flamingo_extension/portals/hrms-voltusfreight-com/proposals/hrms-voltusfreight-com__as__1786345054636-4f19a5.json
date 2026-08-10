@@ -1,0 +1,140 @@
+{
+  "id": "hrms-voltusfreight-com__as__1786345054636-4f19a5",
+  "portalId": "hrms-voltusfreight-com",
+  "formId": "as",
+  "formName": "Sign in",
+  "status": "proposed",
+  "createdAt": "2026-08-10T06:57:34.636Z",
+  "draft": {
+    "portalId": "hrms-voltusfreight-com",
+    "entryUrl": "https://hrms.voltusfreight.com/login?entryPoint=9bee39c9-663a-11f1-bdd6-0216e2329097",
+    "readySelector": "getByRole:heading[name=\"Sign in\"]",
+    "steps": [
+      {
+        "id": "email",
+        "bindsTo": "email",
+        "locator": {
+          "primary": "getByLabel:Email",
+          "fallbacks": [
+            "input[placeholder=\"Enter Email\"]",
+            "#loginEmail"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "password",
+        "bindsTo": "password",
+        "locator": {
+          "primary": "getByLabel:Password",
+          "fallbacks": [
+            "input[placeholder=\"Enter Password\"]",
+            "#loginPassword"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Submit\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "",
+      "heading": "Sign in",
+      "url": "https://hrms.voltusfreight.com/login?entryPoint=9bee39c9-663a-11f1-bdd6-0216e2329097"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Email",
+        "label": "Email",
+        "placeholder": "Enter Email",
+        "section": "Sign in",
+        "domId": "loginEmail",
+        "locator": "getByLabel:Email",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter Email\"]",
+          "#loginEmail"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "type": "password",
+        "accessibleName": "Password",
+        "label": "Password",
+        "placeholder": "Enter Password",
+        "section": "Sign in",
+        "domId": "loginPassword",
+        "locator": "getByLabel:Password",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter Password\"]",
+          "#loginPassword"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 2,
+    "reachableControls": 2,
+    "mappedColumns": 2,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "hrms-voltusfreight-com/as",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 2,
+    "total": 2,
+    "steps": [
+      {
+        "id": "email",
+        "action": "fill",
+        "ok": true,
+        "value": "logistics.ops@freightbridge.com"
+      },
+      {
+        "id": "password",
+        "action": "fill",
+        "ok": true,
+        "value": "SecurePassword123!"
+      }
+    ],
+    "source": "ai"
+  }
+}

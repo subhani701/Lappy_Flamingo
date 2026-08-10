@@ -1,0 +1,659 @@
+{
+  "id": "automation-voltusfreight-net__ar__1786107456845",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "ar",
+  "formName": "AR (Accounts Receivable) Details",
+  "status": "proposed",
+  "createdAt": "2026-08-07T12:57:36.845Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"AR (Accounts Receivable) Details\"]",
+    "steps": [
+      {
+        "id": "contact-profile-ar-accounts-receivable-d",
+        "bindsTo": "contact-profile-ar-accounts-receivable-d",
+        "locator": {
+          "primary": "getByLabel:Contact Profile",
+          "fallbacks": [
+            "[class*=\"popover-container-ar_contact_profile_id\"] input",
+            "input[placeholder=\"Select contact profile\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sales-person-ar-accounts-receivable-deta",
+        "bindsTo": "sales-person-ar-accounts-receivable-deta",
+        "locator": {
+          "primary": "getByLabel:Sales Person",
+          "fallbacks": [
+            "[class*=\"popover-container-ar_sales_person_id\"] input",
+            "input[placeholder=\"Select sales person\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "payment-terms-ar-accounts-receivable-det",
+        "bindsTo": "payment-terms-ar-accounts-receivable-det",
+        "locator": {
+          "primary": "getByLabel:Payment Terms",
+          "fallbacks": [
+            "[class*=\"popover-container-ar_payment_term_id\"] input",
+            "input[placeholder=\"Select payment terms\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "id": "credit-limit-aed-ar-accounts-receivable-",
+        "bindsTo": "credit-limit-aed-ar-accounts-receivable-",
+        "locator": {
+          "primary": "getByLabel:Credit Limit (AED) *",
+          "fallbacks": [
+            "input[placeholder=\"Enter credit limit\"]",
+            "[id=\":r1fd:-form-item\"]",
+            "input[name=\"ar_credit_limit\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-code-ar-accounts-receivable-deta",
+        "bindsTo": "account-code-ar-accounts-receivable-deta",
+        "locator": {
+          "primary": "getByLabel:Account Code",
+          "fallbacks": [
+            "input[placeholder=\"Enter account code\"]",
+            "[id=\":r1fe:-form-item\"]",
+            "input[name=\"ar_account_code\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "unvouched-account-ar-accounts-receivable",
+        "bindsTo": "unvouched-account-ar-accounts-receivable",
+        "locator": {
+          "primary": "getByLabel:Unvouched Account",
+          "fallbacks": [
+            "input[placeholder=\"Enter unvouched account notes\"]",
+            "[id=\":r1ff:-form-item\"]",
+            "input[name=\"ar_unvouched_account\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "discount-code-ar-accounts-receivable-det",
+        "bindsTo": "discount-code-ar-accounts-receivable-det",
+        "locator": {
+          "primary": "getByLabel:Discount Code",
+          "fallbacks": [
+            "input[placeholder=\"Enter discount code\"]",
+            "[id=\":r1fg:-form-item\"]",
+            "input[name=\"ar_discount_code\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Save\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Save",
+      "heading": "AR (Accounts Receivable) Details",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Contact Profile (AR (Accounts Receivable) Details)",
+        "label": "Contact Profile",
+        "placeholder": "Select contact profile",
+        "section": "AR (Accounts Receivable) Details",
+        "containerClass": "popover-container-ar_contact_profile_id",
+        "locator": "getByLabel:Contact Profile",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-ar_contact_profile_id\"] input",
+          "input[placeholder=\"Select contact profile\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Sales Person (AR (Accounts Receivable) Details)",
+        "label": "Sales Person",
+        "placeholder": "Select sales person",
+        "section": "AR (Accounts Receivable) Details",
+        "containerClass": "popover-container-ar_sales_person_id",
+        "locator": "getByLabel:Sales Person",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-ar_sales_person_id\"] input",
+          "input[placeholder=\"Select sales person\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Payment Terms (AR (Accounts Receivable) Details)",
+        "label": "Payment Terms",
+        "placeholder": "Select payment terms",
+        "section": "AR (Accounts Receivable) Details",
+        "containerClass": "popover-container-ar_payment_term_id",
+        "locator": "getByLabel:Payment Terms",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-ar_payment_term_id\"] input",
+          "input[placeholder=\"Select payment terms\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3",
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Credit Limit (AED) * (AR (Accounts Receivable) Details)",
+        "label": "Credit Limit (AED)",
+        "placeholder": "Enter credit limit",
+        "section": "AR (Accounts Receivable) Details",
+        "domId": ":r1fd:-form-item",
+        "nameAttr": "ar_credit_limit",
+        "locator": "getByLabel:Credit Limit (AED) *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter credit limit\"]",
+          "[id=\":r1fd:-form-item\"]",
+          "input[name=\"ar_credit_limit\"]"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Code (AR (Accounts Receivable) Details)",
+        "label": "Account Code",
+        "placeholder": "Enter account code",
+        "section": "AR (Accounts Receivable) Details",
+        "domId": ":r1fe:-form-item",
+        "nameAttr": "ar_account_code",
+        "locator": "getByLabel:Account Code",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter account code\"]",
+          "[id=\":r1fe:-form-item\"]",
+          "input[name=\"ar_account_code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Unvouched Account (AR (Accounts Receivable) Details)",
+        "label": "Unvouched Account",
+        "placeholder": "Enter unvouched account notes",
+        "section": "AR (Accounts Receivable) Details",
+        "domId": ":r1ff:-form-item",
+        "nameAttr": "ar_unvouched_account",
+        "locator": "getByLabel:Unvouched Account",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter unvouched account notes\"]",
+          "[id=\":r1ff:-form-item\"]",
+          "input[name=\"ar_unvouched_account\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Discount Code (AR (Accounts Receivable) Details)",
+        "label": "Discount Code",
+        "placeholder": "Enter discount code",
+        "section": "AR (Accounts Receivable) Details",
+        "domId": ":r1fg:-form-item",
+        "nameAttr": "ar_discount_code",
+        "locator": "getByLabel:Discount Code",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter discount code\"]",
+          "[id=\":r1fg:-form-item\"]",
+          "input[name=\"ar_discount_code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Contact Profile (AP (Accounts Payable) Details)",
+        "label": "Contact Profile",
+        "placeholder": "Select contact profile",
+        "section": "AP (Accounts Payable) Details",
+        "containerClass": "popover-container-ap_contact_profile_id",
+        "locator": "getByLabel:Contact Profile",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-ap_contact_profile_id\"] input",
+          "input[placeholder=\"Select contact profile\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Sales Person (AP (Accounts Payable) Details)",
+        "label": "Sales Person",
+        "placeholder": "Select sales person",
+        "section": "AP (Accounts Payable) Details",
+        "containerClass": "popover-container-ap_sales_person_id",
+        "locator": "getByLabel:Sales Person",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-ap_sales_person_id\"] input",
+          "input[placeholder=\"Select sales person\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Payment Terms (AP (Accounts Payable) Details)",
+        "label": "Payment Terms",
+        "placeholder": "Select payment terms",
+        "section": "AP (Accounts Payable) Details",
+        "containerClass": "popover-container-ap_payment_term_id",
+        "locator": "getByLabel:Payment Terms",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-ap_payment_term_id\"] input",
+          "input[placeholder=\"Select payment terms\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c10",
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Credit Limit (AED) * (AP (Accounts Payable) Details)",
+        "label": "Credit Limit (AED)",
+        "placeholder": "Enter credit limit",
+        "section": "AP (Accounts Payable) Details",
+        "domId": ":r1fk:-form-item",
+        "nameAttr": "ap_credit_limit",
+        "locator": "getByLabel:Credit Limit (AED) *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter credit limit\"]",
+          "[id=\":r1fk:-form-item\"]",
+          "input[name=\"ap_credit_limit\"]"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c11"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Code (AP (Accounts Payable) Details)",
+        "label": "Account Code",
+        "placeholder": "Enter account code",
+        "section": "AP (Accounts Payable) Details",
+        "domId": ":r1fl:-form-item",
+        "nameAttr": "ap_account_code",
+        "locator": "getByLabel:Account Code",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter account code\"]",
+          "[id=\":r1fl:-form-item\"]",
+          "input[name=\"ap_account_code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c12"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Unvouched Account (AP (Accounts Payable) Details)",
+        "label": "Unvouched Account",
+        "placeholder": "Enter unvouched account notes",
+        "section": "AP (Accounts Payable) Details",
+        "domId": ":r1fm:-form-item",
+        "nameAttr": "ap_unvouched_account",
+        "locator": "getByLabel:Unvouched Account",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter unvouched account notes\"]",
+          "[id=\":r1fm:-form-item\"]",
+          "input[name=\"ap_unvouched_account\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c13"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Discount Code (AP (Accounts Payable) Details)",
+        "label": "Discount Code",
+        "placeholder": "Enter discount code",
+        "section": "AP (Accounts Payable) Details",
+        "domId": ":r1fn:-form-item",
+        "nameAttr": "ap_discount_code",
+        "locator": "getByLabel:Discount Code",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter discount code\"]",
+          "[id=\":r1fn:-form-item\"]",
+          "input[name=\"ap_discount_code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c14"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 14,
+    "reachableControls": 14,
+    "mappedColumns": 0,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [
+      {
+        "stepId": "contact-profile-ar-accounts-receivable-d",
+        "column": "contact-profile-ar-accounts-receivable-d",
+        "primary": "getByLabel:Contact Profile",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "sales-person-ar-accounts-receivable-deta",
+        "column": "sales-person-ar-accounts-receivable-deta",
+        "primary": "getByLabel:Sales Person",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "payment-terms-ar-accounts-receivable-det",
+        "column": "payment-terms-ar-accounts-receivable-det",
+        "primary": "getByLabel:Payment Terms",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "credit-limit-aed-ar-accounts-receivable-",
+        "column": "credit-limit-aed-ar-accounts-receivable-",
+        "primary": "getByLabel:Credit Limit (AED) *",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "account-code-ar-accounts-receivable-deta",
+        "column": "account-code-ar-accounts-receivable-deta",
+        "primary": "getByLabel:Account Code",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "unvouched-account-ar-accounts-receivable",
+        "column": "unvouched-account-ar-accounts-receivable",
+        "primary": "getByLabel:Unvouched Account",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "discount-code-ar-accounts-receivable-det",
+        "column": "discount-code-ar-accounts-receivable-det",
+        "primary": "getByLabel:Discount Code",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "contact-profile-ap-accounts-payable-deta",
+        "column": "contact-profile-ap-accounts-payable-deta",
+        "primary": "getByLabel:Contact Profile",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "sales-person-ap-accounts-payable-details",
+        "column": "sales-person-ap-accounts-payable-details",
+        "primary": "getByLabel:Sales Person",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "payment-terms-ap-accounts-payable-detail",
+        "column": "payment-terms-ap-accounts-payable-detail",
+        "primary": "getByLabel:Payment Terms",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "credit-limit-aed-ap-accounts-payable-det",
+        "column": "credit-limit-aed-ap-accounts-payable-det",
+        "primary": "getByLabel:Credit Limit (AED) *",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "account-code-ap-accounts-payable-details",
+        "column": "account-code-ap-accounts-payable-details",
+        "primary": "getByLabel:Account Code",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "unvouched-account-ap-accounts-payable-de",
+        "column": "unvouched-account-ap-accounts-payable-de",
+        "primary": "getByLabel:Unvouched Account",
+        "reason": "duplicate locator"
+      },
+      {
+        "stepId": "discount-code-ap-accounts-payable-detail",
+        "column": "discount-code-ap-accounts-payable-detail",
+        "primary": "getByLabel:Discount Code",
+        "reason": "duplicate locator"
+      }
+    ],
+    "coveragePct": 0,
+    "threshold": 0.95,
+    "passed": false,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/ar",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 5,
+    "total": 7,
+    "steps": [
+      {
+        "id": "contact-profile-ar-accounts-receivable-d",
+        "action": "combobox",
+        "ok": false,
+        "note": "no matching option appeared"
+      },
+      {
+        "id": "sales-person-ar-accounts-receivable-deta",
+        "action": "combobox",
+        "ok": false,
+        "note": "no matching option appeared"
+      },
+      {
+        "id": "payment-terms-ar-accounts-receivable-det",
+        "action": "combobox",
+        "ok": true,
+        "value": "Net 30"
+      },
+      {
+        "id": "credit-limit-aed-ar-accounts-receivable-",
+        "action": "fill",
+        "ok": true,
+        "value": "50000"
+      },
+      {
+        "id": "account-code-ar-accounts-receivable-deta",
+        "action": "fill",
+        "ok": true,
+        "value": "AR-DXB-9921"
+      },
+      {
+        "id": "unvouched-account-ar-accounts-receivable",
+        "action": "fill",
+        "ok": true,
+        "value": "UNV-AR-001"
+      },
+      {
+        "id": "discount-code-ar-accounts-receivable-det",
+        "action": "fill",
+        "ok": true,
+        "value": "DISC-LOYAL-10"
+      }
+    ],
+    "source": "ai"
+  }
+}

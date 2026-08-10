@@ -1,0 +1,284 @@
+{
+  "nodes": [
+    {
+      "locator": "getByLabel:Incoterms",
+      "name": "Incoterms",
+      "widgetClass": "button-group",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Mode of Shipment",
+      "name": "Mode of Shipment",
+      "widgetClass": "button-group",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Direction",
+      "name": "Direction",
+      "widgetClass": "button-group",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Enquiry Type",
+      "name": "Enquiry Type",
+      "widgetClass": "button-group",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:New Enquiry",
+      "name": "New Enquiry",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Shipment Type",
+      "name": "Shipment Type",
+      "widgetClass": "native-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Load Type",
+      "name": "Load Type",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Country of Origin",
+      "name": "Country of Origin",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:POL",
+      "name": "POL",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:POD",
+      "name": "POD",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Origin City",
+      "name": "Origin City",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Destination City",
+      "name": "Destination City",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Transshipment",
+      "name": "Transshipment",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Category",
+      "name": "Category 2",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Ready to Load",
+      "name": "Ready to Load",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "input[placeholder=\"0\"]",
+      "name": "New Enquiry Enquiry",
+      "widgetClass": "number",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Preferred Carrier",
+      "name": "Preferred Carrier",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Insurance",
+      "name": "Insurance",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Customs Clearance",
+      "name": "Customs Clearance",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Certification",
+      "name": "Certification",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Inspection Services",
+      "name": "Inspection Services",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Additional Package",
+      "name": "Additional Package",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Vessel Certificate",
+      "name": "Vessel Certificate",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Others",
+      "name": "Others",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:blackout",
+      "name": "blackout",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:SEALEAD",
+      "name": "SEALEAD",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Lashing",
+      "name": "Lashing",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Additional information",
+      "name": "Additional information",
+      "widgetClass": "textarea",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Enquiry Type *(select multiple)",
+      "name": "Enquiry Type *(select multiple)",
+      "widgetClass": "button-group",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Select Ex Works Address",
+      "name": "Select Ex Works Address",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:From",
+      "name": "From",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:To",
+      "name": "To",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Border Charges",
+      "name": "Border Charges",
+      "widgetClass": "checkbox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Preferred Road Carrier",
+      "name": "Preferred Road Carrier",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Preferred Airline",
+      "name": "Preferred Airline",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Transit Port",
+      "name": "Transit Port",
+      "widgetClass": "async-search-select",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Remarks",
+      "name": "Remarks",
+      "widgetClass": "textarea",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Cargo Value *",
+      "name": "Cargo Value *",
+      "widgetClass": "number",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "[class*=\"popover-container-cargoCurrency\"] input",
+      "name": "Currency",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    },
+    {
+      "locator": "getByLabel:Charges",
+      "name": "Charges",
+      "widgetClass": "aria-combobox",
+      "required": false,
+      "enabled": true
+    }
+  ]
+}

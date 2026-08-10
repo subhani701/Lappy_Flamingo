@@ -1,0 +1,25 @@
+{
+  "total": 18,
+  "learned": [
+    "Category 2",
+    "Currency",
+    "Destination City",
+    "From",
+    "Load Type",
+    "Origin City",
+    "POD",
+    "POL",
+    "Preferred Airline",
+    "Preferred Carrier",
+    "Preferred Road Carrier",
+    "Ready to Load",
+    "To",
+    "Transit Port"
+  ],
+  "rejected": [
+    "Charges",
+    "Country of Origin",
+    "New Enquiry",
+    "Select Ex Works Address"
+  ]
+}

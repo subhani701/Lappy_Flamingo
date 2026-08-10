@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voltus RPA · Learning Workspace</title>
+    <style>
+      :root {
+        --brand: #0b2d5b; --brand-600: #14396e; --brand-050: #eef3fb;
+        --ink: #131a26; --muted: #667085; --faint: #98a0ae;
+        --line: #e4e7ec; --line-2: #eef0f3; --bg: #f6f7f9; --card: #ffffff;
+        --green: #167a4b; --green-bg: #eaf6ef; --green-line: #bfe4cf;
+        --amber: #b25e09; --amber-bg: #fdf3e7; --amber-line: #f0d5b0;
+        --red: #b42318; --red-bg: #fdecea; --red-line: #f3c9c4;
+        --shadow: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.05);
+        --shadow-lg: 0 8px 24px rgba(16,24,40,0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand: #2b5c9e; --brand-600: #3d6fb5; --brand-050: #16233a;
+          --ink: #e7ebf2; --muted: #96a0b2; --faint: #6b7688;
+          --line: #2a3342; --line-2: #232b38; --bg: #0e131b; --card: #161c26;
+          --green: #4ac088; --green-bg: #16281f; --green-line: #244f38;
+          --amber: #e59b4a; --amber-bg: #2c2113; --amber-line: #55401f;
+          --red: #f0837a; --red-bg: #2c1715; --red-line: #57291f;
+          --shadow: 0 1px 2px rgba(0,0,0,0.4); --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px 60px; }
+
+      header { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-600) 100%);
+        color: #fff; padding: 15px 22px; display: flex; align-items: center; gap: 13px; }
+      .logo { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,0.16);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+      header .title { flex: 1 1 auto; }
+      header h1 { margin: 0; font-size: 16px; font-weight: 650; }
+      header p { margin: 1px 0 0; font-size: 12px; opacity: 0.75; }
+      .conn { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
+        padding: 5px 10px; border-radius: 20px; background: rgba(255,255,255,0.14); }
+      .conn .dot { width: 7px; height: 7px; border-radius: 50%; background: #5ce0a0; }
+      .conn.off .dot { background: #ffb4ae; }
+
+      .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted);
+        font-weight: 700; margin: 22px 0 8px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+
+      .target { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+      .target .badge { width: 38px; height: 38px; border-radius: 9px; background: var(--brand-050); color: var(--brand);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; }
+      .target .meta { min-width: 0; }
+      .target .p { font-weight: 650; font-size: 14px; }
+      .target .u { font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .target.bad { background: var(--red-bg); border-color: var(--red-line); }
+      .target.bad .badge { background: transparent; color: var(--red); }
+
+      .config { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 620px) { .config { grid-template-columns: 1fr; } }
+      .config .full { grid-column: 1 / -1; }
+      label.k { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px;
+        color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+      input.text, select, textarea.text {
+        width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px;
+        font-size: 13.5px; background: var(--bg); color: var(--ink); font-family: inherit; }
+      textarea.text { resize: vertical; min-height: 52px; }
+      input.text:focus, select:focus, textarea.text:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      .cta { display: flex; gap: 10px; align-items: center; }
+      button.primary { padding: 12px 20px; border: 0; border-radius: 10px; background: var(--brand); color: #fff;
+        font-size: 14px; font-weight: 650; cursor: pointer; }
+      button.primary:hover { background: var(--brand-600); }
+      button.primary:disabled { background: #b6bcc7; cursor: not-allowed; }
+      /* hint-armed: make it obvious the operator's hint will be applied */
+      button.primary.with-hint { background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+      button.primary.with-hint:hover { filter: brightness(1.05); }
+      button.stop { padding: 12px 18px; border: 1px solid var(--red-line); border-radius: 10px; background: var(--red-bg);
+        color: var(--red); font-size: 14px; font-weight: 650; cursor: pointer; }
+      button.stop:hover { background: var(--red); color: #fff; }
+      .hint { font-size: 12px; color: var(--muted); }
+
+      .progress { list-style: none; margin: 0; padding: 12px 16px; font-size: 12.5px; color: var(--muted);
+        max-height: 260px; overflow-y: auto; font-family: ui-monospace, monospace; line-height: 1.7; }
+      .progress li { display: flex; gap: 8px; }
+      .progress li::before { content: "›"; color: var(--faint); }
+      .progress li.done::before { content: "✓"; color: var(--green); }
+
+      .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+      .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; box-shadow: var(--shadow); }
+      .stat .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+      .stat .v { font-size: 22px; font-weight: 700; margin-top: 3px; letter-spacing: -0.4px; }
+      .stat .v small { font-size: 12px; color: var(--faint); font-weight: 600; }
+      .stat.good .v { color: var(--green); } .stat.warn .v { color: var(--amber); }
+
+      .outcome { margin-top: 18px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); display: none; }
+      .outcome.show { display: block; }
+      .outcome .head { padding: 13px 16px; font-weight: 650; font-size: 14px; }
+      .outcome.ok .head { background: var(--green-bg); color: var(--green); }
+      .outcome.bad .head { background: var(--red-bg); color: var(--red); }
+      .outcome .body { padding: 16px; background: var(--card); }
+      .warnrow { margin-top: 12px; padding: 10px 12px; background: var(--amber-bg); border: 1px solid var(--amber-line);
+        border-radius: 10px; color: var(--amber); font-size: 12.5px; }
+      .actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+      button.ghost { padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+        color: var(--brand); font-size: 13px; font-weight: 650; cursor: pointer; }
+      button.ghost:hover { background: var(--brand-050); }
+      .banner { padding: 12px 16px; background: var(--red-bg); border-bottom: 1px solid var(--red-line); color: var(--red);
+        font-size: 13px; display: none; } .banner.show { display: block; }
+      .reopen { font-size: 12px; color: var(--amber); margin-top: 10px; }
+      .ratified-note { padding: 11px 13px; border-radius: 10px; background: var(--green-bg); border: 1px solid var(--green-line); color: var(--green); font-size: 13px; font-weight: 600; }
+
+      /* dry-run detail table (matches the review dashboard) */
+      .section { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+      .section > summary { cursor: pointer; padding: 11px 13px; font-weight: 650; font-size: 13px; list-style: none; display: flex; align-items: center; gap: 8px; }
+      .section > summary::-webkit-details-marker { display: none; }
+      .section > summary .count { margin-left: auto; font-size: 11.5px; color: var(--faint); font-weight: 600; }
+      .section .body { padding: 4px 13px 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+      td { padding: 6px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+      tr:last-child td { border-bottom: 0; }
+      .mono { font-family: ui-monospace, "SF Mono", monospace; font-size: 11.5px; word-break: break-all; }
+
+      /* editable dry-run values — stacked so inputs stay full-width in a narrow panel */
+      .dv-row { margin-bottom: 12px; }
+      .dv-label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 5px; line-height: 1.35; }
+      .dv-widget { font-size: 10.5px; font-weight: 600; color: var(--faint); text-transform: none; }
+      input.dv { width: 100%; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">V</div>
+      <div class="title">
+        <h1>Learning Workspace</h1>
+        <p>Teach the extension a new form &middot; capture → explore → dry-run → propose (§4)</p>
+      </div>
+      <span class="conn off" id="conn"><span class="dot"></span><span id="conn-text">…</span></span>
+    </header>
+
+    <div class="banner" id="banner"></div>
+
+    <div class="wrap">
+      <p class="label">Target form</p>
+      <div class="card target" id="target">
+        <div class="badge" id="t-badge">?</div>
+        <div class="meta">
+          <div class="p" id="t-portal">—</div>
+          <div class="u" id="t-url">detecting the form tab…</div>
+        </div>
+      </div>
+
+      <p class="label">Configure</p>
+      <div class="card config">
+        <div>
+          <label class="k" for="form-id">Form id</label>
+          <input class="text" id="form-id" placeholder="e.g. air-booking" autocomplete="off" spellcheck="false" />
+        </div>
+        <div>
+          <label class="k" for="csv">Field schema</label>
+          <select id="csv"><option value="">Self-learn from the form (no CSV)</option></select>
+        </div>
+        <div class="full">
+          <label class="k" for="hint">Instructions to the AI (optional) — guides mapping &amp; exploration</label>
+          <textarea class="text" id="hint" placeholder="e.g. Set Category to reveal the cargo fields · map Consignee to the Receiver field · the port fields are searchable, try Mumbai / Chennai"></textarea>
+        </div>
+        <div class="full" style="display: flex; align-items: center; gap: 8px">
+          <input type="checkbox" id="deep" checked style="width: auto" />
+          <label for="deep" style="font-size: 12.5px; color: var(--muted); cursor: pointer">
+            Deep explore — drive dropdowns / + buttons to reveal hidden fields (slower). Uncheck for a quick refine of the current fields.
+          </label>
+        </div>
+        <div class="full cta">
+          <button class="primary" id="go">Learn this form</button>
+          <button class="stop" id="stop" style="display: none">■ Stop</button>
+          <span class="hint" id="cta-hint">Place this window beside the form and keep it visible — learning drives the live form and you watch it fill. Reopen the form fresh before you start.</span>
+        </div>
+      </div>
+
+      <p class="label">Progress</p>
+      <ul class="progress card" id="progress"><li>Idle — configure and press “Learn this form”.</li></ul>
+
+      <div class="outcome" id="outcome">
+        <div class="head" id="outcome-head"></div>
+        <div class="body" id="outcome-body"></div>
+      </div>
+    </div>
+
+    <script src="dist/learn.js"></script>
+  </body>
+</html>

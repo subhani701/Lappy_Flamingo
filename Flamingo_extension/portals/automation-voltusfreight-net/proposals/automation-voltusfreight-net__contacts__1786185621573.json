@@ -1,0 +1,442 @@
+{
+  "id": "automation-voltusfreight-net__contacts__1786185621573",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "contacts",
+  "formName": "Add new item",
+  "status": "proposed",
+  "createdAt": "2026-08-08T10:40:21.573Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"Add new item\"]",
+    "steps": [
+      {
+        "id": "job-type-name",
+        "bindsTo": "job-type-name",
+        "locator": {
+          "primary": "getByLabel:Job Type Name *",
+          "fallbacks": [
+            "input[placeholder=\"Enter job type name\"]",
+            "[id=\":r23h:-form-item\"]",
+            "input[name=\"job_type_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "job-category",
+        "bindsTo": "job-category",
+        "locator": {
+          "primary": "getByLabel:Job Category",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "sea",
+        "bindsTo": "sea",
+        "locator": {
+          "primary": "getByLabel:Sea",
+          "fallbacks": []
+        },
+        "action": "select",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "direction",
+        "bindsTo": "direction",
+        "locator": {
+          "primary": "getByLabel:Direction",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "import",
+        "bindsTo": "import",
+        "locator": {
+          "primary": "getByLabel:Import",
+          "fallbacks": []
+        },
+        "action": "select",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "incoterms",
+        "bindsTo": "incoterms",
+        "locator": {
+          "primary": "getByLabel:Incoterms",
+          "fallbacks": [
+            "textarea[placeholder=\"Enter incoterms\"]",
+            "[id=\":r23m:-form-item\"]",
+            "textarea[name=\"incoterms\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "description",
+        "bindsTo": "description",
+        "locator": {
+          "primary": "getByLabel:Description",
+          "fallbacks": [
+            "textarea[placeholder=\"Enter description\"]",
+            "[id=\":r23n:-form-item\"]",
+            "textarea[name=\"description\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "active-1",
+        "bindsTo": "active-1",
+        "locator": {
+          "primary": "getByLabelNth:Active|1",
+          "fallbacks": [
+            "[id=\":r23o:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "active-2",
+        "bindsTo": "active-2",
+        "locator": {
+          "primary": "getByLabelNth:Active|2",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Add new item",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Job Type Name *",
+        "label": "Job Type Name",
+        "placeholder": "Enter job type name",
+        "section": "Create Job Type",
+        "domId": ":r23h:-form-item",
+        "nameAttr": "job_type_name",
+        "locator": "getByLabel:Job Type Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter job type name\"]",
+          "[id=\":r23h:-form-item\"]",
+          "input[name=\"job_type_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Job Category",
+        "label": "Job Category",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r23j:",
+        "section": "Create Job Type",
+        "locator": "getByLabel:Job Category",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "select",
+        "accessibleName": "Sea",
+        "label": "Sea",
+        "value": "Sea",
+        "options": [
+          "Sea",
+          "Air",
+          "Land",
+          "Others"
+        ],
+        "section": "Create Job Type",
+        "locator": "getByLabel:Sea",
+        "locatorFallbacks": [],
+        "widgetClass": "native-select",
+        "strategy": {
+          "action": "select",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "combobox",
+        "accessibleName": "Direction",
+        "label": "Direction",
+        "ariaAutocomplete": "none",
+        "listboxId": "radix-:r23l:",
+        "section": "Create Job Type",
+        "locator": "getByLabel:Direction",
+        "locatorFallbacks": [],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "select",
+        "accessibleName": "Import",
+        "label": "Import",
+        "value": "Import",
+        "options": [
+          "Import",
+          "Export",
+          "Cross Trade"
+        ],
+        "section": "Create Job Type",
+        "locator": "getByLabel:Import",
+        "locatorFallbacks": [],
+        "widgetClass": "native-select",
+        "strategy": {
+          "action": "select",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Incoterms",
+        "label": "Incoterms",
+        "placeholder": "Enter incoterms",
+        "section": "Create Job Type",
+        "domId": ":r23m:-form-item",
+        "nameAttr": "incoterms",
+        "locator": "getByLabel:Incoterms",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Enter incoterms\"]",
+          "[id=\":r23m:-form-item\"]",
+          "textarea[name=\"incoterms\"]"
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "textarea",
+        "accessibleName": "Description",
+        "label": "Description",
+        "placeholder": "Enter description",
+        "section": "Create Job Type",
+        "domId": ":r23n:-form-item",
+        "nameAttr": "description",
+        "locator": "getByLabel:Description",
+        "locatorFallbacks": [
+          "textarea[placeholder=\"Enter description\"]",
+          "[id=\":r23n:-form-item\"]",
+          "textarea[name=\"description\"]"
+        ],
+        "widgetClass": "textarea",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "switch",
+        "accessibleName": "Active 1",
+        "label": "Active",
+        "value": "on",
+        "section": "Create Job Type",
+        "domId": ":r23o:-form-item",
+        "locator": "getByLabelNth:Active|1",
+        "locatorFallbacks": [
+          "[id=\":r23o:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Active 2",
+        "label": "Active",
+        "value": "on",
+        "section": "Create Job Type",
+        "locator": "getByLabelNth:Active|2",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 9,
+    "reachableControls": 9,
+    "mappedColumns": 9,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/contacts",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 6,
+    "total": 9,
+    "steps": [
+      {
+        "id": "job-type-name",
+        "action": "fill",
+        "ok": true,
+        "value": "when a model opens close it"
+      },
+      {
+        "id": "job-category",
+        "action": "combobox",
+        "ok": true,
+        "value": "Sea"
+      },
+      {
+        "id": "sea",
+        "action": "select",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "direction",
+        "action": "combobox",
+        "ok": true,
+        "value": "Import"
+      },
+      {
+        "id": "import",
+        "action": "select",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "incoterms",
+        "action": "fill",
+        "ok": true,
+        "value": "DDP (Delivered Duty Paid)"
+      },
+      {
+        "id": "description",
+        "action": "fill",
+        "ok": true,
+        "value": "General consumer goods for distribution"
+      },
+      {
+        "id": "active-1",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "active-2",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      }
+    ],
+    "source": "ai"
+  }
+}

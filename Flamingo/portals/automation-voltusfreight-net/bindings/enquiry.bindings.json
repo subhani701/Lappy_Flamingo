@@ -1,0 +1,368 @@
+{
+  "mode": "synth",
+  "source": "AI value synthesis (no CSV — test values, swap in real data before live)",
+  "bindings": [
+    {
+      "column": "Currency",
+      "controlId": "[class*=\"popover-container-cargoCurrency\"] input"
+    },
+    {
+      "column": "Additional Package",
+      "controlId": "getByLabel:Additional Package"
+    },
+    {
+      "column": "Additional information",
+      "controlId": "getByLabel:Additional information"
+    },
+    {
+      "column": "Border Charges",
+      "controlId": "getByLabel:Border Charges"
+    },
+    {
+      "column": "Cargo Value *",
+      "controlId": "getByLabel:Cargo Value *"
+    },
+    {
+      "column": "Category 2",
+      "controlId": "getByLabel:Category"
+    },
+    {
+      "column": "Certification",
+      "controlId": "getByLabel:Certification"
+    },
+    {
+      "column": "Charges",
+      "controlId": "getByLabel:Charges"
+    },
+    {
+      "column": "Country of Origin",
+      "controlId": "getByLabel:Country of Origin"
+    },
+    {
+      "column": "Customs Clearance",
+      "controlId": "getByLabel:Customs Clearance"
+    },
+    {
+      "column": "Destination City",
+      "controlId": "getByLabel:Destination City"
+    },
+    {
+      "column": "Direction",
+      "controlId": "getByLabel:Direction"
+    },
+    {
+      "column": "Enquiry Type",
+      "controlId": "getByLabel:Enquiry Type"
+    },
+    {
+      "column": "Enquiry Type *(select multiple)",
+      "controlId": "getByLabel:Enquiry Type *(select multiple)"
+    },
+    {
+      "column": "From",
+      "controlId": "getByLabel:From"
+    },
+    {
+      "column": "Incoterms",
+      "controlId": "getByLabel:Incoterms"
+    },
+    {
+      "column": "Inspection Services",
+      "controlId": "getByLabel:Inspection Services"
+    },
+    {
+      "column": "Insurance",
+      "controlId": "getByLabel:Insurance"
+    },
+    {
+      "column": "Lashing",
+      "controlId": "getByLabel:Lashing"
+    },
+    {
+      "column": "Load Type",
+      "controlId": "getByLabel:Load Type"
+    },
+    {
+      "column": "Mode of Shipment",
+      "controlId": "getByLabel:Mode of Shipment"
+    },
+    {
+      "column": "New Enquiry",
+      "controlId": "getByLabel:New Enquiry"
+    },
+    {
+      "column": "Origin City",
+      "controlId": "getByLabel:Origin City"
+    },
+    {
+      "column": "Others",
+      "controlId": "getByLabel:Others"
+    },
+    {
+      "column": "POD",
+      "controlId": "getByLabel:POD"
+    },
+    {
+      "column": "POL",
+      "controlId": "getByLabel:POL"
+    },
+    {
+      "column": "Preferred Airline",
+      "controlId": "getByLabel:Preferred Airline"
+    },
+    {
+      "column": "Preferred Carrier",
+      "controlId": "getByLabel:Preferred Carrier"
+    },
+    {
+      "column": "Preferred Road Carrier",
+      "controlId": "getByLabel:Preferred Road Carrier"
+    },
+    {
+      "column": "Ready to Load",
+      "controlId": "getByLabel:Ready to Load"
+    },
+    {
+      "column": "Remarks",
+      "controlId": "getByLabel:Remarks"
+    },
+    {
+      "column": "SEALEAD",
+      "controlId": "getByLabel:SEALEAD"
+    },
+    {
+      "column": "Select Ex Works Address",
+      "controlId": "getByLabel:Select Ex Works Address"
+    },
+    {
+      "column": "Shipment Type",
+      "controlId": "getByLabel:Shipment Type"
+    },
+    {
+      "column": "To",
+      "controlId": "getByLabel:To"
+    },
+    {
+      "column": "Transit Port",
+      "controlId": "getByLabel:Transit Port"
+    },
+    {
+      "column": "Transshipment",
+      "controlId": "getByLabel:Transshipment"
+    },
+    {
+      "column": "Vessel Certificate",
+      "controlId": "getByLabel:Vessel Certificate"
+    },
+    {
+      "column": "blackout",
+      "controlId": "getByLabel:blackout"
+    },
+    {
+      "column": "New Enquiry Enquiry",
+      "controlId": "input[placeholder=\"0\"]"
+    }
+  ],
+  "synthValues": [
+    {
+      "controlId": "[class*=\"popover-container-cargoCurrency\"] input",
+      "column": "Currency",
+      "value": "USD"
+    },
+    {
+      "controlId": "getByLabel:Additional Package",
+      "column": "Additional Package",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:Additional information",
+      "column": "Additional information",
+      "value": "Please ensure the cargo is palletized and wrapped securely for sea transport."
+    },
+    {
+      "controlId": "getByLabel:Border Charges",
+      "column": "Border Charges",
+      "value": "false"
+    },
+    {
+      "controlId": "getByLabel:Cargo Value *",
+      "column": "Cargo Value *",
+      "value": "25000"
+    },
+    {
+      "controlId": "getByLabel:Category",
+      "column": "Category 2",
+      "value": "Electronics"
+    },
+    {
+      "controlId": "getByLabel:Certification",
+      "column": "Certification",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:Charges",
+      "column": "Charges",
+      "value": "Prepaid"
+    },
+    {
+      "controlId": "getByLabel:Country of Origin",
+      "column": "Country of Origin",
+      "value": "Germany"
+    },
+    {
+      "controlId": "getByLabel:Customs Clearance",
+      "column": "Customs Clearance",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:Destination City",
+      "column": "Destination City",
+      "value": "Singapore"
+    },
+    {
+      "controlId": "getByLabel:Direction",
+      "column": "Direction",
+      "value": "Export"
+    },
+    {
+      "controlId": "getByLabel:Enquiry Type",
+      "column": "Enquiry Type",
+      "value": "Freight"
+    },
+    {
+      "controlId": "getByLabel:Enquiry Type *(select multiple)",
+      "column": "Enquiry Type *(select multiple)",
+      "value": "Freight"
+    },
+    {
+      "controlId": "getByLabel:From",
+      "column": "From",
+      "value": "Hamburg"
+    },
+    {
+      "controlId": "getByLabel:Incoterms",
+      "column": "Incoterms",
+      "value": "CIF"
+    },
+    {
+      "controlId": "getByLabel:Inspection Services",
+      "column": "Inspection Services",
+      "value": "false"
+    },
+    {
+      "controlId": "getByLabel:Insurance",
+      "column": "Insurance",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:Lashing",
+      "column": "Lashing",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:Load Type",
+      "column": "Load Type",
+      "value": "FCL"
+    },
+    {
+      "controlId": "getByLabel:Mode of Shipment",
+      "column": "Mode of Shipment",
+      "value": "Sea"
+    },
+    {
+      "controlId": "getByLabel:New Enquiry",
+      "column": "New Enquiry",
+      "value": "General Freight"
+    },
+    {
+      "controlId": "getByLabel:Origin City",
+      "column": "Origin City",
+      "value": "Hamburg"
+    },
+    {
+      "controlId": "getByLabel:Others",
+      "column": "Others",
+      "value": "false"
+    },
+    {
+      "controlId": "getByLabel:POD",
+      "column": "POD",
+      "value": "Singapore Port"
+    },
+    {
+      "controlId": "getByLabel:POL",
+      "column": "POL",
+      "value": "Port of Hamburg"
+    },
+    {
+      "controlId": "getByLabel:Preferred Airline",
+      "column": "Preferred Airline",
+      "value": "Lufthansa Cargo"
+    },
+    {
+      "controlId": "getByLabel:Preferred Carrier",
+      "column": "Preferred Carrier",
+      "value": "Maersk"
+    },
+    {
+      "controlId": "getByLabel:Preferred Road Carrier",
+      "column": "Preferred Road Carrier",
+      "value": "DHL Freight"
+    },
+    {
+      "controlId": "getByLabel:Ready to Load",
+      "column": "Ready to Load",
+      "value": "15/11/2023"
+    },
+    {
+      "controlId": "getByLabel:Remarks",
+      "column": "Remarks",
+      "value": "Fragile items, handle with care."
+    },
+    {
+      "controlId": "getByLabel:SEALEAD",
+      "column": "SEALEAD",
+      "value": "false"
+    },
+    {
+      "controlId": "getByLabel:Select Ex Works Address",
+      "column": "Select Ex Works Address",
+      "value": "Warehouse B, Hamburg Industrial Park"
+    },
+    {
+      "controlId": "getByLabel:Shipment Type",
+      "column": "Shipment Type",
+      "value": "Direct"
+    },
+    {
+      "controlId": "getByLabel:To",
+      "column": "To",
+      "value": "Singapore"
+    },
+    {
+      "controlId": "getByLabel:Transit Port",
+      "column": "Transit Port",
+      "value": "Port Klang"
+    },
+    {
+      "controlId": "getByLabel:Transshipment",
+      "column": "Transshipment",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:Vessel Certificate",
+      "column": "Vessel Certificate",
+      "value": "true"
+    },
+    {
+      "controlId": "getByLabel:blackout",
+      "column": "blackout",
+      "value": "false"
+    },
+    {
+      "controlId": "input[placeholder=\"0\"]",
+      "column": "New Enquiry Enquiry",
+      "value": "1"
+    }
+  ]
+}

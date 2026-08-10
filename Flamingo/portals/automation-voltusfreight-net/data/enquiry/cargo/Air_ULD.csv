@@ -1,0 +1,4 @@
+Enquiry_ID,Option_no,Row_no,ULD_Option_Name,ULD_Description,ULD_Container_Type,ULD_Container_Quantity,ULD_Weight
+ENQ0007,1,1,ULD_Option_Name_1,ULD_Description_1,Demi,4,500
+ENQ0007,1,2,,,PMC,5,600
+ENQ0007,2,1,ULD_Option_Name_2,ULD_Description_2,PAG,6,700

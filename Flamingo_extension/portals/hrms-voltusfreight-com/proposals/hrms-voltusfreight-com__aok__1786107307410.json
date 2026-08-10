@@ -1,0 +1,177 @@
+{
+  "id": "hrms-voltusfreight-com__aok__1786107307410",
+  "portalId": "hrms-voltusfreight-com",
+  "formId": "aok",
+  "formName": "Create Account Sub Group",
+  "status": "proposed",
+  "createdAt": "2026-08-07T12:55:07.410Z",
+  "draft": {
+    "portalId": "hrms-voltusfreight-com",
+    "entryUrl": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5d4d5365-9b32-432d-b744-13f52a2c3e2a",
+    "readySelector": "getByRole:heading[name=\"Create Account Sub Group\"]",
+    "steps": [
+      {
+        "id": "account-group",
+        "bindsTo": "account-group",
+        "locator": {
+          "primary": "getByLabel:Account Group",
+          "fallbacks": [
+            "input[placeholder=\"Select account group\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sub-group-code",
+        "bindsTo": "sub-group-code",
+        "locator": {
+          "primary": "getByLabel:Sub Group Code",
+          "fallbacks": [
+            "input[placeholder=\"e.g., ASG-001\"]",
+            "input[name=\"accountSubGroupCode\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sub-group-name",
+        "bindsTo": "sub-group-name",
+        "locator": {
+          "primary": "getByLabel:Sub Group Name",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Bank Accounts\"]",
+            "input[name=\"accountSubGroupName\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Account Sub Group",
+      "url": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5d4d5365-9b32-432d-b744-13f52a2c3e2a"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Account Group",
+        "label": "Account Group",
+        "placeholder": "Select account group",
+        "readonly": true,
+        "section": "Create Account Sub Group",
+        "locator": "getByLabel:Account Group",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select account group\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Sub Group Code",
+        "label": "Sub Group Code",
+        "placeholder": "e.g., ASG-001",
+        "section": "Create Account Sub Group",
+        "nameAttr": "accountSubGroupCode",
+        "locator": "getByLabel:Sub Group Code",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., ASG-001\"]",
+          "input[name=\"accountSubGroupCode\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Sub Group Name",
+        "label": "Sub Group Name",
+        "placeholder": "e.g., Bank Accounts",
+        "section": "Create Account Sub Group",
+        "nameAttr": "accountSubGroupName",
+        "locator": "getByLabel:Sub Group Name",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Bank Accounts\"]",
+          "input[name=\"accountSubGroupName\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 3,
+    "reachableControls": 3,
+    "mappedColumns": 3,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "hrms-voltusfreight-com/aok",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 1,
+    "total": 3,
+    "steps": [
+      {
+        "id": "account-group",
+        "action": "fill",
+        "ok": false,
+        "note": "typed but read-back did not match"
+      },
+      {
+        "id": "sub-group-code",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "sub-group-name",
+        "action": "fill",
+        "ok": true,
+        "value": "International Freight Division"
+      }
+    ],
+    "source": "ai"
+  }
+}

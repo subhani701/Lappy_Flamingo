@@ -1,0 +1,5 @@
+Enquiry_ID,Option_no,Row_no,Option_Name,Description,By_Units,Package_Type,Stackability,Length,Breadth,Height,Dimensions_Unit,Quantity,Gross_Weight,Gross_Weight_Unit,Weight,Weight_Unit,Volume,Volume_Unit
+ENQ0002,1,1,LCL_Option_Name_1,LCL_Description_1,YES,Bag,yes,50,50,50,cm,11,200,,,,,
+ENQ0002,1,2,LCL_Option_Name_1_2,LCL_Option_Name_1_2,YES,Bin,no,60,60,60,m,22,300,,,,,
+ENQ0002,2,1,LCL_Option_Name_2,LCL_Option_Name_2,NO,,,,,,,,,,500,,320,
+ENQ0002,2,2,LCL_Option_Name_2_2,LCL_Option_Name_2_2,NO,,,,,,,,,,600,,420,

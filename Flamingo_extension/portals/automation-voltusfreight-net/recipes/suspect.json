@@ -1,0 +1,180 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "version": 1,
+  "createdBy": "human",
+  "createdAt": "2026-07-27T09:09:49.603Z",
+  "entryUrl": "",
+  "readySelector": "getByRole:heading[name=\"New Suspect\"]",
+  "steps": [
+    {
+      "id": "org-name",
+      "bindsTo": "Organization_Name",
+      "locator": {
+        "primary": "getByLabel:Organization Name",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "type-and-enter"
+    },
+    {
+      "id": "industry",
+      "bindsTo": "Industry",
+      "locator": {
+        "primary": "getByLabel:Industry",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "source",
+      "bindsTo": "Source",
+      "locator": {
+        "primary": "getByLabel:Source",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "external-person",
+      "bindsTo": "External_Person",
+      "locator": {
+        "primary": "getByLabel:External Person",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "internal-person",
+      "bindsTo": "Internal_Person",
+      "locator": {
+        "primary": "getByLabel:Internal Person",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "type-and-enter",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "contact-name",
+      "bindsTo": "Contact_Name",
+      "locator": {
+        "primary": "getByLabel:Contact Name",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "email",
+      "bindsTo": "Email",
+      "locator": {
+        "primary": "getByLabel:Email",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "phone",
+      "bindsTo": "Phone",
+      "locator": {
+        "primary": "getByLabel:Phone",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "digits"
+      }
+    },
+    {
+      "id": "notes",
+      "bindsTo": "Notes",
+      "locator": {
+        "primary": "getByLabel:Notes",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "website",
+      "bindsTo": "Website_URL",
+      "locator": {
+        "primary": "getByLabel:Website URL",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Save Suspect\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  },
+  "successCheck": {
+    "confirmationRegex": ".+",
+    "readFrom": "css:body",
+    "mustContainText": [],
+    "errorMarkers": []
+  },
+  "healingPolicy": {
+    "autoHealActions": [
+      "fill",
+      "select",
+      "check",
+      "combobox"
+    ],
+    "neverAutoHeal": [
+      "submit"
+    ],
+    "minConfidence": 0.8,
+    "retryBudget": 2
+  }
+}

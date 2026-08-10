@@ -1,0 +1,83 @@
+{
+  "portalId": "hrms-voltusfreight-com",
+  "version": 1,
+  "createdBy": "human",
+  "createdAt": "2026-08-07T12:54:26.029Z",
+  "entryUrl": "https://hrms.voltusfreight.com/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bRRoIATrFu8WrxbMtXQEKB1BJVloEFxJeGAQRADDFtMW4S08WAFBLXUwAXVNKTEVUQwNIQhcWSUVIU0BUQkhZVksUWFxFxbnFuMWsxbATxIXFv0cCRsWLFh5bB1RIDFbEs1EfVhHFjxURxKRaQFAVHsSDUUAbDlbEvRYWAwAGRBwLxLfFv13EkBpbUEkeRQRLUMSbxJ7EqBNJRAZORVBAxIjHqFfEkEzEpsW4ExUJxJBXxLjEl0JSBkVIRkzEh0jEmklYSEpUGlrHhMSdTseyA1XHuMWfxLtOxJYRxaBBPQsbETUKAxdBxIwLFh4JCQ&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=a7388aa2-ae8a-4223-b250-08b9d8617904",
+  "readySelector": "getByRole:heading[name=\"Create Account Group\"]",
+  "steps": [
+    {
+      "id": "elements-of-financial-statement",
+      "bindsTo": "elements-of-financial-statement",
+      "locator": {
+        "primary": "getByLabel:Elements of Financial Statement",
+        "fallbacks": [
+          "input[placeholder=\"Select elements of financial statement\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "account-group-code",
+      "bindsTo": "account-group-code",
+      "locator": {
+        "primary": "getByLabel:Account Group Code *",
+        "fallbacks": [
+          "input[placeholder=\"e.g., AG-001\"]",
+          "#account_group_code",
+          "input[name=\"account_group_code\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    },
+    {
+      "id": "account-group-name",
+      "bindsTo": "account-group-name",
+      "locator": {
+        "primary": "getByLabel:Account Group Name *",
+        "fallbacks": [
+          "input[placeholder=\"e.g., Cash and Bank\"]",
+          "#account_group_name",
+          "input[name=\"account_group_name\"]"
+        ]
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": true,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Create\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  },
+  "successCheck": {
+    "confirmationRegex": ".+",
+    "readFrom": "css:body",
+    "mustContainText": [],
+    "errorMarkers": []
+  },
+  "healingPolicy": {
+    "autoHealActions": [
+      "fill",
+      "select",
+      "check",
+      "combobox",
+      "select-by-click"
+    ],
+    "neverAutoHeal": [
+      "submit"
+    ],
+    "minConfidence": 0.8,
+    "retryBudget": 2
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "edges": [
+    {
+      "interaction": {
+        "kind": "select-option",
+        "locator": "getByLabel:Incoterms",
+        "label": "Incoterms",
+        "value": "EXW"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Enquiry Type *(select multiple)",
+            "widgetClass": "button-group",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Select Ex Works Address",
+            "widgetClass": "aria-combobox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [
+          {
+            "locator": "getByLabel:Enquiry Type",
+            "widgetClass": "button-group",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "changed": []
+      },
+      "behavioral": [
+        {
+          "locator": "getByLabel:Direction",
+          "fromCount": 3,
+          "toCount": 4
+        }
+      ],
+      "impact": {
+        "structural": 3,
+        "behavioral": 1,
+        "novelty": 2,
+        "confidence": 1,
+        "score": 8
+      },
+      "revealed": [
+        "getByLabel:Enquiry Type *(select multiple)",
+        "getByLabel:Select Ex Works Address"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "select-option",
+        "locator": "getByLabel:Incoterms",
+        "label": "Incoterms",
+        "value": "FCA"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Enquiry Type",
+            "widgetClass": "button-group",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [
+          {
+            "locator": "getByLabel:Enquiry Type *(select multiple)",
+            "widgetClass": "button-group",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Select Ex Works Address",
+            "widgetClass": "aria-combobox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "changed": []
+      },
+      "behavioral": [
+        {
+          "locator": "getByLabel:Direction",
+          "fromCount": 4,
+          "toCount": 3
+        }
+      ],
+      "impact": {
+        "structural": 3,
+        "behavioral": 1,
+        "novelty": 0,
+        "confidence": 1,
+        "score": 4
+      },
+      "revealed": [
+        "getByLabel:Enquiry Type"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "select-option",
+        "locator": "getByLabel:Mode of Shipment",
+        "label": "Mode of Shipment",
+        "value": "Road",
+        "revertValue": "Sea"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:From",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:To",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Border Charges",
+            "widgetClass": "checkbox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Preferred Road Carrier",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [
+          {
+            "locator": "getByLabel:POL",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:POD",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Origin City",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Destination City",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Transshipment",
+            "widgetClass": "checkbox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Preferred Carrier",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Vessel Certificate",
+            "widgetClass": "checkbox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "changed": [
+          {
+            "locator": "getByLabel:Shipment Type",
+            "widgetClass": "native-select",
+            "visible": true,
+            "enabled": false,
+            "required": false
+          }
+        ]
+      },
+      "behavioral": [
+        {
+          "locator": "getByLabel:Incoterms",
+          "fromCount": 12,
+          "toCount": 7
+        },
+        {
+          "locator": "getByLabel:Shipment Type",
+          "fromCount": 2,
+          "toCount": 1
+        }
+      ],
+      "impact": {
+        "structural": 12,
+        "behavioral": 2,
+        "novelty": 4,
+        "confidence": 1,
+        "score": 22
+      },
+      "revealed": [
+        "getByLabel:From",
+        "getByLabel:To",
+        "getByLabel:Border Charges",
+        "getByLabel:Preferred Road Carrier"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "select-option",
+        "locator": "getByLabel:Mode of Shipment",
+        "label": "Mode of Shipment",
+        "value": "Air",
+        "revertValue": "Sea"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Preferred Airline",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [
+          {
+            "locator": "getByLabel:Preferred Carrier",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Vessel Certificate",
+            "widgetClass": "checkbox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "changed": []
+      },
+      "behavioral": [
+        {
+          "locator": "getByLabel:Incoterms",
+          "fromCount": 12,
+          "toCount": 8
+        }
+      ],
+      "impact": {
+        "structural": 3,
+        "behavioral": 1,
+        "novelty": 1,
+        "confidence": 1,
+        "score": 6
+      },
+      "revealed": [
+        "getByLabel:Preferred Airline"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "select-option",
+        "locator": "getByLabel:Direction",
+        "label": "Direction",
+        "value": "Import",
+        "revertValue": "Export"
+      },
+      "delta": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "behavioral": [
+        {
+          "locator": "getByLabel:Enquiry Type",
+          "fromCount": 4,
+          "toCount": 4
+        }
+      ],
+      "impact": {
+        "structural": 0,
+        "behavioral": 1,
+        "novelty": 0,
+        "confidence": 1,
+        "score": 1
+      },
+      "revealed": []
+    },
+    {
+      "interaction": {
+        "kind": "select-option",
+        "locator": "getByLabel:Direction",
+        "label": "Direction",
+        "value": "Crosstrade",
+        "revertValue": "Export"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Enquiry Type *(select multiple)",
+            "widgetClass": "button-group",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [
+          {
+            "locator": "getByLabel:Enquiry Type",
+            "widgetClass": "button-group",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "changed": []
+      },
+      "behavioral": [],
+      "impact": {
+        "structural": 2,
+        "behavioral": 0,
+        "novelty": 0,
+        "confidence": 1,
+        "score": 2
+      },
+      "revealed": [
+        "getByLabel:Enquiry Type *(select multiple)"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "toggle",
+        "locator": "getByLabel:Transshipment",
+        "label": "Transshipment"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Transit Port",
+            "widgetClass": "async-search-select",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "getByLabel:Remarks",
+            "widgetClass": "textarea",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "behavioral": [],
+      "impact": {
+        "structural": 2,
+        "behavioral": 0,
+        "novelty": 2,
+        "confidence": 1,
+        "score": 6
+      },
+      "revealed": [
+        "getByLabel:Transit Port",
+        "getByLabel:Remarks"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "toggle",
+        "locator": "getByLabel:Insurance",
+        "label": "Insurance"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Cargo Value *",
+            "widgetClass": "number",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          },
+          {
+            "locator": "[class*=\"popover-container-cargoCurrency\"] input",
+            "widgetClass": "aria-combobox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "behavioral": [],
+      "impact": {
+        "structural": 2,
+        "behavioral": 0,
+        "novelty": 2,
+        "confidence": 1,
+        "score": 6
+      },
+      "revealed": [
+        "getByLabel:Cargo Value *",
+        "[class*=\"popover-container-cargoCurrency\"] input"
+      ]
+    },
+    {
+      "interaction": {
+        "kind": "toggle",
+        "locator": "getByLabel:Border Charges",
+        "label": "Border Charges"
+      },
+      "delta": {
+        "added": [
+          {
+            "locator": "getByLabel:Charges",
+            "widgetClass": "aria-combobox",
+            "visible": true,
+            "enabled": true,
+            "required": false
+          }
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "behavioral": [],
+      "impact": {
+        "structural": 1,
+        "behavioral": 0,
+        "novelty": 1,
+        "confidence": 1,
+        "score": 3
+      },
+      "revealed": [
+        "getByLabel:Charges"
+      ],
+      "depth": 2,
+      "path": [
+        {
+          "kind": "select-option",
+          "locator": "getByLabel:Mode of Shipment",
+          "label": "Mode of Shipment",
+          "value": "Road",
+          "revertValue": "Sea"
+        },
+        {
+          "kind": "toggle",
+          "locator": "getByLabel:Border Charges",
+          "label": "Border Charges"
+        }
+      ]
+    }
+  ],
+  "irreversible": [
+    {
+      "label": "Incoterms=\"EXW\"",
+      "reason": "not restored (pre 05f8d95f → post 0bcd315b)"
+    },
+    {
+      "label": "Incoterms=\"FCA\"",
+      "reason": "not restored (pre 0bcd315b → post 05f8d95f)"
+    }
+  ]
+}

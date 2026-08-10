@@ -1,0 +1,600 @@
+{
+  "id": "automation-voltusfreight-net__contacts__1786185591114",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "contacts",
+  "formName": "Create Competitive Intelligence",
+  "status": "proposed",
+  "createdAt": "2026-08-08T10:39:51.114Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"Create Competitive Intelligence\"]",
+    "steps": [
+      {
+        "id": "competitor-name",
+        "bindsTo": "competitor-name",
+        "locator": {
+          "primary": "getByLabel:Competitor Name *",
+          "fallbacks": [
+            "input[placeholder=\"Enter competitor name\"]",
+            "[id=\":r1an:-form-item\"]",
+            "input[name=\"competitor_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "market-share",
+        "bindsTo": "market-share",
+        "locator": {
+          "primary": "getByLabel:Market Share (%) *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., 25.5\"]",
+            "[id=\":r1ao:-form-item\"]",
+            "input[name=\"competitor_market_share_percent\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "service-offerings",
+        "bindsTo": "service-offerings",
+        "locator": {
+          "primary": "getByLabel:Service Offerings",
+          "fallbacks": [
+            "[class*=\"popover-container-service_offerings\"] input",
+            "input[placeholder=\"Select service offerings\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "geographic-coverage",
+        "bindsTo": "geographic-coverage",
+        "locator": {
+          "primary": "getByLabel:Geographic Coverage",
+          "fallbacks": [
+            "[class*=\"popover-container-geographical_coverage_id\"] input",
+            "input[placeholder=\"Select geographic coverage\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "pricing-strategies",
+        "bindsTo": "pricing-strategies",
+        "locator": {
+          "primary": "getByLabel:Pricing Strategies",
+          "fallbacks": [
+            "[class*=\"popover-container-pricing_strategy_id\"] input",
+            "input[placeholder=\"Select pricing strategies\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "capacity-teus-per-week",
+        "bindsTo": "capacity-teus-per-week",
+        "locator": {
+          "primary": "getByLabel:Capacity (TEUs per week) *",
+          "fallbacks": [
+            "input[placeholder=\"0\"]",
+            "[id=\":r1b2:-form-item\"]",
+            "input[name=\"capacity_teu_per_week\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "cost-of-transport",
+        "bindsTo": "cost-of-transport",
+        "locator": {
+          "primary": "getByLabel:Cost of Transport *",
+          "fallbacks": [
+            "input[placeholder=\"0.00\"]",
+            "[id=\":r1b3:-form-item\"]",
+            "input[name=\"cost_of_transport\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "route-name",
+        "bindsTo": "route-name",
+        "locator": {
+          "primary": "getByLabel:Route Name *",
+          "fallbacks": [
+            "input[placeholder=\"Enter route name\"]",
+            "[id=\":r1b4:-form-item\"]",
+            "input[name=\"shipping_routes.0.route_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "transit-time-days",
+        "bindsTo": "transit-time-days",
+        "locator": {
+          "primary": "getByLabel:Transit Time (days) *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., 5\"]",
+            "[id=\":r1b5:-form-item\"]",
+            "input[name=\"shipping_routes.0.transit_time\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "origin",
+        "bindsTo": "origin",
+        "locator": {
+          "primary": "getByLabel:Origin",
+          "fallbacks": [
+            "input[placeholder=\"Search ports...\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "destination",
+        "bindsTo": "destination",
+        "locator": {
+          "primary": "getByLabel:Destination",
+          "fallbacks": [
+            "input[placeholder=\"Search ports...\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "widgetContract": {
+          "optionContainer": "[role=\"dialog\"]",
+          "optionRow": "[class*=\"disabled:pointer-events-none\"]",
+          "commit": "modal-row-select"
+        }
+      }
+    ],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Competitive Intelligence",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Competitor Name *",
+        "label": "Competitor Name",
+        "placeholder": "Enter competitor name",
+        "value": "Maersk Line",
+        "section": "Basic Information",
+        "domId": ":r1an:-form-item",
+        "nameAttr": "competitor_name",
+        "locator": "getByLabel:Competitor Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter competitor name\"]",
+          "[id=\":r1an:-form-item\"]",
+          "input[name=\"competitor_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Market Share (%) *",
+        "label": "Market Share (%)",
+        "placeholder": "e.g., 25.5",
+        "value": "15.5",
+        "section": "Basic Information",
+        "domId": ":r1ao:-form-item",
+        "nameAttr": "competitor_market_share_percent",
+        "locator": "getByLabel:Market Share (%) *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., 25.5\"]",
+          "[id=\":r1ao:-form-item\"]",
+          "input[name=\"competitor_market_share_percent\"]"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Service Offerings",
+        "label": "Service Offerings",
+        "placeholder": "Select service offerings",
+        "section": "Basic Information",
+        "containerClass": "popover-container-service_offerings",
+        "locator": "getByLabel:Service Offerings",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-service_offerings\"] input",
+          "input[placeholder=\"Select service offerings\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Geographic Coverage",
+        "label": "Geographic Coverage",
+        "placeholder": "Select geographic coverage",
+        "value": "Eastern Europe",
+        "section": "Basic Information",
+        "containerClass": "popover-container-geographical_coverage_id",
+        "locator": "getByLabel:Geographic Coverage",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-geographical_coverage_id\"] input",
+          "input[placeholder=\"Select geographic coverage\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Pricing Strategies",
+        "label": "Pricing Strategies",
+        "placeholder": "Select pricing strategies",
+        "value": "Dynamic Pricing",
+        "section": "Pricing & Capacity",
+        "containerClass": "popover-container-pricing_strategy_id",
+        "locator": "getByLabel:Pricing Strategies",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-pricing_strategy_id\"] input",
+          "input[placeholder=\"Select pricing strategies\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Capacity (TEUs per week) *",
+        "label": "Capacity (TEUs per week)",
+        "placeholder": "0",
+        "value": "1",
+        "section": "Pricing & Capacity",
+        "domId": ":r1b2:-form-item",
+        "nameAttr": "capacity_teu_per_week",
+        "locator": "getByLabel:Capacity (TEUs per week) *",
+        "locatorFallbacks": [
+          "input[placeholder=\"0\"]",
+          "[id=\":r1b2:-form-item\"]",
+          "input[name=\"capacity_teu_per_week\"]"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Cost of Transport *",
+        "label": "Cost of Transport",
+        "placeholder": "0.00",
+        "value": "1",
+        "section": "Pricing & Capacity",
+        "domId": ":r1b3:-form-item",
+        "nameAttr": "cost_of_transport",
+        "locator": "getByLabel:Cost of Transport *",
+        "locatorFallbacks": [
+          "input[placeholder=\"0.00\"]",
+          "[id=\":r1b3:-form-item\"]",
+          "input[name=\"cost_of_transport\"]"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Route Name *",
+        "label": "Route Name",
+        "placeholder": "Enter route name",
+        "section": "Route Performance & Transit Time",
+        "domId": ":r1b4:-form-item",
+        "nameAttr": "shipping_routes.0.route_name",
+        "locator": "getByLabel:Route Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter route name\"]",
+          "[id=\":r1b4:-form-item\"]",
+          "input[name=\"shipping_routes.0.route_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "accessibleName": "Transit Time (days) *",
+        "label": "Transit Time (days)",
+        "placeholder": "e.g., 5",
+        "value": "1",
+        "section": "Route Performance & Transit Time",
+        "domId": ":r1b5:-form-item",
+        "nameAttr": "shipping_routes.0.transit_time",
+        "locator": "getByLabel:Transit Time (days) *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., 5\"]",
+          "[id=\":r1b5:-form-item\"]",
+          "input[name=\"shipping_routes.0.transit_time\"]"
+        ],
+        "widgetClass": "number",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Origin",
+        "label": "Origin",
+        "placeholder": "Search ports...",
+        "section": "Route Performance & Transit Time",
+        "locator": "getByLabel:Origin",
+        "locatorFallbacks": [
+          "input[placeholder=\"Search ports...\"]"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c10"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Destination",
+        "label": "Destination",
+        "placeholder": "Search ports...",
+        "section": "Route Performance & Transit Time",
+        "locator": "getByLabel:Destination",
+        "locatorFallbacks": [
+          "input[placeholder=\"Search ports...\"]"
+        ],
+        "widgetClass": "async-search-select",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c11",
+        "widgetContract": {
+          "optionContainer": "[role=\"dialog\"]",
+          "optionRow": "[class*=\"disabled:pointer-events-none\"]",
+          "commit": "modal-row-select"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 11,
+    "reachableControls": 11,
+    "mappedColumns": 11,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/contacts",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 3,
+    "total": 11,
+    "steps": [
+      {
+        "id": "competitor-name",
+        "action": "fill",
+        "ok": true,
+        "value": "close it"
+      },
+      {
+        "id": "market-share",
+        "action": "fill",
+        "ok": true,
+        "value": "15"
+      },
+      {
+        "id": "service-offerings",
+        "action": "combobox",
+        "ok": true,
+        "value": "+ Create Job Type Master"
+      },
+      {
+        "id": "geographic-coverage",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "pricing-strategies",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "capacity-teus-per-week",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "cost-of-transport",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "route-name",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "transit-time-days",
+        "action": "fill",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "origin",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      },
+      {
+        "id": "destination",
+        "action": "combobox",
+        "ok": false,
+        "note": "control not found or not clickable"
+      }
+    ],
+    "source": "ai"
+  }
+}

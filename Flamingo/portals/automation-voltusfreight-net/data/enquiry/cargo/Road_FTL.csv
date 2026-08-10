@@ -1,0 +1,6 @@
+Enquiry_ID,Option_no,Row_no,FTL_Option_Name,FTL_Description,FTL_Truck_type,FTL_Quantity_of_trucks,FTL_Weight
+ENQ0004,1,1,FTL_Option_Name_1,FTL_Description_1,"Tilt, 22mt/86m³",11,11000
+ENQ0004,1,2,FTL_Option_Name_1_2,FTL_Description_1_2,Mega,22,22000
+ENQ0004,2,1,FTL_Option_Name_2,FTL_Description_2,Jumbo,33,33000
+ENQ0010,1,1,FTL_Cross_1,FTL_Cross_Desc_1,"Tilt, 22mt/86m³",5,8000
+ENQ0010,1,2,FTL_Cross_1_2,FTL_Cross_Desc_1_2,Mega,3,6000
