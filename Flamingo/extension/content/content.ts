@@ -9,10 +9,11 @@
 // button in the popup. The one exception is resumeIfMidRun(), which only checks
 // the outcome of a submit this extension itself performed.
 
-import { fillForm, submitRecipe, checkSuccess, rectOf, optionRect, clickOption, clearControl, controlPoint, submitPoint, readControl, focusedInScope, focusControl, selectOptionPoint, readSelectedOption, syntheticClickAt, syntheticType, syntheticKey } from '../runtime/monitor/index.js';
+import { fillForm, submitRecipe, checkSuccess, rectOf, optionRect, clickOption, clearControl, controlPoint, submitPoint, readControl, focusedInScope, focusControl, selectOptionPoint, readSelectedOption, syntheticClickAt, syntheticType, syntheticKey, resolve } from '../runtime/monitor/index.js';
 import type { Recipe } from '../../shared/recipe/recipe.js';
-import { extractRawControlsInPage, extractFormMetaInPage } from '../../shared/capture/extract-in-page.js';
-import { fuseControls } from '../../shared/capture/fuse-controls.js';
+import { extractFormMetaInPage } from '../../shared/capture/extract-in-page.js';
+import { exploreStructural } from '../../shared/exploration/structural-explorer.js';
+import { contentExplorationHost } from './exploration/explore-host.js';
 
 interface RunMessage {
   type: 'RUN';
@@ -33,8 +34,11 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
   switch (m.type) {
     case 'RUN': {
       const run = message as RunMessage;
-      sendResponse(fillForm(run.recipe, run.record, { dryRun: run.dryRun }));
-      return;
+      // fillForm is async now (a click-action step waits for the DOM it just
+      // opened to settle before the next step looks for fields inside it) —
+      // keep the reply channel open, same pattern as LEARN_EXPLORE.
+      fillForm(run.recipe, run.record, { dryRun: run.dryRun }).then(sendResponse);
+      return true;
     }
     case 'SUBMIT': {
       const run = message as RunMessage;
@@ -96,21 +100,49 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
     case 'DOM_FOCUS_CONTROL':
       sendResponse(focusControl(m.arg ?? ''));
       return;
-    // Extension-native design-time capture (§4.1 steps 1-2, run from the
-    // extension itself — no CDP, no runner). Same extraction algorithm the
-    // CDP-based runner uses (shared/capture/extract-in-page.ts), called
-    // directly since a content script is already running in-page — no
-    // page.evaluate serialization boundary to cross.
-    case 'LEARN_EXTRACT':
-      sendResponse(fuseControls(extractRawControlsInPage()));
-      return;
+    // Extension-native design-time capture + exploration (§4.1 steps 1-2, run
+    // from the extension itself — no CDP, no runner). Same G3 algorithm the
+    // CDP-based runner uses (shared/exploration/structural-explorer.ts),
+    // driven through this content script's own DOM primitives (explore-host.ts)
+    // with zero messaging inside the loop — unlike the Playwright host, which
+    // round-trips every probe through page.evaluate. A single-state capture
+    // (what LEARN_EXTRACT used to do standalone) is just this with budget: 0 —
+    // a strict superset, since it also gets the settle-time stability check.
+    // Long-running (a full exploration can take 60-90s) — keep the reply
+    // channel open, same pattern as DOM_SUBMIT_POINT.
+    case 'LEARN_EXPLORE': {
+      const opts = message as { budget?: number; depth?: number };
+      exploreStructural(contentExplorationHost(), { budget: opts.budget, depth: opts.depth }).then(sendResponse);
+      return true;
+    }
     case 'LEARN_META':
       sendResponse(extractFormMetaInPage());
       return;
+    // Playwright-style waitForSelector — the counterpart to background.ts
+    // navigating the tab to a recipe's entryUrl. A fresh navigation reloads
+    // this content script from scratch, so there's nothing to poll until the
+    // new document is ready; this call only starts once that's true.
+    case 'WAIT_READY': {
+      const w = message as { selector?: string; timeoutMs?: number };
+      waitForSelector(w.selector ?? '', w.timeoutMs ?? 15_000).then((ready) => sendResponse({ ready }));
+      return true;
+    }
     default:
       return;
   }
 });
+
+function waitForSelector(selector: string, timeoutMs: number): Promise<boolean> {
+  return new Promise((finish) => {
+    const deadline = Date.now() + timeoutMs;
+    const tick = (): void => {
+      if (resolve(selector) !== null) return finish(true);
+      if (Date.now() >= deadline) return finish(false);
+      setTimeout(tick, 200);
+    };
+    tick();
+  });
+}
 
 void resumeIfMidRun();
 

@@ -59,9 +59,12 @@ function readXlsxRows(file: string): Array<Record<string, string>> {
   if (grid.length === 0) return [];
   const headerIndex = detectHeaderRow(grid);
   const headers = grid[headerIndex]!.map((h, i) => h.trim() || `column_${i + 1}`);
+  // Same rule as xlsx.ts's parseWorkbookBuffer: a trailing totals/notes block
+  // (stray numbers/labels in later columns, nothing in the identifying first
+  // column) is not a record — require the first column, not just "some cell".
   return grid
     .slice(headerIndex + 1)
-    .filter((row) => row.some((cell) => cell.trim() !== ''))
+    .filter((row) => (row[0] ?? '').trim() !== '')
     .map((row) => Object.fromEntries(headers.map((h, i) => [h, (row[i] ?? '').trim()])));
 }
 

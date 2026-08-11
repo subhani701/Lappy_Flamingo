@@ -9,10 +9,21 @@
 import { askModel } from './model.js';
 import { httpError } from '../../lib/http.js';
 import type { RecordField } from '../../../../shared/recipe/recipe.js';
-import type { IdentifiedControl } from '../../../../shared/model/form-model.js';
 import type { MappingResult } from '../../../../shared/exploration/coverage.js';
 
-function buildPrompt(controls: IdentifiedControl[], recordSchema: RecordField[]): string {
+// The minimal shape this module actually needs — deliberately narrower than
+// `IdentifiedControl` so a `UfmControl` (G5's Unified Form Model, which has no
+// `section` field) satisfies it structurally too, with no casting on either
+// caller's side.
+export interface BindableControl {
+  id: string;
+  accessibleName: string;
+  widgetClass: string;
+  options?: string[];
+  section?: string;
+}
+
+function buildPrompt(controls: BindableControl[], recordSchema: RecordField[]): string {
   const controlLines = controls
     .map((c) => {
       const opts = c.options?.length ? ` · options: [${c.options.slice(0, 12).join(', ')}]` : '';
@@ -55,19 +66,37 @@ ${columnLines}
 - Output ONLY the JSON object, no prose, no code fences.`;
 }
 
-// Resolve a controlId the model returned to a real control id (pure; unit-tested). Handles the
-// two common LLM output quirks generically: the id echoed with the prompt's display brackets
-// (`[id]`) or surrounding whitespace, and the accessibleName returned instead of the id.
+const normalizeName = (v: string): string => v.trim().toLowerCase().replace(/\s+/g, ' ');
+
+// Resolve a controlId the model returned to a real control id (pure; unit-tested). Handles three
+// common LLM output quirks generically: the id echoed with the prompt's display brackets
+// (`[id]`) or surrounding whitespace; the accessibleName returned instead of the id; and — for a
+// long, section-disambiguated name like `Account Code (AP (Accounts Payable) Details)` — the
+// model echoing a SHORTENED form of it (case/space-insensitive, or missing the trailing
+// "(Section)" qualifier). The tolerant match only resolves when exactly one real control's name
+// contains/is-contained-by the echoed text — genuinely ambiguous input still returns null rather
+// than silently guessing wrong.
 export function resolveControlId(raw: string, validIds: Set<string>, byName: Map<string, string>): string | null {
   let s = raw.trim();
   if (s.startsWith('[') && s.endsWith(']')) s = s.slice(1, -1).trim();
   if (validIds.has(s)) return s;
   if (byName.has(s)) return byName.get(s)!;
-  return null;
+
+  const target = normalizeName(s);
+  if (!target) return null;
+  let match: string | null = null;
+  for (const [name, id] of byName) {
+    const n = normalizeName(name);
+    if (n === target || n.startsWith(target) || target.startsWith(n)) {
+      if (match !== null && match !== id) return null; // ambiguous — never guess
+      match = id;
+    }
+  }
+  return match;
 }
 
 export async function mapModel(
-  controls: IdentifiedControl[],
+  controls: BindableControl[],
   recordSchema: RecordField[],
 ): Promise<MappingResult> {
   const raw = await askModel(buildPrompt(controls, recordSchema), { json: true });
@@ -120,6 +149,8 @@ export async function mapModel(
   return { mappings, unmatched };
 }
 
-function stripFences(text: string): string {
+// Exported: reused by learning-agent.ts's AgentStudioLearningAgent, which
+// hits the same "model wraps JSON in a fenced code block" quirk.
+export function stripFences(text: string): string {
   return text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
 }

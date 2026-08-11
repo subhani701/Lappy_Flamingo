@@ -416,7 +416,7 @@ export function captureRawControlsInPage(): RawControl[] {
   };
   const radiosByName = new Map<string, HTMLInputElement[]>();
   for (const el of Array.from(root.querySelectorAll('input[type="radio"]'))) {
-    if (!visible(el) || claimed.has(el)) continue;
+    if (!visible(el) || claimed.has(el) || el.getAttribute('aria-hidden') === 'true') continue; // Radix-style hidden bubble input — see the standard-controls sweep's comment below
     const name = (el as HTMLInputElement).name;
     if (!name) continue;
     radiosByName.set(name, [...(radiosByName.get(name) ?? []), el as HTMLInputElement]);
@@ -501,6 +501,15 @@ export function captureRawControlsInPage(): RawControl[] {
   const seen = new Set<Element>();
   for (const el of Array.from(root.querySelectorAll(SELECTOR))) {
     if (seen.has(el) || claimed.has(el) || !visible(el)) continue;
+    // A Radix-style (and similar headless-UI-kit) checkbox/radio renders a
+    // real, VISIBLE styled control (already captured on its own by this same
+    // sweep) plus a native "bubble" input kept only to sync hidden form
+    // state, explicitly marked aria-hidden="true" by the library itself. It
+    // still has a layout box (opacity:0, not display:none), so visible()
+    // alone lets it through; with no real <label> it falls back to
+    // proximity/section fusion and comes out as a phantom field (e.g. "Phone
+    // Numbers Phone") whose locator can never resolve at fill time.
+    if (el.getAttribute('aria-hidden') === 'true') continue;
     const tag = el.tagName.toLowerCase();
     if (tag === 'input' && NON_FIELD_INPUT_TYPES.has((el.getAttribute('type') || '').toLowerCase())) continue;
     seen.add(el);

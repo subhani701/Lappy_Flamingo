@@ -1,0 +1,116 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "entryUrl": "",
+  "readySelector": "getByRole:heading[name=\"AR (Accounts Receivable) Details\"]",
+  "steps": [
+    {
+      "id": "account-code-ap-accounts-payable-details",
+      "bindsTo": "Account Code (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Account Code",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "contact-profile-ap-accounts-payable-details",
+      "bindsTo": "Contact Profile (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Contact Profile",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "credit-limit-aed-ap-accounts-payable-details",
+      "bindsTo": "Credit Limit (AED) * (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Credit Limit (AED) *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "discount-code-ap-accounts-payable-details",
+      "bindsTo": "Discount Code (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Discount Code",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "payment-terms-ap-accounts-payable-details",
+      "bindsTo": "Payment Terms (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Payment Terms",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "sales-person-ap-accounts-payable-details",
+      "bindsTo": "Sales Person (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Sales Person",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "unvouched-account-ap-accounts-payable-details",
+      "bindsTo": "Unvouched Account (AP (Accounts Payable) Details)",
+      "locator": {
+        "primary": "getByLabel:Unvouched Account",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Save\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  }
+}

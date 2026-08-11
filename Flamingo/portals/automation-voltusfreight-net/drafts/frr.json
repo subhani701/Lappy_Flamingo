@@ -1,0 +1,176 @@
+{
+  "portalId": "automation-voltusfreight-net",
+  "entryUrl": "",
+  "readySelector": "getByRole:heading[name=\"Create Competitive Intelligence\"]",
+  "steps": [
+    {
+      "id": "capacity-teus-per-week",
+      "bindsTo": "Capacity (TEUs per week) *",
+      "locator": {
+        "primary": "getByLabel:Capacity (TEUs per week) *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "competitor-name",
+      "bindsTo": "Competitor Name *",
+      "locator": {
+        "primary": "getByLabel:Competitor Name *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "cost-of-transport",
+      "bindsTo": "Cost of Transport *",
+      "locator": {
+        "primary": "getByLabel:Cost of Transport *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "destination",
+      "bindsTo": "Destination",
+      "locator": {
+        "primary": "getByLabel:Destination",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "geographic-coverage",
+      "bindsTo": "Geographic Coverage",
+      "locator": {
+        "primary": "getByLabel:Geographic Coverage",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "market-share",
+      "bindsTo": "Market Share (%) *",
+      "locator": {
+        "primary": "getByLabel:Market Share (%) *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "origin",
+      "bindsTo": "Origin",
+      "locator": {
+        "primary": "getByLabel:Origin",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "pricing-strategies",
+      "bindsTo": "Pricing Strategies",
+      "locator": {
+        "primary": "getByLabel:Pricing Strategies",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "route-name",
+      "bindsTo": "Route Name *",
+      "locator": {
+        "primary": "getByLabel:Route Name *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    },
+    {
+      "id": "service-offerings",
+      "bindsTo": "Service Offerings",
+      "locator": {
+        "primary": "getByLabel:Service Offerings",
+        "fallbacks": []
+      },
+      "action": "combobox",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native",
+      "strategy": "combobox-type-pick",
+      "verify": {
+        "readBack": "value",
+        "match": "contains",
+        "normalize": "none"
+      }
+    },
+    {
+      "id": "transit-time-days",
+      "bindsTo": "Transit Time (days) *",
+      "locator": {
+        "primary": "getByLabel:Transit Time (days) *",
+        "fallbacks": []
+      },
+      "action": "fill",
+      "idempotent": true,
+      "required": false,
+      "inputTier": "native"
+    }
+  ],
+  "submit": {
+    "locator": {
+      "primary": "getByRole:button[name=\"Create\"]",
+      "fallbacks": []
+    },
+    "idempotent": false
+  }
+}

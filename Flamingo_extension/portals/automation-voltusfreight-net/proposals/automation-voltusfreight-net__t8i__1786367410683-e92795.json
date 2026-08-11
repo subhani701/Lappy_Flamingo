@@ -1,0 +1,184 @@
+{
+  "id": "automation-voltusfreight-net__t8i__1786367410683-e92795",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "t8i",
+  "formName": "Create Account Group",
+  "status": "proposed",
+  "createdAt": "2026-08-10T13:10:10.683Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=a7388aa2-ae8a-4223-b250-08b9d8617904",
+    "readySelector": "getByRole:heading[name=\"Create Account Group\"]",
+    "steps": [
+      {
+        "id": "elements-of-financial-statement",
+        "bindsTo": "elements-of-financial-statement",
+        "locator": {
+          "primary": "getByLabel:Elements of Financial Statement",
+          "fallbacks": [
+            "input[placeholder=\"Select elements of financial statement\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-group-code",
+        "bindsTo": "account-group-code",
+        "locator": {
+          "primary": "getByLabel:Account Group Code *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., AG-001\"]",
+            "#account_group_code",
+            "input[name=\"account_group_code\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-group-name",
+        "bindsTo": "account-group-name",
+        "locator": {
+          "primary": "getByLabel:Account Group Name *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Cash and Bank\"]",
+            "#account_group_name",
+            "input[name=\"account_group_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Account Group",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=a7388aa2-ae8a-4223-b250-08b9d8617904"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Elements of Financial Statement",
+        "label": "Elements of Financial Statement",
+        "placeholder": "Select elements of financial statement",
+        "readonly": true,
+        "section": "Create Account Group",
+        "locator": "getByLabel:Elements of Financial Statement",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select elements of financial statement\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Group Code *",
+        "label": "Account Group Code",
+        "placeholder": "e.g., AG-001",
+        "section": "Create Account Group",
+        "domId": "account_group_code",
+        "nameAttr": "account_group_code",
+        "locator": "getByLabel:Account Group Code *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., AG-001\"]",
+          "#account_group_code",
+          "input[name=\"account_group_code\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Group Name *",
+        "label": "Account Group Name",
+        "placeholder": "e.g., Cash and Bank",
+        "section": "Create Account Group",
+        "domId": "account_group_name",
+        "nameAttr": "account_group_name",
+        "locator": "getByLabel:Account Group Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Cash and Bank\"]",
+          "#account_group_name",
+          "input[name=\"account_group_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 3,
+    "reachableControls": 3,
+    "mappedColumns": 3,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/t8i",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 2,
+    "total": 3,
+    "steps": [
+      {
+        "id": "elements-of-financial-statement",
+        "action": "fill",
+        "ok": false,
+        "note": "typed but read-back did not match"
+      },
+      {
+        "id": "account-group-code",
+        "action": "fill",
+        "ok": true,
+        "value": "AG-1005"
+      },
+      {
+        "id": "account-group-name",
+        "action": "fill",
+        "ok": true,
+        "value": "Current Assets - Cash and Equivalents"
+      }
+    ],
+    "source": "ai"
+  }
+}

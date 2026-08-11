@@ -75,6 +75,21 @@ describe('parseWorkbookBuffer — edge cases', () => {
     expect(data).toEqual({ schema: [], rows: [] });
   });
 
+  it('excludes a trailing totals/notes row that has stray values but a blank first column (real Chart-of-Accounts export bug)', () => {
+    // Modeled directly on COA-VW.xlsx: a reconciliation-by-entity block sits
+    // below the real 344-row table, leaving Account Code/Account Name blank
+    // but with numbers/entity names bleeding into the Category/Account Type
+    // columns — those must never be treated as real accounts.
+    const data = parseWorkbookBuffer(
+      bufferFromRows([
+        ['Account Code', 'Account Name', 'Account Type', 'Category'],
+        ['10000', 'Tangible Assets', 'Fixed Asset', 'Asset'],
+        ['', '', 'World ZONE', '1,500,000'],
+      ]),
+    );
+    expect(data.rows).toEqual([{ 'Account Code': '10000', 'Account Name': 'Tangible Assets', 'Account Type': 'Fixed Asset', Category: 'Asset' }]);
+  });
+
   it('skips a blank spacer row in the middle of the data', () => {
     const data = parseWorkbookBuffer(
       bufferFromRows([

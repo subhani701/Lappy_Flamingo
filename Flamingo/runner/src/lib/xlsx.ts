@@ -47,9 +47,14 @@ export function parseWorkbookBuffer(buffer: Buffer, sheetName?: string): CsvData
   const headerIndex = detectHeaderRow(grid);
   const headers = grid[headerIndex]!.map((h, i) => h.trim() || `column_${i + 1}`);
 
+  // A real export commonly trails off into a totals/notes block below the actual
+  // table (e.g. a Chart-of-Accounts export's per-entity reconciliation summary) —
+  // rows with numbers or stray labels in later columns but NOTHING in the first
+  // (identifying) column. Those aren't records; requiring the first column to be
+  // non-blank, not just "some cell", is what tells the two apart.
   const rows: Array<Record<string, string>> = grid
     .slice(headerIndex + 1)
-    .filter((row) => row.some((cell) => cell.trim() !== ''))
+    .filter((row) => (row[0] ?? '').trim() !== '')
     .map((row) => Object.fromEntries(headers.map((h, i) => [h, (row[i] ?? '').trim()])));
 
   const schema: RecordField[] = headers.map((field) => deriveField(field, rows));

@@ -8,6 +8,17 @@ import { applySelect } from './apply-select.js';
 import { applyCheck } from './apply-check.js';
 import { fillRepeatGroup } from './fill-repeat-group.js';
 
+const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+// A click can open a modal / reveal a section that React hasn't mounted yet
+// on the very next synchronous line — the sidebar-nav-then-Create-modal
+// pattern (real Accounts-module screens: the URL never changes, so the ONLY
+// way to reach the form's fields is a scripted click, then a short settle,
+// exactly like Playwright's own auto-waiting). Fixed, not a poll: matches the
+// same settle convention G3's exploration already uses after a probe click
+// (shared/exploration/structural-explorer.ts's `host.wait(600)`).
+const CLICK_SETTLE_MS = 600;
+
 // Fill every step this runtime can complete WITHOUT trusted input, and defer
 // the rest to the CDP/synthetic widget-strategy layer (shared/runtime/widget-strategies.ts).
 //
@@ -15,11 +26,11 @@ import { fillRepeatGroup } from './fill-repeat-group.js';
 // (submit/submit-recipe.ts), made only after every field (including the
 // deferred ones) is filled and verified. That separation is what keeps a
 // half-filled form from being sent.
-export function fillForm(
+export async function fillForm(
   recipe: FillableRecipe,
   record: Record<string, unknown>,
   opts: { dryRun: boolean },
-): FillResult {
+): Promise<FillResult> {
   // readySelector "proves the form loaded" — don't type into a page that is
   // still assembling itself.
   if (!resolveOne(recipe.readySelector)) {
@@ -72,6 +83,9 @@ export function fillForm(
     if (step.action === 'click') {
       synthClickElement(found.element);
       steps.push({ id: step.id, action: step.action, ok: true, drift: found.usedFallback });
+      // Give a just-opened modal / just-revealed section a moment to mount
+      // before the next step goes looking for fields inside it.
+      await wait(CLICK_SETTLE_MS);
       continue;
     }
 

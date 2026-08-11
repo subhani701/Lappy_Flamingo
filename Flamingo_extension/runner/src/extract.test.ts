@@ -107,6 +107,42 @@ describe('captureRawControlsInPage — NON_FIELD_INPUT_TYPES exclusion', () => {
   });
 });
 
+// A real, confirmed bug (found from a live trace): a Radix-style checkbox
+// renders a real, visible, styled `role="checkbox"` control PLUS a native
+// "bubble" `<input type="checkbox">` kept only to sync hidden native form
+// state, explicitly marked aria-hidden="true" by the library itself. That
+// bubble input still has a layout box (hidden via opacity/transform, not
+// display:none), so visible() alone let it through; with no real <label> it
+// fell back to proximity/section fusion and came out as a phantom field
+// with a garbage name whose locator could never resolve at fill time.
+describe('captureRawControlsInPage — excludes aria-hidden "bubble" inputs (Radix-style hidden native companion)', () => {
+  it('captures the real, visible checkbox but never its aria-hidden bubble sibling', () => {
+    document.body.innerHTML = `
+      <div>
+        <section>Phone Numbers</section>
+        <button role="checkbox" id="whatsapp-visible" aria-label="WhatsApp"></button>
+        <input type="checkbox" id="whatsapp-bubble" aria-hidden="true" tabindex="-1" style="opacity:0" />
+      </div>`;
+    markAllVisible(document.body);
+    const controls = captureRawControlsInPage();
+    expect(controls.some((c) => c.domId === 'whatsapp-visible' && c.accessibleName === 'WhatsApp')).toBe(true);
+    expect(controls.some((c) => c.domId === 'whatsapp-bubble')).toBe(false);
+  });
+
+  it('excludes an aria-hidden radio the same way, before it can be clustered into a phantom group', () => {
+    document.body.innerHTML = `
+      <div>
+        <span>Shipment Mode</span>
+        <input type="radio" name="mode" id="sea-bubble" aria-hidden="true" tabindex="-1" />
+        <input type="radio" name="mode" id="air-bubble" aria-hidden="true" tabindex="-1" />
+      </div>`;
+    markAllVisible(document.body);
+    const controls = captureRawControlsInPage();
+    expect(controls.some((c) => c.domId === 'sea-bubble' || c.domId === 'air-bubble')).toBe(false);
+    expect(controls.some((c) => c.composite === 'button-group' && c.accessibleName === 'Shipment Mode')).toBe(false);
+  });
+});
+
 describe('captureRawControlsInPage — expanded SELECTOR (contenteditable / aria-pressed / canvas)', () => {
   it('captures a contenteditable rich-text surface', () => {
     document.body.innerHTML = `<div><label>Notes</label><div contenteditable="true" id="notes"></div></div>`;

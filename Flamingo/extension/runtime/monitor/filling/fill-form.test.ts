@@ -28,20 +28,20 @@ function recipe(steps: Step[]): FillableRecipe {
 }
 
 describe('fillForm', () => {
-  it('halts immediately when the readySelector is not on the page', () => {
+  it('halts immediately when the readySelector is not on the page', async () => {
     document.body.innerHTML = '';
-    const result = fillForm(recipe([]), {}, { dryRun: false });
+    const result = await fillForm(recipe([]), {}, { dryRun: false });
     expect(result.phase).toBe('halted');
     expect(result.ok).toBe(false);
   });
 
-  it('fills a native select and reports success', () => {
+  it('fills a native select and reports success', async () => {
     document.body.innerHTML = `
       <form id="ready">
         <select id="mode"><option value="sea">Sea</option><option value="air">Air</option></select>
       </form>
     `;
-    const result = fillForm(
+    const result = await fillForm(
       recipe([step({ id: 'mode', action: 'select', locator: { primary: '#mode', fallbacks: [] }, bindsTo: 'mode', required: true })]),
       { mode: 'Air' },
       { dryRun: false },
@@ -51,8 +51,8 @@ describe('fillForm', () => {
     expect((document.getElementById('mode') as HTMLSelectElement).value).toBe('air');
   });
 
-  it('halts on a required step whose locator does not resolve, outside dry-run', () => {
-    const result = fillForm(
+  it('halts on a required step whose locator does not resolve, outside dry-run', async () => {
+    const result = await fillForm(
       recipe([step({ id: 'missing', action: 'select', locator: { primary: '#nope', fallbacks: [] }, bindsTo: 'x', required: true })]),
       { x: 'y' },
       { dryRun: false },
@@ -61,13 +61,13 @@ describe('fillForm', () => {
     expect(result.reason).toContain('missing');
   });
 
-  it('does NOT halt on the same miss during a dry-run — it records and continues', () => {
+  it('does NOT halt on the same miss during a dry-run — it records and continues', async () => {
     document.body.innerHTML = `
       <form id="ready">
         <select id="mode"><option value="sea">Sea</option></select>
       </form>
     `;
-    const result = fillForm(
+    const result = await fillForm(
       recipe([
         step({ id: 'missing', action: 'select', locator: { primary: '#nope', fallbacks: [] }, bindsTo: 'x', required: true }),
         step({ id: 'mode', action: 'select', locator: { primary: '#mode', fallbacks: [] }, bindsTo: 'mode', required: true }),
@@ -81,8 +81,8 @@ describe('fillForm', () => {
     expect(result.steps[1]?.ok).toBe(true);
   });
 
-  it('does not halt on a missing OPTIONAL (required:false) step', () => {
-    const result = fillForm(
+  it('does not halt on a missing OPTIONAL (required:false) step', async () => {
+    const result = await fillForm(
       recipe([step({ id: 'optional', action: 'select', locator: { primary: '#nope', fallbacks: [] }, bindsTo: 'x', required: false })]),
       { x: 'y' },
       { dryRun: false },
@@ -91,9 +91,9 @@ describe('fillForm', () => {
     expect(result.ok).toBe(false); // the miss is still recorded as not-ok
   });
 
-  it('defers combobox/fill/upload steps to the trusted layer instead of touching the DOM', () => {
+  it('defers combobox/fill/upload steps to the trusted layer instead of touching the DOM', async () => {
     document.body.innerHTML = `<form id="ready"><input id="text-field" /></form>`;
-    const result = fillForm(
+    const result = await fillForm(
       recipe([step({ id: 'name', action: 'fill', locator: { primary: '#text-field', fallbacks: [] }, bindsTo: 'name', required: true })]),
       { name: 'Acme Corp' },
       { dryRun: false },
@@ -102,28 +102,53 @@ describe('fillForm', () => {
     expect((document.getElementById('text-field') as HTMLInputElement).value).toBe(''); // untouched
   });
 
-  it('never submits — no click is dispatched on the submit locator', () => {
+  it('never submits — no click is dispatched on the submit locator', async () => {
     document.body.innerHTML = `<form id="ready"><button id="submit-btn">Save</button></form>`;
     let clicked = false;
     document.getElementById('submit-btn')!.addEventListener('click', () => {
       clicked = true;
     });
-    fillForm(recipe([]), {}, { dryRun: false });
+    await fillForm(recipe([]), {}, { dryRun: false });
     expect(clicked).toBe(false);
   });
 
-  it('runs a click-action step via a synthetic click, without halting the run', () => {
+  it('runs a click-action step via a synthetic click, waits for it to settle, without halting the run', async () => {
     document.body.innerHTML = `<form id="ready"><button id="add-row">Add</button></form>`;
     let clicked = false;
     document.getElementById('add-row')!.addEventListener('click', () => {
       clicked = true;
     });
-    const result = fillForm(
+    const result = await fillForm(
       recipe([step({ id: 'add', action: 'click', locator: { primary: '#add-row', fallbacks: [] }, required: false })]),
       {},
       { dryRun: false },
     );
     expect(clicked).toBe(true);
     expect(result.steps[0]).toMatchObject({ id: 'add', ok: true });
+  });
+
+  it('a click step reveals a field that was not in the DOM yet, and the next step finds it', async () => {
+    document.body.innerHTML = `
+      <form id="ready">
+        <button id="open-modal"></button>
+      </form>
+    `;
+    document.getElementById('open-modal')!.addEventListener('click', () => {
+      // Simulates React mounting the modal's fields after the click.
+      const select = document.createElement('select');
+      select.id = 'group-name';
+      select.innerHTML = '<option value="cash">Cash and Bank</option>';
+      document.getElementById('ready')!.appendChild(select);
+    });
+    const result = await fillForm(
+      recipe([
+        step({ id: 'open', action: 'click', locator: { primary: '#open-modal', fallbacks: [] }, required: true }),
+        step({ id: 'group', action: 'select', locator: { primary: '#group-name', fallbacks: [] }, bindsTo: 'group', required: true }),
+      ]),
+      { group: 'Cash and Bank' },
+      { dryRun: false },
+    );
+    expect(result.ok).toBe(true);
+    expect(result.steps.map((s) => s.ok)).toEqual([true, true]);
   });
 });

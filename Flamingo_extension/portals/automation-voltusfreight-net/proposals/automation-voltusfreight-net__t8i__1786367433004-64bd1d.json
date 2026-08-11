@@ -1,0 +1,184 @@
+{
+  "id": "automation-voltusfreight-net__t8i__1786367433004-64bd1d",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "t8i",
+  "formName": "Create Natural Account",
+  "status": "proposed",
+  "createdAt": "2026-08-10T13:10:33.004Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=15588a00-6511-44ca-8f9b-ce2011b34f9c",
+    "readySelector": "getByRole:heading[name=\"Create Natural Account\"]",
+    "steps": [
+      {
+        "id": "create-natural-account-create",
+        "bindsTo": "create-natural-account-create",
+        "locator": {
+          "primary": "input[placeholder=\"Select account subgroup\"]",
+          "fallbacks": [
+            "getByLabel:Create Natural Account Create"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "code",
+        "bindsTo": "code",
+        "locator": {
+          "primary": "getByLabel:Code *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., NA-0001\"]",
+            "#naturalAccountCode",
+            "input[name=\"naturalAccountCode\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "account-name",
+        "bindsTo": "account-name",
+        "locator": {
+          "primary": "getByLabel:Account Name *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Cash in Hand\"]",
+            "#naturalAccountName",
+            "input[name=\"naturalAccountName\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Natural Account",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=15588a00-6511-44ca-8f9b-ce2011b34f9c"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Create Natural Account Create",
+        "label": "Account Subgroup",
+        "placeholder": "Select account subgroup",
+        "readonly": true,
+        "section": "Create Natural Account",
+        "locator": "input[placeholder=\"Select account subgroup\"]",
+        "locatorFallbacks": [
+          "getByLabel:Create Natural Account Create"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Code *",
+        "label": "Code",
+        "placeholder": "e.g., NA-0001",
+        "section": "Create Natural Account",
+        "domId": "naturalAccountCode",
+        "nameAttr": "naturalAccountCode",
+        "locator": "getByLabel:Code *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., NA-0001\"]",
+          "#naturalAccountCode",
+          "input[name=\"naturalAccountCode\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Account Name *",
+        "label": "Account Name",
+        "placeholder": "e.g., Cash in Hand",
+        "section": "Create Natural Account",
+        "domId": "naturalAccountName",
+        "nameAttr": "naturalAccountName",
+        "locator": "getByLabel:Account Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Cash in Hand\"]",
+          "#naturalAccountName",
+          "input[name=\"naturalAccountName\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 3,
+    "reachableControls": 3,
+    "mappedColumns": 3,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/t8i",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 2,
+    "total": 3,
+    "steps": [
+      {
+        "id": "create-natural-account-create",
+        "action": "fill",
+        "ok": false,
+        "note": "typed but read-back did not match"
+      },
+      {
+        "id": "code",
+        "action": "fill",
+        "ok": true,
+        "value": "ACC-7742"
+      },
+      {
+        "id": "account-name",
+        "action": "fill",
+        "ok": true,
+        "value": "Freight Forwarding Services"
+      }
+    ],
+    "source": "ai"
+  }
+}

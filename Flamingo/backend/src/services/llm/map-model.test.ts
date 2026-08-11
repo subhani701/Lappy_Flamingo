@@ -23,3 +23,30 @@ describe('resolveControlId', () => {
     expect(resolveControlId('[getByLabel:Nonexistent]', validIds, byName)).toBeNull();
   });
 });
+
+// Real bug: a section-disambiguated name like "Account Code (AP (Accounts Payable) Details)"
+// caused EVERY field on a real Accounts-module form to fall back to a blank synthesized value —
+// the model reliably echoed the plain label and dropped the "(Section)" qualifier, and byName's
+// exact-match-only lookup rejected all of them.
+const longName = 'Account Code (AP (Accounts Payable) Details)';
+const disambiguatedIds = new Set(['getByLabel:Account Code~ap']);
+const disambiguatedByName = new Map([[longName, 'getByLabel:Account Code~ap']]);
+
+describe('resolveControlId — tolerant match for long, section-disambiguated names', () => {
+  it('resolves when the model drops the trailing "(Section)" qualifier', () => {
+    expect(resolveControlId('Account Code', disambiguatedIds, disambiguatedByName)).toBe('getByLabel:Account Code~ap');
+  });
+  it('is case/space-insensitive', () => {
+    expect(resolveControlId('  account   code  (ap (accounts payable) details)  ', disambiguatedIds, disambiguatedByName)).toBe(
+      'getByLabel:Account Code~ap',
+    );
+  });
+  it('never guesses when the shortened form is genuinely ambiguous between two controls', () => {
+    const ids = new Set(['getByLabel:Account Code~ap', 'getByLabel:Account Code~ar']);
+    const names = new Map([
+      ['Account Code (AP (Accounts Payable) Details)', 'getByLabel:Account Code~ap'],
+      ['Account Code (AR (Accounts Receivable) Details)', 'getByLabel:Account Code~ar'],
+    ]);
+    expect(resolveControlId('Account Code', ids, names)).toBeNull();
+  });
+});

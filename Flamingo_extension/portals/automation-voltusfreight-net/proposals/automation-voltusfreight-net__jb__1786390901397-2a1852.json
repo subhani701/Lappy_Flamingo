@@ -1,0 +1,1590 @@
+{
+  "id": "automation-voltusfreight-net__jb__1786390901397-2a1852",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "jb",
+  "formName": "Create Contact",
+  "status": "proposed",
+  "createdAt": "2026-08-10T19:41:41.397Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113",
+    "readySelector": "getByRole:heading[name=\"Create Contact\"]",
+    "steps": [
+      {
+        "id": "contact-name",
+        "bindsTo": "contact-name",
+        "locator": {
+          "primary": "getByLabel:Contact Name*",
+          "fallbacks": [
+            "input[placeholder=\"Enter contact name\"]",
+            "[id=\":r2nd:-form-item\"]",
+            "input[name=\"contact_name\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "department",
+        "bindsTo": "department",
+        "locator": {
+          "primary": "getByLabel:Department",
+          "fallbacks": [
+            "[class*=\"popover-container-department\"] input",
+            "input[placeholder=\"Select department\"]"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "role",
+        "bindsTo": "role",
+        "locator": {
+          "primary": "[class*=\"popover-container-role\"] input",
+          "fallbacks": [
+            "input[placeholder=\"Select role\"]",
+            "getByLabel:Role"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "decision-maker",
+        "bindsTo": "decision-maker",
+        "locator": {
+          "primary": "getByLabel:Decision Maker",
+          "fallbacks": [
+            "[id=\":r2nj:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "professional-information-professional",
+        "bindsTo": "professional-information-professional",
+        "locator": {
+          "primary": "getByLabel:Professional Information Professional",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "primary-contact",
+        "bindsTo": "primary-contact",
+        "locator": {
+          "primary": "getByLabel:Primary Contact",
+          "fallbacks": [
+            "[id=\":r2nk:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "professional-information-information",
+        "bindsTo": "professional-information-information",
+        "locator": {
+          "primary": "getByLabel:Professional Information Information",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "active",
+        "bindsTo": "active",
+        "locator": {
+          "primary": "getByLabel:Active",
+          "fallbacks": [
+            "[id=\":r2nl:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "status",
+        "bindsTo": "status",
+        "locator": {
+          "primary": "getByLabel:Status",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "open-add-email",
+        "locator": {
+          "primary": "css:[aria-label=\"add-email\"]",
+          "fallbacks": []
+        },
+        "action": "click",
+        "idempotent": false,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "select-type",
+        "bindsTo": "select-type",
+        "locator": {
+          "primary": "[class*=\"popover-container-emails_0_email_type_id\"] input",
+          "fallbacks": [
+            "input[placeholder=\"Select Type\"]",
+            "getByLabel:Select Type"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "enter-email-address",
+        "bindsTo": "enter-email-address",
+        "locator": {
+          "primary": "input[placeholder=\"Enter email address\"]",
+          "fallbacks": [
+            "getByLabel:Enter email address"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "open-add-phone",
+        "locator": {
+          "primary": "css:[aria-label=\"add-phone\"]",
+          "fallbacks": []
+        },
+        "action": "click",
+        "idempotent": false,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "select-type-phone-numbers",
+        "bindsTo": "select-type-phone-numbers",
+        "locator": {
+          "primary": "[class*=\"popover-container-phone_numbers_0_contact_phone_number_type_id\"] input",
+          "fallbacks": [
+            "input[placeholder=\"Select Type\"]",
+            "getByLabel:Select Type"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        },
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "id": "enter-phone-number",
+        "bindsTo": "enter-phone-number",
+        "locator": {
+          "primary": "input[placeholder=\"Enter phone number\"]",
+          "fallbacks": [
+            "[id=\":r2nr:-form-item\"]",
+            "getByLabel:Enter phone number"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "phone"
+        }
+      },
+      {
+        "id": "whatsapp",
+        "bindsTo": "whatsapp",
+        "locator": {
+          "primary": "getByLabel:WhatsApp",
+          "fallbacks": [
+            "[id=\":r2ns:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "phone-numbers-phone",
+        "bindsTo": "phone-numbers-phone",
+        "locator": {
+          "primary": "getByLabel:Phone Numbers Phone",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "telegram",
+        "bindsTo": "telegram",
+        "locator": {
+          "primary": "getByLabel:Telegram",
+          "fallbacks": [
+            "[id=\":r2nt:-form-item\"]"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "phone-numbers-numbers",
+        "bindsTo": "phone-numbers-numbers",
+        "locator": {
+          "primary": "getByLabel:Phone Numbers Numbers",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "open-add-social",
+        "locator": {
+          "primary": "css:[aria-label=\"add-social\"]",
+          "fallbacks": []
+        },
+        "action": "click",
+        "idempotent": false,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "platform",
+        "bindsTo": "platform",
+        "locator": {
+          "primary": "[class*=\"popover-container-social_handles_0_social_media_type_id\"] input",
+          "fallbacks": [
+            "input[placeholder=\"Platform\"]",
+            "getByLabel:Platform"
+          ]
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "enter-url-starting-with-https",
+        "bindsTo": "enter-url-starting-with-https",
+        "locator": {
+          "primary": "input[placeholder=\"Enter URL starting with https://\"]",
+          "fallbacks": [
+            "[id=\":r2o0:-form-item\"]",
+            "input[name=\"social_handles.0.social_media_handle\"]",
+            "getByLabel:Enter URL starting with https://"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native"
+      },
+      {
+        "id": "in-91",
+        "bindsTo": "in-91",
+        "locator": {
+          "primary": "getByRole:button[name=\"IN+91\"]",
+          "fallbacks": []
+        },
+        "action": "combobox",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "combobox-type-pick",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      },
+      {
+        "id": "search-country",
+        "bindsTo": "search-country",
+        "locator": {
+          "primary": "input[placeholder=\"Search country...\"]",
+          "fallbacks": [
+            "[id=\"radix-:r2o3:\"]",
+            "getByLabel:Search country..."
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": false,
+        "inputTier": "native",
+        "strategy": "type-and-enter",
+        "verify": {
+          "readBack": "value",
+          "match": "contains",
+          "normalize": "none"
+        }
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Contact",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/73037db4-1465-4283-8c29-a3826466f1b8/menu?type=CRM&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0XkZFGhIEVsWPXBUVCcWRxY4dRQfFnFzFiVvFlxcdRlVSR1zEvUwbFcSOD19WxJVSHQ1BXxxHU1bErl3FjBUIV8eyTFtdxLXHgMWVxIFNxLtOxaUREcSAMBpEHykcWw0Jx6jEnExXEBEZxZzGrFXFgcWZxI8AUgdKH0VWQVNNx5rEixYdxZYY&mid=adabfb17-7cb8-4c87-96bf-bc2f39288b71&mfid=ba7ccf6c-f562-4de9-a3e7-9924d250a113"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Contact Name*",
+        "label": "Contact Name",
+        "placeholder": "Enter contact name",
+        "section": "Basic Information",
+        "domId": ":r2nd:-form-item",
+        "nameAttr": "contact_name",
+        "locator": "getByLabel:Contact Name*",
+        "locatorFallbacks": [
+          "input[placeholder=\"Enter contact name\"]",
+          "[id=\":r2nd:-form-item\"]",
+          "input[name=\"contact_name\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Department",
+        "label": "Department",
+        "placeholder": "Select department",
+        "section": "Professional Information",
+        "containerClass": "popover-container-department",
+        "locator": "getByLabel:Department",
+        "locatorFallbacks": [
+          "[class*=\"popover-container-department\"] input",
+          "input[placeholder=\"Select department\"]"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Role",
+        "label": "Role",
+        "placeholder": "Select role",
+        "section": "Professional Information",
+        "containerClass": "popover-container-role",
+        "locator": "[class*=\"popover-container-role\"] input",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select role\"]",
+          "getByLabel:Role"
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Decision Maker",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "domId": ":r2nj:-form-item",
+        "locator": "getByLabel:Decision Maker",
+        "locatorFallbacks": [
+          "[id=\":r2nj:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Professional Information Professional",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "locator": "getByLabel:Professional Information Professional",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Primary Contact",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "domId": ":r2nk:-form-item",
+        "locator": "getByLabel:Primary Contact",
+        "locatorFallbacks": [
+          "[id=\":r2nk:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c6"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Professional Information Information",
+        "label": "Professional Information",
+        "value": "on",
+        "section": "Professional Information",
+        "locator": "getByLabel:Professional Information Information",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c7"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "switch",
+        "accessibleName": "Active",
+        "label": "Status",
+        "disabled": true,
+        "value": "on",
+        "section": "Status",
+        "domId": ":r2nl:-form-item",
+        "locator": "getByLabel:Active",
+        "locatorFallbacks": [
+          "[id=\":r2nl:-form-item\"]"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c8"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Status",
+        "label": "Status",
+        "disabled": true,
+        "value": "on",
+        "section": "Status",
+        "locator": "getByLabel:Status",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c9"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Select Type",
+        "placeholder": "Select Type",
+        "section": "Email Addresses *",
+        "containerClass": "popover-container-emails_0_email_type_id",
+        "locator": "[class*=\"popover-container-emails_0_email_type_id\"] input",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select Type\"]",
+          "getByLabel:Select Type"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          }
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c10"
+      },
+      {
+        "tag": "input",
+        "type": "email",
+        "accessibleName": "Enter email address",
+        "placeholder": "Enter email address",
+        "section": "Email Addresses *",
+        "locator": "input[placeholder=\"Enter email address\"]",
+        "locatorFallbacks": [
+          "getByLabel:Enter email address"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          }
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c11"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Select Type (Phone Numbers *)",
+        "placeholder": "Select Type",
+        "section": "Phone Numbers *",
+        "containerClass": "popover-container-phone_numbers_0_contact_phone_number_type_id",
+        "locator": "[class*=\"popover-container-phone_numbers_0_contact_phone_number_type_id\"] input",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select Type\"]",
+          "getByLabel:Select Type"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          }
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c12",
+        "widgetContract": {
+          "optionContainer": "[class*=\"absolute\"][class*=\"rounded-md\"]",
+          "optionRow": "[class*=\"cursor-pointer\"]",
+          "commit": "click-option"
+        }
+      },
+      {
+        "tag": "input",
+        "type": "tel",
+        "accessibleName": "Enter phone number",
+        "placeholder": "Enter phone number",
+        "section": "Phone Numbers *",
+        "domId": ":r2nr:-form-item",
+        "locator": "input[placeholder=\"Enter phone number\"]",
+        "locatorFallbacks": [
+          "[id=\":r2nr:-form-item\"]",
+          "getByLabel:Enter phone number"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          }
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true,
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "phone"
+          }
+        },
+        "id": "c13"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "WhatsApp",
+        "value": "on",
+        "section": "Phone Numbers *",
+        "domId": ":r2ns:-form-item",
+        "locator": "getByLabel:WhatsApp",
+        "locatorFallbacks": [
+          "[id=\":r2ns:-form-item\"]"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          }
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c14"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Phone Numbers Phone",
+        "value": "on",
+        "section": "Phone Numbers *",
+        "locator": "getByLabel:Phone Numbers Phone",
+        "locatorFallbacks": [],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          }
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c15"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "checkbox",
+        "accessibleName": "Telegram",
+        "value": "on",
+        "section": "Phone Numbers *",
+        "domId": ":r2nt:-form-item",
+        "locator": "getByLabel:Telegram",
+        "locatorFallbacks": [
+          "[id=\":r2nt:-form-item\"]"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          }
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c16"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Phone Numbers Numbers",
+        "value": "on",
+        "section": "Phone Numbers *",
+        "locator": "getByLabel:Phone Numbers Numbers",
+        "locatorFallbacks": [],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          }
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c17"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Platform",
+        "placeholder": "Platform",
+        "section": "Social Media Handles",
+        "containerClass": "popover-container-social_handles_0_social_media_type_id",
+        "locator": "[class*=\"popover-container-social_handles_0_social_media_type_id\"] input",
+        "locatorFallbacks": [
+          "input[placeholder=\"Platform\"]",
+          "getByLabel:Platform"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          },
+          {
+            "control": "add-social",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-social\"]"
+          }
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c18"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Enter URL starting with https://",
+        "placeholder": "Enter URL starting with https://",
+        "section": "Social Media Handles",
+        "domId": ":r2o0:-form-item",
+        "nameAttr": "social_handles.0.social_media_handle",
+        "locator": "input[placeholder=\"Enter URL starting with https://\"]",
+        "locatorFallbacks": [
+          "[id=\":r2o0:-form-item\"]",
+          "input[name=\"social_handles.0.social_media_handle\"]",
+          "getByLabel:Enter URL starting with https://"
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          },
+          {
+            "control": "add-social",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-social\"]"
+          }
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c19"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "role": "combobox",
+        "accessibleName": "Search country...",
+        "placeholder": "Search country...",
+        "options": [
+          "AfghanistanAfghanistan+93",
+          "Åland IslandsÅland Islands+358",
+          "AlbaniaAlbania+355",
+          "AlgeriaAlgeria+213",
+          "American SamoaAmerican Samoa+1",
+          "AndorraAndorra+376",
+          "AngolaAngola+244",
+          "AnguillaAnguilla+1",
+          "Antigua and BarbudaAntigua and Barbuda+1",
+          "ArgentinaArgentina+54",
+          "ArmeniaArmenia+374",
+          "ArubaAruba+297",
+          "Ascension IslandAscension Island+247",
+          "AustraliaAustralia+61",
+          "AustriaAustria+43",
+          "AzerbaijanAzerbaijan+994",
+          "BahamasBahamas+1",
+          "BahrainBahrain+973",
+          "BangladeshBangladesh+880",
+          "BarbadosBarbados+1",
+          "BelarusBelarus+375",
+          "BelgiumBelgium+32",
+          "BelizeBelize+501",
+          "BeninBenin+229",
+          "BermudaBermuda+1",
+          "BhutanBhutan+975",
+          "BoliviaBolivia+591",
+          "Bonaire, Sint Eustatius and SabaBonaire, Sint Eustatius and Saba+599",
+          "Bosnia and HerzegovinaBosnia and Herzegovina+387",
+          "BotswanaBotswana+267",
+          "BrazilBrazil+55",
+          "British Indian Ocean TerritoryBritish Indian Ocean Territory+246",
+          "Brunei DarussalamBrunei Darussalam+673",
+          "BulgariaBulgaria+359",
+          "Burkina FasoBurkina Faso+226",
+          "BurundiBurundi+257",
+          "CambodiaCambodia+855",
+          "CameroonCameroon+237",
+          "CanadaCanada+1",
+          "Cape VerdeCape Verde+238",
+          "Cayman IslandsCayman Islands+1",
+          "Central African RepublicCentral African Republic+236",
+          "ChadChad+235",
+          "ChileChile+56",
+          "ChinaChina+86",
+          "Christmas IslandChristmas Island+61",
+          "Cocos (Keeling) IslandsCocos (Keeling) Islands+61",
+          "ColombiaColombia+57",
+          "ComorosComoros+269",
+          "CongoCongo+242",
+          "Congo, Democratic Republic of theCongo, Democratic Republic of the+243",
+          "Cook IslandsCook Islands+682",
+          "Costa RicaCosta Rica+506",
+          "Cote d'IvoireCote d'Ivoire+225",
+          "CroatiaCroatia+385",
+          "CubaCuba+53",
+          "CuraçaoCuraçao+599",
+          "CyprusCyprus+357",
+          "Czech RepublicCzech Republic+420",
+          "DenmarkDenmark+45",
+          "DjiboutiDjibouti+253",
+          "DominicaDominica+1",
+          "Dominican RepublicDominican Republic+1",
+          "EcuadorEcuador+593",
+          "EgyptEgypt+20",
+          "El SalvadorEl Salvador+503",
+          "Equatorial GuineaEquatorial Guinea+240",
+          "EritreaEritrea+291",
+          "EstoniaEstonia+372",
+          "EthiopiaEthiopia+251",
+          "Falkland IslandsFalkland Islands+500",
+          "Faroe IslandsFaroe Islands+298",
+          "Federated States of MicronesiaFederated States of Micronesia+691",
+          "FijiFiji+679",
+          "FinlandFinland+358",
+          "FranceFrance+33",
+          "French GuianaFrench Guiana+594",
+          "French PolynesiaFrench Polynesia+689",
+          "GabonGabon+241",
+          "GambiaGambia+220",
+          "GeorgiaGeorgia+995",
+          "GermanyGermany+49",
+          "GhanaGhana+233",
+          "GibraltarGibraltar+350",
+          "GreeceGreece+30",
+          "GreenlandGreenland+299",
+          "GrenadaGrenada+1",
+          "GuadeloupeGuadeloupe+590",
+          "GuamGuam+1",
+          "GuatemalaGuatemala+502",
+          "GuernseyGuernsey+44",
+          "GuineaGuinea+224",
+          "Guinea-BissauGuinea-Bissau+245",
+          "GuyanaGuyana+592",
+          "HaitiHaiti+509",
+          "Holy See (Vatican City State)Holy See (Vatican City State)+39",
+          "HondurasHonduras+504",
+          "Hong KongHong Kong+852",
+          "HungaryHungary+36",
+          "IcelandIceland+354",
+          "IndiaIndia+91",
+          "IndonesiaIndonesia+62",
+          "IranIran+98",
+          "IraqIraq+964",
+          "IrelandIreland+353",
+          "Isle of ManIsle of Man+44",
+          "IsraelIsrael+972",
+          "ItalyItaly+39",
+          "JamaicaJamaica+1",
+          "JapanJapan+81",
+          "JerseyJersey+44",
+          "JordanJordan+962",
+          "KazakhstanKazakhstan+7",
+          "KenyaKenya+254",
+          "KiribatiKiribati+686",
+          "KosovoKosovo+383",
+          "KuwaitKuwait+965",
+          "KyrgyzstanKyrgyzstan+996",
+          "LaosLaos+856",
+          "LatviaLatvia+371",
+          "LebanonLebanon+961",
+          "LesothoLesotho+266",
+          "LiberiaLiberia+231",
+          "LibyaLibya+218",
+          "LiechtensteinLiechtenstein+423",
+          "LithuaniaLithuania+370",
+          "LuxembourgLuxembourg+352",
+          "MacaoMacao+853",
+          "MadagascarMadagascar+261",
+          "MalawiMalawi+265",
+          "MalaysiaMalaysia+60",
+          "MaldivesMaldives+960",
+          "MaliMali+223",
+          "MaltaMalta+356",
+          "Marshall IslandsMarshall Islands+692",
+          "MartiniqueMartinique+596",
+          "MauritaniaMauritania+222",
+          "MauritiusMauritius+230",
+          "MayotteMayotte+262",
+          "MexicoMexico+52",
+          "MoldovaMoldova+373",
+          "MonacoMonaco+377",
+          "MongoliaMongolia+976",
+          "MontenegroMontenegro+382",
+          "MontserratMontserrat+1",
+          "MoroccoMorocco+212",
+          "MozambiqueMozambique+258",
+          "MyanmarMyanmar+95",
+          "NamibiaNamibia+264",
+          "NauruNauru+674",
+          "NepalNepal+977",
+          "NetherlandsNetherlands+31",
+          "New CaledoniaNew Caledonia+687",
+          "New ZealandNew Zealand+64",
+          "NicaraguaNicaragua+505",
+          "NigerNiger+227",
+          "NigeriaNigeria+234",
+          "NiueNiue+683",
+          "Norfolk IslandNorfolk Island+672",
+          "North KoreaNorth Korea+850",
+          "North MacedoniaNorth Macedonia+389",
+          "Northern Mariana IslandsNorthern Mariana Islands+1",
+          "NorwayNorway+47",
+          "OmanOman+968",
+          "PakistanPakistan+92",
+          "PalauPalau+680",
+          "PalestinePalestine+970",
+          "PanamaPanama+507",
+          "Papua New GuineaPapua New Guinea+675",
+          "ParaguayParaguay+595",
+          "PeruPeru+51",
+          "PhilippinesPhilippines+63",
+          "PolandPoland+48",
+          "PortugalPortugal+351",
+          "Puerto RicoPuerto Rico+1",
+          "QatarQatar+974",
+          "ReunionReunion+262",
+          "RomaniaRomania+40",
+          "RussiaRussia+7",
+          "RwandaRwanda+250",
+          "Saint BarthélemySaint Barthélemy+590",
+          "Saint HelenaSaint Helena+290",
+          "Saint Kitts and NevisSaint Kitts and Nevis+1",
+          "Saint LuciaSaint Lucia+1",
+          "Saint Martin (French Part)Saint Martin (French Part)+590",
+          "Saint Pierre and MiquelonSaint Pierre and Miquelon+508",
+          "Saint Vincent and the GrenadinesSaint Vincent and the Grenadines+1",
+          "SamoaSamoa+685",
+          "San MarinoSan Marino+378",
+          "Sao Tome and PrincipeSao Tome and Principe+239",
+          "Saudi ArabiaSaudi Arabia+966",
+          "SenegalSenegal+221",
+          "SerbiaSerbia+381",
+          "SeychellesSeychelles+248",
+          "Sierra LeoneSierra Leone+232",
+          "SingaporeSingapore+65",
+          "Sint MaartenSint Maarten+1",
+          "SlovakiaSlovakia+421",
+          "SloveniaSlovenia+386",
+          "Solomon IslandsSolomon Islands+677",
+          "SomaliaSomalia+252",
+          "South AfricaSouth Africa+27",
+          "South KoreaSouth Korea+82",
+          "South SudanSouth Sudan+211",
+          "SpainSpain+34",
+          "Sri LankaSri Lanka+94",
+          "SudanSudan+249",
+          "SurinameSuriname+597",
+          "Svalbard and Jan MayenSvalbard and Jan Mayen+47",
+          "SwazilandSwaziland+268",
+          "SwedenSweden+46",
+          "SwitzerlandSwitzerland+41",
+          "SyriaSyria+963",
+          "TaiwanTaiwan+886",
+          "TajikistanTajikistan+992",
+          "TanzaniaTanzania+255",
+          "ThailandThailand+66",
+          "Timor-LesteTimor-Leste+670",
+          "TogoTogo+228",
+          "TokelauTokelau+690",
+          "TongaTonga+676",
+          "Trinidad and TobagoTrinidad and Tobago+1",
+          "Tristan da CunhaTristan da Cunha+290",
+          "TunisiaTunisia+216",
+          "TurkeyTurkey+90",
+          "TurkmenistanTurkmenistan+993",
+          "Turks and Caicos IslandsTurks and Caicos Islands+1",
+          "TuvaluTuvalu+688",
+          "UgandaUganda+256",
+          "UkraineUkraine+380",
+          "United Arab EmiratesUnited Arab Emirates+971",
+          "United KingdomUnited Kingdom+44",
+          "United StatesUnited States+1",
+          "UruguayUruguay+598",
+          "UzbekistanUzbekistan+998",
+          "VanuatuVanuatu+678",
+          "VenezuelaVenezuela+58",
+          "VietnamVietnam+84",
+          "Virgin Islands, BritishVirgin Islands, British+1",
+          "Virgin Islands, U.S.Virgin Islands, U.S.+1",
+          "Wallis and FutunaWallis and Futuna+681",
+          "Western SaharaWestern Sahara+212",
+          "YemenYemen+967",
+          "ZambiaZambia+260",
+          "ZimbabweZimbabwe+263"
+        ],
+        "ariaExpanded": true,
+        "ariaAutocomplete": "list",
+        "listboxId": "radix-:r2o1:",
+        "section": "Phone Numbers *",
+        "domId": "radix-:r2o3:",
+        "locator": "input[placeholder=\"Search country...\"]",
+        "locatorFallbacks": [
+          "[id=\"radix-:r2o3:\"]",
+          "getByLabel:Search country..."
+        ],
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          },
+          {
+            "control": "add-social",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-social\"]"
+          },
+          {
+            "control": "IN+91",
+            "equals": "on",
+            "kind": "toggle",
+            "triggerLocator": "getByRole:button[name=\"IN+91\"]"
+          }
+        ],
+        "widgetClass": "creatable-select",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "strategy": "type-and-enter",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c20"
+      },
+      {
+        "tag": "div",
+        "role": "combobox",
+        "accessibleName": "IN+91",
+        "locator": "getByRole:button[name=\"IN+91\"]",
+        "ariaHasPopup": "listbox",
+        "activationPath": [
+          {
+            "control": "add-email",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-email\"]"
+          },
+          {
+            "control": "add-phone",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-phone\"]"
+          },
+          {
+            "control": "add-social",
+            "equals": "added",
+            "kind": "add-row",
+            "triggerLocator": "css:[aria-label=\"add-social\"]"
+          }
+        ],
+        "widgetClass": "aria-combobox",
+        "strategy": {
+          "action": "combobox",
+          "inputTier": "native",
+          "strategy": "combobox-type-pick",
+          "verify": {
+            "readBack": "value",
+            "match": "contains",
+            "normalize": "none"
+          },
+          "supported": true
+        },
+        "id": "c21"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 21,
+    "reachableControls": 21,
+    "mappedColumns": 21,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/jb",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 18,
+    "total": 24,
+    "steps": [
+      {
+        "id": "contact-name",
+        "action": "fill",
+        "ok": true,
+        "value": "Marcus Thorne"
+      },
+      {
+        "id": "department",
+        "action": "combobox",
+        "ok": true,
+        "value": "Information Technology"
+      },
+      {
+        "id": "role",
+        "action": "combobox",
+        "ok": true,
+        "value": "Manager"
+      },
+      {
+        "id": "decision-maker",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "professional-information-professional",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "primary-contact",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "professional-information-information",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "active",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "status",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "open-add-email",
+        "action": "click",
+        "ok": true,
+        "drift": false
+      },
+      {
+        "id": "select-type",
+        "action": "combobox",
+        "ok": true,
+        "value": "work email"
+      },
+      {
+        "id": "enter-email-address",
+        "action": "fill",
+        "ok": true,
+        "value": "m.thorne@globalfreight.example.com"
+      },
+      {
+        "id": "open-add-phone",
+        "action": "click",
+        "ok": true,
+        "drift": false
+      },
+      {
+        "id": "select-type-phone-numbers",
+        "action": "combobox",
+        "ok": true,
+        "value": "Work"
+      },
+      {
+        "id": "enter-phone-number",
+        "action": "fill",
+        "ok": true,
+        "value": "61298765432"
+      },
+      {
+        "id": "whatsapp",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "phone-numbers-phone",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "telegram",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "phone-numbers-numbers",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      },
+      {
+        "id": "open-add-social",
+        "action": "click",
+        "ok": true,
+        "drift": false
+      },
+      {
+        "id": "platform",
+        "action": "combobox",
+        "ok": true,
+        "value": "LinkedIn"
+      },
+      {
+        "id": "enter-url-starting-with-https",
+        "action": "fill",
+        "ok": true,
+        "value": "https://linkedin.com/in/marcusthorne"
+      },
+      {
+        "id": "in-91",
+        "action": "combobox",
+        "ok": true,
+        "value": "IN+91"
+      },
+      {
+        "id": "search-country",
+        "action": "fill",
+        "ok": false,
+        "note": "deferred to trusted (CDP) layer"
+      }
+    ],
+    "source": "ai"
+  },
+  "identityWarnings": [
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "aeqrtw",
+      "message": "This looks like the same form already learned as \"aeqrtw\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar2",
+      "message": "This looks like the same form already learned as \"ar2\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar3",
+      "message": "This looks like the same form already learned as \"ar3\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar4",
+      "message": "This looks like the same form already learned as \"ar4\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar7",
+      "message": "This looks like the same form already learned as \"ar7\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ard",
+      "message": "This looks like the same form already learned as \"ard\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "arqw",
+      "message": "This looks like the same form already learned as \"arqw\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "arq",
+      "message": "This looks like the same form already learned as \"arq\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "arwe",
+      "message": "This looks like the same form already learned as \"arwe\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "ar",
+      "message": "This looks like the same form already learned as \"ar\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "bank",
+      "message": "This looks like the same form already learned as \"bank\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "bat",
+      "message": "This looks like the same form already learned as \"bat\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "bi",
+      "message": "This looks like the same form already learned as \"bi\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "cci",
+      "message": "This looks like the same form already learned as \"cci\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "cc",
+      "message": "This looks like the same form already learned as \"cc\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "contacts",
+      "message": "This looks like the same form already learned as \"contacts\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "enq",
+      "message": "This looks like the same form already learned as \"enq\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "eqrt",
+      "message": "This looks like the same form already learned as \"eqrt\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "fgzxch",
+      "message": "This looks like the same form already learned as \"fgzxch\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "id",
+      "message": "This looks like the same form already learned as \"id\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "kljg",
+      "message": "This looks like the same form already learned as \"kljg\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "qwee",
+      "message": "This looks like the same form already learned as \"qwee\" (same URL) — consider re-learning under that id instead of creating a new one."
+    },
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "vhj",
+      "message": "This looks like the same form already learned as \"vhj\" (same URL) — consider re-learning under that id instead of creating a new one."
+    }
+  ]
+}

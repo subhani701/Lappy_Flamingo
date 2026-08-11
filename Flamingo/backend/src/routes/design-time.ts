@@ -4,36 +4,76 @@
 
 import { Router } from 'express';
 import { mapFields } from '../services/llm/map-fields.js';
-import { mapModel } from '../services/llm/map-model.js';
+import { selectLearningAgent, findInvalidControlReferences } from '../services/llm/learning-agent.js';
 import { synthValues, type SynthControl } from '../services/llm/synth-values.js';
 import { askModel, modelName } from '../services/llm/model.js';
 import { httpError } from '../lib/http.js';
 import { log } from '../lib/logger.js';
 import { recordSchemaSchema } from '../../../shared/recipe/recipe.js';
-import type { IdentifiedControl } from '../../../shared/model/form-model.js';
+import { agentLearningInputEnvelopeSchema, type AgentLearningInput } from '../../../shared/agent/learning-agent-contract.js';
+import type { UnifiedFormModel } from '../../../shared/model/unified-form-model.js';
 import { saveDraft } from '../services/recipe-store.js';
 
 export const designTimeRouter = Router();
 
-// Learner v2 (§4 P1c): bind columns to a STRUCTURED, pre-classified form model.
-// The LLM only maps column→controlId; assembly + coverage are deterministic in
-// the caller. Returns {mappings, unmatched} covering every column.
+// Learner (§4 P1c, now Agent-Studio-backed): bind record columns to the
+// structured, pre-classified Unified Form Model (G5) — the agent's entire
+// view of the form. Deterministic validation wraps every call, regardless of
+// which LearningAgent answered:
+//   1. AgentBindingProposal schema validation (each agent already does this
+//      internally; re-checked here too — a safety-critical AI-output
+//      boundary is exactly where defense in depth earns its cost).
+//   2. every fieldBinding's controlId either resolves to a REAL control in
+//      the UFM this request carried, or is UNSUPPORTED (no real control to
+//      reference at all) — the agent can never claim a binding against a
+//      control it invented.
+// The caller (background.ts / learn2.ts) does the THIRD gate itself
+// (compileRecipe, G6) once it has readySelector/submitLocator to build a
+// full CompileEnv — this route doesn't have those.
 designTimeRouter.post('/map-model', async (req, res) => {
-  const body = (req.body ?? {}) as { controls?: unknown; recordSchema?: unknown };
-  if (!Array.isArray(body.controls) || body.controls.length === 0) {
-    throw httpError(400, 'a non-empty "controls" array (the structured form model) is required');
+  const envelope = agentLearningInputEnvelopeSchema.safeParse(req.body);
+  if (!envelope.success) {
+    throw httpError(400, `invalid learning-agent request: ${envelope.error.issues.map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`).join('; ')}`);
   }
-  const schema = recordSchemaSchema.safeParse(body.recordSchema);
-  if (!schema.success) throw httpError(400, 'a "recordSchema" array of {field, type} is required');
-
-  const controls = body.controls as IdentifiedControl[];
-  if (controls.some((c) => typeof c?.id !== 'string' || typeof c?.accessibleName !== 'string')) {
-    throw httpError(400, 'each control must have string "id" and "accessibleName"');
+  const body = req.body as { formModel?: UnifiedFormModel; sampleRecord?: Record<string, unknown>; existingRecipe?: unknown };
+  const formModel = body.formModel;
+  if (!formModel || !Array.isArray(formModel.controls) || formModel.controls.length === 0) {
+    throw httpError(400, 'a non-empty "formModel" (the Unified Form Model) is required');
   }
 
-  const mapping = await mapModel(controls, schema.data);
-  log.info(`map-model: ${mapping.mappings.length} mapped, ${mapping.unmatched.length} unmatched (${controls.length} controls, ${schema.data.length} columns)`);
-  res.json({ ok: true, mapping });
+  const input: AgentLearningInput = {
+    schemaVersion: envelope.data.schemaVersion,
+    portalId: envelope.data.portalId,
+    formId: envelope.data.formId,
+    formModel,
+    recordSchema: envelope.data.recordSchema,
+    sampleRecord: body.sampleRecord,
+    existingRecipe: (body.existingRecipe as AgentLearningInput['existingRecipe']) ?? null,
+  };
+
+  const agent = selectLearningAgent();
+  const result = await agent.proposeBindings(input);
+
+  if (!result.ok) {
+    if (result.blocked) {
+      log.info(`map-model: agent declined (guardrail) for "${envelope.data.portalId}/${envelope.data.formId}"`);
+      return res.json({ ok: false, blocked: true, notice: result.notice });
+    }
+    log.info(`map-model: agent call failed for "${envelope.data.portalId}/${envelope.data.formId}": ${result.error}`);
+    return res.json({ ok: false, blocked: false, error: result.error });
+  }
+
+  // Gate 2: every reference must resolve against THIS request's own UFM —
+  // never trusted just because the shape parsed.
+  const badRefs = findInvalidControlReferences(result.proposal, formModel);
+  if (badRefs.length > 0) {
+    log.info(`map-model: rejected — agent referenced ${badRefs.length} control id(s) not in the UFM (${badRefs.join(', ')})`);
+    return res.json({ ok: false, blocked: false, error: `agent referenced control id(s) not present in the form model: ${badRefs.join(', ')}` });
+  }
+
+  const bound = result.proposal.fieldBindings.filter((b) => b.status !== 'UNSUPPORTED');
+  log.info(`map-model: ${bound.length} bound, ${result.proposal.unresolved.length} unresolved (${formModel.controls.length} controls, ${envelope.data.recordSchema.length} columns)`);
+  res.json({ ok: true, proposal: result.proposal });
 });
 
 // AI value synthesis for the NO-CSV path: given the captured controls, propose one realistic

@@ -1,0 +1,268 @@
+{
+  "id": "automation-voltusfreight-net__r6u__1786367464117-c949d3",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "r6u",
+  "formName": "Create Chart of Accounts",
+  "status": "proposed",
+  "createdAt": "2026-08-10T13:11:04.117Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5bee7b84-62c8-417e-8522-4cf0f8798c72",
+    "readySelector": "getByRole:heading[name=\"Create Chart of Accounts\"]",
+    "steps": [
+      {
+        "id": "natural-account",
+        "bindsTo": "natural-account",
+        "locator": {
+          "primary": "getByLabel:Natural Account",
+          "fallbacks": [
+            "input[placeholder=\"Select natural account\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "chart-account-code",
+        "bindsTo": "chart-account-code",
+        "locator": {
+          "primary": "getByLabel:Chart Account Code *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., COA-0401\"]",
+            "#chartAccountCode",
+            "input[name=\"chartAccountCode\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "chart-account-name",
+        "bindsTo": "chart-account-name",
+        "locator": {
+          "primary": "getByLabel:Chart Account Name *",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Cash in Hand\"]",
+            "#chartAccountName",
+            "input[name=\"chartAccountName\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "control-account-1",
+        "bindsTo": "control-account-1",
+        "locator": {
+          "primary": "getByLabelNth:Control Account|1",
+          "fallbacks": [
+            "#controlAccount"
+          ]
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "control-account-2",
+        "bindsTo": "control-account-2",
+        "locator": {
+          "primary": "getByLabelNth:Control Account|2",
+          "fallbacks": []
+        },
+        "action": "check",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Chart of Accounts",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5bee7b84-62c8-417e-8522-4cf0f8798c72"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Natural Account",
+        "label": "Natural Account",
+        "placeholder": "Select natural account",
+        "readonly": true,
+        "section": "Create Chart of Accounts",
+        "locator": "getByLabel:Natural Account",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select natural account\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Chart Account Code *",
+        "label": "Chart Account Code",
+        "placeholder": "e.g., COA-0401",
+        "section": "Create Chart of Accounts",
+        "domId": "chartAccountCode",
+        "nameAttr": "chartAccountCode",
+        "locator": "getByLabel:Chart Account Code *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., COA-0401\"]",
+          "#chartAccountCode",
+          "input[name=\"chartAccountCode\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Chart Account Name *",
+        "label": "Chart Account Name",
+        "placeholder": "e.g., Cash in Hand",
+        "section": "Create Chart of Accounts",
+        "domId": "chartAccountName",
+        "nameAttr": "chartAccountName",
+        "locator": "getByLabel:Chart Account Name *",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Cash in Hand\"]",
+          "#chartAccountName",
+          "input[name=\"chartAccountName\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "role": "switch",
+        "accessibleName": "Control Account 1",
+        "label": "Control Account",
+        "value": "on",
+        "section": "Create Chart of Accounts",
+        "domId": "controlAccount",
+        "locator": "getByLabelNth:Control Account|1",
+        "locatorFallbacks": [
+          "#controlAccount"
+        ],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c4"
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "accessibleName": "Control Account 2",
+        "label": "Control Account",
+        "value": "on",
+        "section": "Create Chart of Accounts",
+        "locator": "getByLabelNth:Control Account|2",
+        "locatorFallbacks": [],
+        "widgetClass": "checkbox",
+        "strategy": {
+          "action": "check",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c5"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 5,
+    "reachableControls": 5,
+    "mappedColumns": 5,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/r6u",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 3,
+    "total": 5,
+    "steps": [
+      {
+        "id": "natural-account",
+        "action": "fill",
+        "ok": false,
+        "note": "typed but read-back did not match"
+      },
+      {
+        "id": "chart-account-code",
+        "action": "fill",
+        "ok": true,
+        "value": "GL-7782"
+      },
+      {
+        "id": "chart-account-name",
+        "action": "fill",
+        "ok": true,
+        "value": "Freight Transportation Expense"
+      },
+      {
+        "id": "control-account-1",
+        "action": "check",
+        "ok": true,
+        "value": "Yes",
+        "drift": false
+      },
+      {
+        "id": "control-account-2",
+        "action": "check",
+        "ok": false,
+        "note": "field not found"
+      }
+    ],
+    "source": "ai"
+  },
+  "identityWarnings": [
+    {
+      "kind": "fragmented-form",
+      "relatedFormId": "t8i",
+      "message": "This looks like the same form already learned as \"t8i\" (same URL) — consider re-learning under that id instead of creating a new one."
+    }
+  ]
+}

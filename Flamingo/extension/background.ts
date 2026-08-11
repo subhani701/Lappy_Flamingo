@@ -3,13 +3,16 @@
 // when idle, so run state lives in chrome.storage.session, which survives the
 // worker being stopped and restarted mid-booking.
 
-import type { Recipe } from '../shared/recipe/recipe.js';
+import type { Recipe, DraftRecipe } from '../shared/recipe/recipe.js';
 import type { FillResult, SuccessResult, StepResult } from './runtime/monitor/index.js';
 import { runComboboxStrategy, runFillStrategy, runSelectByClickStrategy, fieldPresent, inputFor, domSyntheticInput } from '../shared/runtime/widget-strategies.js';
 import { messagingDomBridge } from './runtime/trusted-input.js';
-import { classifyAll, assignIds } from '../shared/model/form-model.js';
-import { assembleSteps, computeCoverage, type MappingResult, type CoverageReport } from '../shared/exploration/coverage.js';
+import type { AgentBindingProposal } from '../shared/agent/learning-agent-contract.js';
 import { draftRecipeSchema } from '../shared/recipe/recipe.js';
+import type { ExplorationTrace } from '../shared/exploration/structural-explorer.js';
+import { inferRules } from '../shared/exploration/rule-inference.js';
+import { buildUFM, type UfmControlInput } from '../shared/model/unified-form-model.js';
+import { compileRecipe, type Binding } from '../shared/recipe/compiler.js';
 
 interface RecordField {
   field: string;
@@ -34,18 +37,30 @@ interface ActiveRun {
   formId: string;
   recordId: string;
   dryRun: boolean;
-  recipe: Recipe;
+  recipe: Recipe | DraftRecipe;
   phase: 'filling' | 'submitted';
+}
+
+// One AI-synthesized sample value for a captured control — the NO-CSV
+// design-time path's output, editable by the operator before a dry-run.
+interface SynthValue {
+  controlId: string;
+  column: string;
+  value: string;
 }
 
 type Message =
   | { type: 'LIST_RECIPES' }
   | { type: 'LIST_RECORDS'; portalId: string; formId: string }
   | { type: 'START_RUN'; tabId: number; portalId: string; formId: string; recordId: string; dryRun: boolean }
+  // Fills a JUST-LEARNED draft (never a ratified recipe) with operator-edited,
+  // AI-synthesized values — always a dry run, never a live submit (§7.3: this
+  // is invented data, not a real record; there is nothing to legitimately book).
+  | { type: 'START_RUN_ADHOC'; tabId: number; portalId: string; formId: string; recipe: DraftRecipe; values: SynthValue[] }
   | { type: 'GET_ACTIVE_RUN' }
   | { type: 'RUN_RESULT'; result: SuccessResult }
   | { type: 'GET_LAST_RESULT'; tabId: number }
-  | { type: 'START_LEARN'; tabId: number; portalId: string; formId: string; recordSchema: RecordField[] };
+  | { type: 'START_LEARN'; tabId: number; portalId: string; formId: string; recordSchema: RecordField[]; budget?: number; depth?: number };
 
 chrome.runtime.onMessage.addListener((message: Message, sender, sendResponse) => {
   // Never act on a message that didn't come from this extension itself (a
@@ -73,6 +88,8 @@ async function handle(message: Message, sender: chrome.runtime.MessageSender): P
       return { ok: true, records: await getJson(`${BACKEND}/records/${message.portalId}/${message.formId}`) };
     case 'START_RUN':
       return startRun(message);
+    case 'START_RUN_ADHOC':
+      return startRunAdhoc(message);
     case 'GET_ACTIVE_RUN':
       return { ok: true, run: await getActiveRun(sender.tab?.id) };
     case 'RUN_RESULT':
@@ -123,10 +140,91 @@ async function runFillAndSubmit(
   // cleanly rather than half-way through a form.
   const recipe = (await getJson(`${BACKEND}/recipes/${portalId}/${formId}`)) as Recipe;
   const record = (await getJson(`${BACKEND}/records/${portalId}/${formId}/${recordId}`)) as Record<string, unknown>;
+  return fillAndSubmit(tabId, portalId, formId, recordId, dryRun, recipe, record);
+}
 
+// Ad-hoc dry-run of a freshly-learned DRAFT (not yet ratified, so it isn't in
+// the backend's recipe store) against operator-edited, AI-synthesized values.
+// Always forced to a dry run — never a live submit — regardless of what the
+// caller passes, because invented data has nothing legitimate to book (§7.3).
+async function startRunAdhoc(message: Extract<Message, { type: 'START_RUN_ADHOC' }>): Promise<unknown> {
+  const { tabId, portalId, formId, recipe, values } = message;
+
+  if (runningTabs.has(tabId)) {
+    return { ok: false, alreadyRunning: true, error: 'A run or learn pass is already in progress in this tab.' };
+  }
+  runningTabs.add(tabId);
+  try {
+    const record: Record<string, unknown> = {};
+    for (const v of values) record[v.column] = v.value;
+    return await fillAndSubmit(tabId, portalId, formId, 'ai-synthetic', true, recipe, record);
+  } finally {
+    runningTabs.delete(tabId);
+  }
+}
+
+// Playwright-style page.goto + waitForSelector — closes the long-standing gap
+// where entryUrl was defined and populated on every recipe/draft but never
+// actually acted on at run time (the operator only ever worked with whatever
+// tab was already open). An empty entryUrl means "assume the right page is
+// already open," preserving every existing recipe's behavior unchanged.
+async function navigateToEntry(tabId: number, entryUrl: string, readySelector: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!entryUrl) return { ok: true };
+  console.log(`[background] navigating tab ${tabId} → ${entryUrl}`);
+  await chrome.tabs.update(tabId, { url: entryUrl });
+  const loaded = await waitForTabLoad(tabId, 30_000);
+  if (!loaded) return { ok: false, error: `navigated to ${entryUrl} but the page never finished loading within 30s` };
+  const readyReply = (await sendToTab(tabId, { type: 'WAIT_READY', selector: readySelector, timeoutMs: 15_000 })) as { ready?: boolean } | null;
+  if (!readyReply?.ready) {
+    return { ok: false, error: `navigated to ${entryUrl} but "${readySelector}" never appeared within 15s — halted rather than fill a page that may not be the expected form` };
+  }
+  return { ok: true };
+}
+
+// A fresh top-level navigation tears down and reinjects the content script, so
+// there is no point messaging it until Chrome itself reports the load done.
+function waitForTabLoad(tabId: number, timeoutMs: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean): void => {
+      if (settled) return;
+      settled = true;
+      chrome.tabs.onUpdated.removeListener(listener);
+      clearTimeout(timer);
+      resolve(ok);
+    };
+    const listener = (updatedTabId: number, info: chrome.tabs.OnUpdatedInfo): void => {
+      if (updatedTabId === tabId && info.status === 'complete') finish(true);
+    };
+    chrome.tabs.onUpdated.addListener(listener);
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    // The tab may already be "complete" by the time this listener attaches
+    // (a fast navigation) — check once up front so a real completion already
+    // in the past doesn't cost the caller the full timeout.
+    chrome.tabs.get(tabId, (tab) => {
+      if (tab?.status === 'complete') finish(true);
+    });
+  });
+}
+
+async function fillAndSubmit(
+  tabId: number,
+  portalId: string,
+  formId: string,
+  recordId: string,
+  dryRun: boolean,
+  recipe: Recipe | DraftRecipe,
+  record: Record<string, unknown>,
+): Promise<unknown> {
   console.log(
-    `[background] run starting — ${portalId}/${formId} v${recipe.version} · ${recordId} · ${dryRun ? 'DRY RUN' : 'LIVE SUBMIT'} · synthetic`,
+    `[background] run starting — ${portalId}/${formId} ${'version' in recipe ? `v${recipe.version}` : '(unratified draft)'} · ${recordId} · ${dryRun ? 'DRY RUN' : 'LIVE SUBMIT'} · synthetic`,
   );
+
+  const nav = await navigateToEntry(tabId, recipe.entryUrl, recipe.readySelector);
+  if (!nav.ok) {
+    console.warn(`[background] entryUrl navigation failed: ${nav.error}`);
+    return { ok: false, error: nav.error };
+  }
 
   await setActiveRun(tabId, { portalId, formId, recordId, dryRun, recipe, phase: 'filling' });
 
@@ -272,6 +370,45 @@ async function runFillAndSubmit(
   }
 }
 
+// Compiles bindings into a draft recipe and persists it — the shared tail of
+// both the CSV/agent-bound path and the NO-CSV/AI-synthesized path below.
+async function finalizeDraft(
+  ufm: ReturnType<typeof buildUFM>,
+  bindings: Binding[],
+  portalId: string,
+  formId: string,
+  meta: { submitName: string; heading: string } | null,
+): Promise<{ ok: true; draft: DraftRecipe; report: unknown } | { ok: false; error: string; compileErrors?: unknown; report?: unknown }> {
+  // G6: the deterministic, fail-loud recipe compiler — validates every
+  // binding against the UFM (reachability, activation path, widget
+  // completeness, ordering) and only ever emits schema-valid steps.
+  // successCheck is deliberately omitted here — that's a ratification-time
+  // decision, not a capture-time one, so `no-success-check`/`no-submit-target`
+  // are EXPECTED at draft stage and filtered out below; every other error
+  // code is a real compile failure.
+  const readySelector = meta?.heading ? `getByRole:heading[name="${meta.heading}"]` : 'h1';
+  const submitLocator = meta?.submitName ? `getByRole:button[name="${meta.submitName}"]` : 'getByRole:button[name="Submit"]';
+  const compiled = compileRecipe(ufm, bindings, { readySelector, submitLocator });
+  const stepErrors = compiled.errors.filter((e) => e.code !== 'no-submit-target' && e.code !== 'no-success-check');
+  if (stepErrors.length > 0) {
+    return { ok: false, error: `Recipe compilation failed: ${stepErrors.map((e) => `[${e.code}] ${e.message}`).join('; ')}`, compileErrors: stepErrors, report: compiled.report };
+  }
+
+  const draft = { portalId, entryUrl: '', readySelector, steps: compiled.steps, submit: { locator: { primary: submitLocator, fallbacks: [] }, idempotent: false as const } };
+  const parsed = draftRecipeSchema.safeParse(draft);
+  if (!parsed.success) {
+    return { ok: false, error: `Assembled draft failed schema validation: ${parsed.error.issues.map((i) => i.message).join('; ')}`, report: compiled.report };
+  }
+
+  // Persist for review — the extension has no filesystem access, so this
+  // goes through the SAME backend route (portals/<portalId>/drafts/<formId>.json)
+  // learn2.ts's writeFileSync targets, just reached over HTTP. designTimeRouter
+  // is mounted at '/' (server.ts), not '/design-time' — the real path is just
+  // /draft/:portalId/:formId.
+  await postJson(`${BACKEND}/draft/${portalId}/${formId}`, parsed.data);
+  return { ok: true, draft: parsed.data, report: compiled.report };
+}
+
 // Extension-native design-time learning (§4.1 steps 1-3, run from the
 // extension — no CDP, no runner). Capture happens in the content script
 // (already in-page — see content.ts's LEARN_EXTRACT/LEARN_META), everything
@@ -282,55 +419,103 @@ async function runFillAndSubmit(
 // one being probed by a learn-run at the same time is exactly the same kind
 // of race, just with a different verb.
 async function startLearn(message: Extract<Message, { type: 'START_LEARN' }>): Promise<unknown> {
-  const { tabId, portalId, formId, recordSchema } = message;
+  const { tabId, portalId, formId, recordSchema, budget, depth } = message;
 
   if (runningTabs.has(tabId)) {
     return { ok: false, alreadyRunning: true, error: 'A run or learn pass is already in progress in this tab.' };
   }
   runningTabs.add(tabId);
   try {
-    const raw = await sendToTab(tabId, { type: 'LEARN_EXTRACT' });
-    if (!raw || !Array.isArray(raw) || raw.length === 0) {
+    // G1-G3: multi-state structural exploration, run entirely in the content
+    // script (no CDP) — see shared/exploration/structural-explorer.ts and
+    // extension/content/exploration/explore-host.ts. A single-state capture
+    // (what this replaced) is just this with budget:0 — a strict superset.
+    const trace = (await sendToTab(tabId, { type: 'LEARN_EXPLORE', budget, depth })) as ExplorationTrace | null;
+    if (!trace || trace.merged.length === 0) {
       return { ok: false, error: 'No fillable fields found on this page. Is the form open in this tab?' };
     }
     const meta = (await sendToTab(tabId, { type: 'LEARN_META' })) as { submitName: string; heading: string } | null;
-
-    const controls = assignIds(classifyAll(raw));
-    console.log(`[background] learn: captured ${controls.length} control(s) · heading "${meta?.heading ?? ''}" · submit "${meta?.submitName ?? ''}"`);
-
-    const reply = (await postJson(`${BACKEND}/map-model`, { controls, recordSchema })) as { ok: boolean; mapping?: MappingResult; error?: string };
-    if (!reply.ok || !reply.mapping) return { ok: false, error: `map-model failed: ${reply.error ?? 'no mapping returned'}` };
-
-    const { steps, pending } = assembleSteps(reply.mapping.mappings, controls);
-    const coverage: CoverageReport = computeCoverage(
-      recordSchema.map((f) => f.field),
-      controls,
-      reply.mapping,
-      steps,
-      pending,
+    console.log(
+      `[background] learn: explored ${trace.merged.length} control(s) (${trace.metrics.newControls} revealed, ${trace.edges.length} edge(s)) · heading "${meta?.heading ?? ''}" · submit "${meta?.submitName ?? ''}"` +
+        (trace.aborted ? ` · ABORTED: ${trace.aborted}` : ''),
     );
 
-    const draft = {
+    // G4: deterministic rule inference (reveal/hide/constrain/order) from the
+    // exploration edges — zero LLM, pure data transformation.
+    const ruleModel = inferRules({ edges: trace.edges }, `${portalId}/${formId}`);
+
+    // G5: fold the merged control set + rules into the Unified Form Model —
+    // the one evidence bundle everything downstream (binding, compiling)
+    // reads from. Pure/deterministic.
+    const ufmControls: UfmControlInput[] = trace.merged.map((c) => ({
+      locator: c.locator,
+      accessibleName: c.name,
+      widgetClass: c.widgetClass,
+      required: c.required,
+      options: c.options,
+      // Without this, every combobox-family control fails compilation with
+      // incomplete-widget-contract — classification already proves a verify
+      // contract exists (StrategyHint.verify), it just has to survive the trip
+      // through ControlObs instead of being silently dropped here.
+      verify: c.verify,
+    }));
+    const ufm = buildUFM({
       portalId,
-      entryUrl: '',
-      readySelector: meta?.heading ? `getByRole:heading[name="${meta.heading}"]` : 'h1',
-      steps,
-      submit: {
-        locator: { primary: meta?.submitName ? `getByRole:button[name="${meta.submitName}"]` : 'getByRole:button[name="Submit"]', fallbacks: [] },
-        idempotent: false,
-      },
-    };
-    const parsed = draftRecipeSchema.safeParse(draft);
-    if (!parsed.success) {
-      return { ok: false, error: `Assembled draft failed schema validation: ${parsed.error.issues.map((i) => i.message).join('; ')}`, coverage };
+      formId,
+      controls: ufmControls,
+      baseLocators: trace.base.map((c) => c.locator),
+      rules: ruleModel,
+    });
+
+    // NO-CSV path: nothing to bind columns against, so instead of asking the
+    // agent to map a record schema it doesn't have, ask the model to invent
+    // ONE realistic sample value per captured control (same backend endpoint
+    // and convention runner/src/lib/bind.ts's CDP-side synth path already
+    // uses: the column IS the control's own accessible name, so the
+    // "binding" is trivial — a control binds to itself). The operator reviews
+    // and edits these before any dry-run; they are never live-submitted.
+    if (recordSchema.length === 0) {
+      const synthControls = ufm.controls.map((c) => ({ id: c.id, accessibleName: c.accessibleName, widgetClass: c.widgetClass, options: c.options }));
+      const synthReply = (await postJson(`${BACKEND}/synth-values`, { controls: synthControls })) as {
+        ok: boolean;
+        values?: { controlId: string; column: string; value: string }[];
+        error?: string;
+      };
+      if (!synthReply.ok || !synthReply.values) {
+        return { ok: false, error: `synth-values failed: ${synthReply.error ?? 'no values returned'}` };
+      }
+      const synthBindings: Binding[] = synthReply.values.map((v) => ({ column: v.column, controlId: v.controlId }));
+      const finalized = await finalizeDraft(ufm, synthBindings, portalId, formId, meta);
+      if (!finalized.ok) return finalized;
+      return { ok: true, draft: finalized.draft, report: finalized.report, exploration: trace.metrics, synthValues: synthReply.values, noData: true };
     }
 
-    // Persist for review — the extension has no filesystem access, so this
-    // goes through the SAME backend route (portals/<portalId>/drafts/<formId>.json)
-    // learn2.ts's writeFileSync targets, just reached over HTTP.
-    await postJson(`${BACKEND}/design-time/draft/${portalId}/${formId}`, parsed.data);
+    // The ONE AI step: bind CSV/Excel columns to UFM control ids. The agent
+    // gets the FULL UFM (controls + presence + behavior + rules) — not just
+    // names — so it can reason about conditional fields, dependencies, and
+    // repeat-groups, not only match strings. It never sees raw DOM, never
+    // proposes a selector — every reference is a controlId already in the UFM.
+    const reply = (await postJson(`${BACKEND}/map-model`, {
+      schemaVersion: '1.0',
+      portalId,
+      formId,
+      formModel: ufm,
+      recordSchema,
+    })) as { ok: boolean; blocked?: boolean; notice?: string; proposal?: AgentBindingProposal; error?: string };
+    if (!reply.ok) {
+      return reply.blocked
+        ? { ok: false, blocked: true, error: `The learning agent declined to answer: ${reply.notice}` }
+        : { ok: false, error: `map-model failed: ${reply.error ?? 'no proposal returned'}` };
+    }
+    const proposal = reply.proposal!;
+    // UNSUPPORTED bindings carry no real control (nothing to bind) — excluded
+    // from the compiler's input, but never lost: they're already recorded in
+    // proposal.unresolved for the operator to see.
+    const bindings: Binding[] = proposal.fieldBindings.filter((b) => b.status !== 'UNSUPPORTED' && b.bindsTo).map((b) => ({ column: b.bindsTo!, controlId: b.controlId }));
 
-    return { ok: true, draft: parsed.data, coverage };
+    const finalized = await finalizeDraft(ufm, bindings, portalId, formId, meta);
+    if (!finalized.ok) return finalized;
+    return { ok: true, draft: finalized.draft, report: finalized.report, exploration: trace.metrics, unresolved: proposal.unresolved, warnings: proposal.warnings };
   } finally {
     runningTabs.delete(tabId);
   }

@@ -41,6 +41,9 @@ const els = {
   coverage: el<HTMLDivElement>('coverage'),
   coverageHead: el<HTMLDivElement>('coverage-head'),
   coverageBody: el<HTMLDivElement>('coverage-body'),
+  aiValues: el<HTMLDivElement>('ai-values'),
+  aiValuesList: el<HTMLDivElement>('ai-values-list'),
+  aiDryrunGo: el<HTMLButtonElement>('ai-dryrun-go'),
 };
 
 interface ResultView {
@@ -104,6 +107,13 @@ let activeTabId: number | null = null;
 let portal: Portal | null = null;
 let forms: RecipeSummary[] = [];
 let selected: RecipeSummary | null = null;
+
+// The just-learned, not-yet-ratified draft from a NO-CSV teach pass, kept
+// only in memory so "dry-run with these values" can fill it without needing
+// the backend's recipe store (a draft isn't ratified yet, so it isn't there).
+let lastDraft: unknown = null;
+let lastLearnPortalId = '';
+let lastLearnFormId = '';
 
 // Never leave the popup silently spinning — any failure in start() surfaces.
 void start().catch((error: unknown) => {
@@ -313,6 +323,12 @@ function parseSchema(raw: string): { field: string; type: string }[] {
     .map((field) => ({ field, type: 'string' }));
 }
 
+interface SynthValueView {
+  controlId: string;
+  column: string;
+  value: string;
+}
+
 els.learnGo.addEventListener('click', async () => {
   if (activeTabId === null) return;
   const portalId = els.learnPortal.value.trim();
@@ -323,19 +339,20 @@ els.learnGo.addEventListener('click', async () => {
     renderCoverage(null, 'Enter both a portalId and a formId first.');
     return;
   }
-  if (recordSchema.length === 0) {
-    renderCoverage(null, 'Enter at least one CSV column name to learn against.');
-    return;
-  }
+  // An empty schema is not an error — it means "no CSV yet", which the
+  // background takes as a signal to ask AI to invent sample values instead
+  // of proposing bindings against columns that don't exist.
 
   els.learnGo.disabled = true;
   els.learnGo.textContent = 'Teaching…';
+  hideAiValues();
 
-  // Capture + an LLM binding call — needs more headroom than a plain fill.
+  // Capture + an LLM call (binding, or value synthesis with no schema) — needs
+  // more headroom than a plain fill.
   const reply = (await send(
     { type: 'START_LEARN', tabId: activeTabId, portalId, formId, recordSchema },
     45000,
-  )) as { ok: boolean; coverage?: CoverageView; error?: string; alreadyRunning?: boolean };
+  )) as { ok: boolean; coverage?: CoverageView; draft?: unknown; synthValues?: SynthValueView[]; noData?: boolean; error?: string; alreadyRunning?: boolean };
 
   els.learnGo.disabled = false;
   els.learnGo.textContent = 'Teach this form';
@@ -344,7 +361,71 @@ els.learnGo.addEventListener('click', async () => {
     renderCoverage(reply.coverage ?? null, reply.error ?? (reply.alreadyRunning ? 'A run or learn pass is already in progress in this tab.' : 'Learning failed.'));
     return;
   }
+
+  if (reply.noData && reply.synthValues && reply.draft) {
+    els.coverage.classList.remove('show');
+    lastDraft = reply.draft;
+    lastLearnPortalId = portalId;
+    lastLearnFormId = formId;
+    renderAiValues(reply.synthValues);
+    return;
+  }
+
   renderCoverage(reply.coverage ?? null);
+});
+
+function renderAiValues(values: SynthValueView[]): void {
+  els.aiValues.classList.add('show');
+  els.aiValuesList.innerHTML = values
+    .map(
+      (v, i) => `
+      <div class="ai-value-row">
+        <label for="av-${i}" title="${escapeAttr(v.column)}">${escapeHtml(v.column)}</label>
+        <input type="text" id="av-${i}" data-control-id="${escapeAttr(v.controlId)}" data-column="${escapeAttr(v.column)}" value="${escapeAttr(v.value)}" />
+      </div>`,
+    )
+    .join('');
+}
+
+function hideAiValues(): void {
+  els.aiValues.classList.remove('show');
+  els.aiValuesList.innerHTML = '';
+  lastDraft = null;
+}
+
+function collectAiValues(): SynthValueView[] {
+  return Array.from(els.aiValuesList.querySelectorAll('input')).map((input) => ({
+    controlId: input.dataset['controlId'] ?? '',
+    column: input.dataset['column'] ?? '',
+    value: input.value,
+  }));
+}
+
+els.aiDryrunGo.addEventListener('click', async () => {
+  if (activeTabId === null || !lastDraft) return;
+  const values = collectAiValues();
+
+  els.aiDryrunGo.disabled = true;
+  els.aiDryrunGo.textContent = 'Running…';
+  hideResult();
+
+  const reply = (await send({
+    type: 'START_RUN_ADHOC',
+    tabId: activeTabId,
+    portalId: lastLearnPortalId,
+    formId: lastLearnFormId,
+    recipe: lastDraft,
+    values,
+  })) as { ok: boolean; result?: ResultView; error?: string };
+
+  els.aiDryrunGo.disabled = false;
+  els.aiDryrunGo.textContent = 'Dry-run with these values';
+
+  if (!reply.ok || !reply.result) {
+    renderResult({ phase: 'error', reason: reply.error ?? 'could not run' });
+    return;
+  }
+  renderResult(reply.result);
 });
 
 function renderCoverage(c: CoverageView | null, error?: string): void {

@@ -618,7 +618,7 @@ export function captureRawControls(): RawControl[] {
   // "Female" as two separate record columns instead of one "Gender" field).
   const radiosByName = new Map<string, HTMLInputElement[]>();
   for (const el of deepQuerySelectorAll(root, 'input[type="radio"]')) {
-    if (!visible(el) || claimed.has(el)) continue;
+    if (!visible(el) || claimed.has(el) || el.getAttribute('aria-hidden') === 'true') continue; // Radix-style hidden bubble input — see the standard-controls sweep's comment below
     const name = (el as HTMLInputElement).name;
     if (!name) continue; // no shared-name group mechanism at all
     radiosByName.set(name, [...(radiosByName.get(name) ?? []), el as HTMLInputElement]);
@@ -722,6 +722,19 @@ export function captureRawControls(): RawControl[] {
   const seen = new Set<Element>();
   for (const el of deepQuerySelectorAll(root, SELECTOR)) {
     if (seen.has(el) || claimed.has(el) || !visible(el)) continue;
+    // A Radix-style (and similar headless-UI-kit) checkbox/radio renders a
+    // real, VISIBLE styled control (already captured correctly, on its own,
+    // by this same sweep) PLUS a native "bubble" input kept only to sync
+    // hidden form state — explicitly marked aria-hidden="true" by the
+    // library itself. That bubble input still has a layout box (opacity:0 /
+    // translateX(-100%), not display:none), so visible()'s getClientRects()
+    // check alone lets it through; it has no real <label>, so it falls back
+    // to proximity/section fusion and comes out as garbage like "Phone
+    // Numbers Phone" — a phantom field whose getByLabel locator can never
+    // resolve to anything at fill time. aria-hidden is the library's own
+    // explicit signal that this element isn't meant to be operated on
+    // directly, so trust it the same way a screen reader would.
+    if (el.getAttribute('aria-hidden') === 'true') continue;
     const tag = el.tagName.toLowerCase();
     if (tag === 'input' && NON_FIELD_INPUT_TYPES.has((el.getAttribute('type') || '').toLowerCase())) continue;
     seen.add(el);

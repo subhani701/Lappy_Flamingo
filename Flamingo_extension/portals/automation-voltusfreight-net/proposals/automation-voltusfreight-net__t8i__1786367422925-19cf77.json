@@ -1,0 +1,178 @@
+{
+  "id": "automation-voltusfreight-net__t8i__1786367422925-19cf77",
+  "portalId": "automation-voltusfreight-net",
+  "formId": "t8i",
+  "formName": "Create Account Sub Group",
+  "status": "proposed",
+  "createdAt": "2026-08-10T13:10:22.925Z",
+  "draft": {
+    "portalId": "automation-voltusfreight-net",
+    "entryUrl": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5d4d5365-9b32-432d-b744-13f52a2c3e2a",
+    "readySelector": "getByRole:heading[name=\"Create Account Sub Group\"]",
+    "steps": [
+      {
+        "id": "account-group",
+        "bindsTo": "account-group",
+        "locator": {
+          "primary": "getByLabel:Account Group",
+          "fallbacks": [
+            "input[placeholder=\"Select account group\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sub-group-code",
+        "bindsTo": "sub-group-code",
+        "locator": {
+          "primary": "getByLabel:Sub Group Code",
+          "fallbacks": [
+            "input[placeholder=\"e.g., ASG-001\"]",
+            "input[name=\"accountSubGroupCode\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      },
+      {
+        "id": "sub-group-name",
+        "bindsTo": "sub-group-name",
+        "locator": {
+          "primary": "getByLabel:Sub Group Name",
+          "fallbacks": [
+            "input[placeholder=\"e.g., Bank Accounts\"]",
+            "input[name=\"accountSubGroupName\"]"
+          ]
+        },
+        "action": "fill",
+        "idempotent": true,
+        "required": true,
+        "inputTier": "native"
+      }
+    ],
+    "repeatGroups": [],
+    "submit": {
+      "locator": {
+        "primary": "getByRole:button[name=\"Create\"]",
+        "fallbacks": []
+      },
+      "idempotent": false
+    }
+  },
+  "model": {
+    "meta": {
+      "submitName": "Create",
+      "heading": "Create Account Sub Group",
+      "url": "https://automation.voltusfreight.net/SolutionAppsList/291f17e7-2a25-4fd0-81c5-838c8ff6951f/menu?type=Chart+Of+Accounts&data=Ak0GEUUWCAI8BBlISV9bTB0RHcWjDQYaHA9fRxQdFx9eGwQaSCEBxb5HHFwTSxsVUwJfxY1AGkZRSxhbSEoBTQpYRR_FkcWPAEcDQR9dxb3FuMSuxa0ExZbFg00JTUoYRMSxThEDRRzFn1cYxbZRXUsDVMS-RUIeEVxTEV1FT8SiFhZBxbjFsBzEq8W0V8WfRR1GxIJOE1xBG8WfUUBPxJcBRQbFh1pBxZPFlkEHxY1FxKwVXRvEklsfUVTEq1IcxZzEqMWExJkVAVPFi1TEt8SUWF3ElUvFhcekx6_ErBrFuQEAxZ8mCwoGKRFbDgnHoMW9WABEUk3Fl8ezEBnErwBRx5pWxrgbXwcYHg1VxInEoRhNCA&mid=72630ca8-dd40-4d27-af7a-b6e5017e430a&mfid=5d4d5365-9b32-432d-b744-13f52a2c3e2a"
+    },
+    "controls": [
+      {
+        "tag": "input",
+        "accessibleName": "Account Group",
+        "label": "Account Group",
+        "placeholder": "Select account group",
+        "readonly": true,
+        "section": "Create Account Sub Group",
+        "locator": "getByLabel:Account Group",
+        "locatorFallbacks": [
+          "input[placeholder=\"Select account group\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c1"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Sub Group Code",
+        "label": "Sub Group Code",
+        "placeholder": "e.g., ASG-001",
+        "section": "Create Account Sub Group",
+        "nameAttr": "accountSubGroupCode",
+        "locator": "getByLabel:Sub Group Code",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., ASG-001\"]",
+          "input[name=\"accountSubGroupCode\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c2"
+      },
+      {
+        "tag": "input",
+        "accessibleName": "Sub Group Name",
+        "label": "Sub Group Name",
+        "placeholder": "e.g., Bank Accounts",
+        "section": "Create Account Sub Group",
+        "nameAttr": "accountSubGroupName",
+        "locator": "getByLabel:Sub Group Name",
+        "locatorFallbacks": [
+          "input[placeholder=\"e.g., Bank Accounts\"]",
+          "input[name=\"accountSubGroupName\"]"
+        ],
+        "widgetClass": "text",
+        "strategy": {
+          "action": "fill",
+          "inputTier": "native",
+          "supported": true
+        },
+        "id": "c3"
+      }
+    ]
+  },
+  "coverage": {
+    "csvColumns": 3,
+    "reachableControls": 3,
+    "mappedColumns": 3,
+    "pending": [],
+    "unmatched": [],
+    "unmappedControls": [],
+    "locatorIssues": [],
+    "coveragePct": 1,
+    "threshold": 0.95,
+    "passed": true,
+    "problems": []
+  },
+  "rules": {
+    "schemaVersion": "1.0",
+    "trace": "automation-voltusfreight-net/t8i",
+    "rules": []
+  },
+  "dryRun": {
+    "held": 2,
+    "total": 3,
+    "steps": [
+      {
+        "id": "account-group",
+        "action": "fill",
+        "ok": false,
+        "note": "typed but read-back did not match"
+      },
+      {
+        "id": "sub-group-code",
+        "action": "fill",
+        "ok": true,
+        "value": "SUB-8842"
+      },
+      {
+        "id": "sub-group-name",
+        "action": "fill",
+        "ok": true,
+        "value": "North American Distribution"
+      }
+    ],
+    "source": "ai"
+  }
+}

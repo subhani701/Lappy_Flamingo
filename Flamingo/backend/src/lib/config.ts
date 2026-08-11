@@ -25,8 +25,34 @@ export const config = {
     apiKey: process.env['GEMINI_API_KEY'] ?? '',
     endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
   },
+
+  // VoltusWave Agent Studio — the deployed "portal-form-learning" skill's
+  // wire address, plus the `context` object every /run call must carry for
+  // metering attribution (see invoking_agents.md: account_id, workspace_id,
+  // control_unit_id, user_id, account_code, environment are ALL mandatory).
+  // This backend has no real multi-tenant concept (it's a single internal
+  // tool, not a multi-tenant SaaS surface), so these are fixed values
+  // representing "the Flamingo RPA tool" as one logical account/workspace —
+  // env-var sourced so they can be set correctly per deploy without a code
+  // change, not because they vary per request.
+  agentStudio: {
+    endpointUrl: process.env['AGENT_STUDIO_ENDPOINT_URL'] ?? '',
+    context: {
+      account_id: process.env['AGENT_STUDIO_ACCOUNT_ID'] ?? '',
+      workspace_id: process.env['AGENT_STUDIO_WORKSPACE_ID'] ?? '',
+      control_unit_id: process.env['AGENT_STUDIO_CONTROL_UNIT_ID'] ?? '',
+      user_id: process.env['AGENT_STUDIO_USER_ID'] ?? '',
+      account_code: process.env['AGENT_STUDIO_ACCOUNT_CODE'] ?? '',
+      environment: process.env['AGENT_STUDIO_ENVIRONMENT'] ?? 'development',
+      metering_source: 'flamingo_portal_form_learning',
+    },
+  },
 } as const;
 
 export function hasModelKey(): boolean {
   return config.model.apiKey.length > 0;
+}
+
+export function hasAgentStudioEndpoint(): boolean {
+  return config.agentStudio.endpointUrl.length > 0;
 }

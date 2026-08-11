@@ -1,9 +1,12 @@
 // G3 — pure parts: interaction enumeration, structural+behavioral impact, revert-target
-// bookkeeping, coverage metric.
+// bookkeeping, coverage metric. Moved here from runner/src/exploration/ alongside the
+// host-agnostic core these functions belong to — the runner's own
+// structural-explorer.ts is now just a thin Playwright ExplorationHost adapter over
+// this file, so this is where the actually-tested logic lives.
 import { describe, it, expect } from 'vitest';
 import { enumerateControlInteractions, computeImpact, toStructural, behavioralDiff, columnCovered, coverage, expandableEdges, isNavigationError, type ControlObs, type StructuralEdge } from './structural-explorer.js';
-import type { ClassifiedControl } from '../../../shared/model/form-model.js';
-import type { StateDelta, StructuralControl } from '../../../shared/model/form-state.js';
+import type { ClassifiedControl } from '../model/form-model.js';
+import type { StateDelta, StructuralControl } from '../model/form-state.js';
 
 const cc = (over: Partial<ClassifiedControl>): ClassifiedControl =>
   ({ tag: 'input', accessibleName: 'X', locator: 'getByLabel:X', widgetClass: 'text', strategy: { action: 'fill', inputTier: 'native', supported: true }, ...over } as ClassifiedControl);
@@ -116,6 +119,9 @@ describe('isNavigationError — distinguishes a real navigation from an ordinary
   });
   it('recognises a closed-target error', () => {
     expect(isNavigationError(new Error('Target closed'))).toBe(true);
+  });
+  it('recognises the extension-side equivalent (content script torn down by navigation)', () => {
+    expect(isNavigationError(new Error('Extension context invalidated.'))).toBe(true);
   });
   it('does not misclassify an ordinary click/timeout failure', () => {
     expect(isNavigationError(new Error('Timeout 1500ms exceeded while waiting for element'))).toBe(false);

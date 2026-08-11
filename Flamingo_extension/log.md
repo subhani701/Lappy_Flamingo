@@ -1,13 +1,30 @@
 # Session Log — SAP capture hardening + production-readiness pass
 
-Dated 2026-08-09. Covers one continuous working session on the Voltus
-Flamingo extension (MV3 Chrome extension + backend + shared + runner),
-triggered by the CEO's SAP GUI/Fiori/CALM directive. Organized by phase, in
-the order the work actually happened. Every item below was implemented,
-tested, and verified (`tsc --noEmit` clean + `vitest run` green) across every
-package it touched unless marked otherwise.
+Spans **2026-08-09 through 2026-08-11** on the Voltus Flamingo extension
+(MV3 Chrome extension + backend + shared + runner), triggered by the CEO's
+SAP GUI/Fiori/CALM directive. Organized by phase/date, in the order the
+work actually happened. Every item below was implemented, tested, and
+verified (`tsc --noEmit` clean + `vitest run` green) across every package it
+touched unless marked otherwise.
+
+## Timeline at a glance
+
+- **2026-08-09** — security fix (leaked credentials), table/grid capture
+  fix, SAP/Fiori/CALM research pass, SAPUI5-informed capture improvements,
+  reconnaissance tooling, `extract.ts` parity rewrite, accordion/disclosure
+  fix, cross-origin iframe investigation, two rejected third-party scripts,
+  safe field-validation probing (the no-submit alternative).
+- **2026-08-10** — live-trace debugging pass: Bug A (add-row falsely
+  flagged irreversible), Bug B (depth ceiling too shallow), Bug C (duplicate-
+  locator field loss from a compound dedup key — the big one), Bug D (stale
+  cross-form AI-prompt leak), Bug E (add-row buttons re-clicked across
+  sibling branches).
+- **2026-08-11** — Bug F (a UI library's hidden "bubble" checkbox/radio
+  input captured as a phantom field).
 
 ---
+
+# 2026-08-09
 
 ## Phase 0 — Security: credential redaction
 
@@ -309,6 +326,10 @@ submit/click ever fires.
 
 ---
 
+---
+
+# 2026-08-10
+
 ## Live-trace debugging pass — 4 real bugs found and fixed
 
 The user pasted two real backend `/trace` dumps from actual learn runs (a
@@ -409,13 +430,60 @@ needs a reload of the unpacked extension in Chrome to take effect.
 
 ---
 
-## Verification status (as of end of session)
+# 2026-08-11
+
+## Re-tested live again — Bug E confirmed fixed, one more real bug found (Bug F)
+
+A fresh trace on the same Create Contact form showed each of
+`add-email`, `add-phone`, `add-social`, `IN+91` firing exactly once (what
+the operator had reported as "clicking 3+ times" was 3 *different* add
+buttons, one click each — correct behavior, not a bug). Coverage held at
+100%.
+
+But the dry-run's 6 misses included 4 nonsense field names: `"Professional
+Information Professional"`, `"Professional Information Information"`,
+`"Phone Numbers Phone"`, `"Phone Numbers Numbers"` — a section heading
+fused with fragments, matching no real field on the page.
+
+**Bug F — a hidden library-internal "bubble" input was captured as a real
+field.** `visible()` is defined as `el.getClientRects().length > 0` — a
+layout-box check, not an actual-visibility check. Radix-style (and similar
+headless-UI-kit) checkboxes/radios render a real, visible, styled control
+(already captured correctly on its own) *plus* a native `<input
+type="checkbox">`/`<input type="radio">` kept only to sync hidden native
+form state — invisible via `opacity:0`/transform, not `display:none`, so it
+still has a layout box and slid straight through `visible()`. The library
+itself marks it `aria-hidden="true"` (Radix's own documented pattern). With
+no real `<label>`, capture fell back to proximity/section-fusion naming and
+produced a phantom field whose `getByLabel` locator could never resolve to
+anything — hence "field not found" at dry-run, and a garbage name in the
+proposal.
+
+**Fix:** both the standard-controls sweep AND the native radio-group
+clustering pass now skip any element with `aria-hidden="true"` — in BOTH
+`extension/src/learn/capture.ts` and its Playwright-side twin
+`runner/src/extract.ts` (found and fixed in both, matching the project's
+established two-pipeline parity discipline). `aria-hidden` is the library's
+own explicit signal that an element isn't meant to be operated on directly,
+so this is standards-respecting, not a heuristic guess.
+
+4 new regression tests added (2 per package): a real styled checkbox next
+to an aria-hidden bubble sibling (the real one is captured, the bubble is
+not), and an aria-hidden radio pair (excluded before it can even be
+clustered into a phantom button-group).
+
+Verification: `npx tsc --noEmit` clean in both packages, extension suite
+**345/345**, runner suite **264/264**. Bundles rebuilt.
+
+---
+
+## Verification status (as of 2026-08-11, end of latest work)
 
 | Package | tsc --noEmit | vitest | Notes |
 |---|---|---|---|
-| extension | clean | 342 passed | all 6 bundles build; +2 tests from the live-trace debugging pass |
+| extension | clean | 345 passed | all 6 bundles build; +3 tests since 08-09 (Bug A, Bug C, Bug F ×2) |
 | shared | clean | 78 passed | |
-| runner | clean | 262 passed | includes new jsdom-based extract.test.ts |
+| runner | clean | 264 passed | includes jsdom-based extract.test.ts; +2 tests for Bug F |
 | backend | clean | 24 passed | |
 
 ---

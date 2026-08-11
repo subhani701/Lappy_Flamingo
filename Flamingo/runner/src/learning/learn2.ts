@@ -20,10 +20,13 @@ import { extractRawControls, extractFormMeta, discoverFrameFields } from '../cap
 import { exploreForm } from '../exploration/explore.js';
 import { probeWidgetContract } from '../exploration/probe-widget.js';
 import { classifyAll, assignIds } from '../../../shared/model/form-model.js';
-import { assembleSteps, computeCoverage, type MappingResult } from '../../../shared/exploration/coverage.js';
+import type { AgentBindingProposal } from '../../../shared/agent/learning-agent-contract.js';
 import { portalPaths, resolveCsv } from '../lib/portal-paths.js';
 import { acquireLearnLock } from '../lib/learn-lock.js';
 import { draftRecipeSchema } from '../../../shared/recipe/recipe.js';
+import { inferRules } from '../../../shared/exploration/rule-inference.js';
+import { buildUFM, type UfmControlInput } from '../../../shared/model/unified-form-model.js';
+import { compileRecipe, type Binding, type CompileReport, type CompileError } from '../../../shared/recipe/compiler.js';
 
 const CDP_URL = 'http://localhost:9222';
 const BACKEND = process.env['BACKEND'] ?? 'http://localhost:4100';
@@ -81,19 +84,63 @@ async function main(): Promise<void> {
     for (const f of frameFields) console.log(`   · ${f.frameUrl}: ${f.fieldCount} field(s), e.g. ${f.sampleNames.slice(0, 3).join(', ')}`);
   }
 
-  // 2. LLM binding (the ONLY AI step): column → controlId.
+  // 2. LLM binding (the ONLY AI step): column → controlId. Binds against the
+  // UFM's own control ids (its locator string, see unified-form-model.ts's
+  // mergeObservations), not the pre-UFM assignIds() sequence — so `bindControls`
+  // must be built from `ufm.controls`, after G5, not from `controls` directly.
+
+  // G4 — rule inference from structural exploration edges. exploreForm (F3, the
+  // explorer this pipeline uses) doesn't produce G3-shaped StructuralEdge[], so
+  // this is a degenerate/empty rule model: every control lands as presence:'always'.
+  // Conditional-field/dependency detection for this pipeline is exactly the gap
+  // the extension-native G3 port (background.ts's startLearn) now closes — this
+  // CDP pipeline is intentionally not being extended to match it here.
+  const ruleModel = inferRules({ edges: [] }, `${portalArg}/${formArg}`);
+
+  // G5 — fold the classified controls into the Unified Form Model, carrying
+  // through everything F6 will still attach below (widgetContract survives
+  // because it's mutated on the SAME `controls` array these UfmControlInputs
+  // are read from, before this point in a single-state pipeline — but F6 runs
+  // AFTER binding here, so contracts are attached post-hoc, see below).
+  const toUfmInput = (): UfmControlInput[] =>
+    controls.map((c) => ({
+      locator: c.locator,
+      locatorFallbacks: c.locatorFallbacks,
+      accessibleName: c.accessibleName,
+      widgetClass: c.widgetClass,
+      required: c.required,
+      disabled: c.disabled,
+      options: c.options,
+      widgetContract: c.widgetContract,
+      verify: c.strategy.verify,
+      group: c.group,
+    }));
+  let ufm = buildUFM({ portalId: portalArg, formId: formArg, controls: toUfmInput(), baseLocators: controls.map((c) => c.locator), rules: ruleModel });
+
   console.log('Asking the backend to bind columns to controls (the model) ...');
-  const reply = (await postJson(`${BACKEND}/map-model`, { controls, recordSchema: schema })) as { ok: boolean; mapping?: MappingResult; error?: string };
-  if (!reply.ok || !reply.mapping) throw new Error(`map-model failed: ${reply.error ?? 'no mapping returned'}`);
-  const mapping = reply.mapping;
+  const reply = (await postJson(`${BACKEND}/map-model`, {
+    schemaVersion: '1.0',
+    portalId: portalArg,
+    formId: formArg,
+    formModel: ufm,
+    recordSchema: schema,
+  })) as { ok: boolean; blocked?: boolean; notice?: string; proposal?: AgentBindingProposal; error?: string };
+  if (!reply.ok) throw new Error(reply.blocked ? `map-model: agent declined — ${reply.notice}` : `map-model failed: ${reply.error ?? 'no proposal returned'}`);
+  const proposal = reply.proposal!;
+  const bindings: Binding[] = proposal.fieldBindings.filter((b) => b.status !== 'UNSUPPORTED' && b.bindsTo).map((b) => ({ column: b.bindsTo!, controlId: b.controlId }));
 
   // 2b. F6 — Widget Contract Learning. For each bound combobox, probe the live
   // widget with its record value to LEARN how its options render + commit, and
-  // record the contract on the control. Runtime then follows the contract instead
-  // of guessing (no per-portal runtime patches). PROBE=0 skips it.
+  // record the contract back onto `controls` — then REBUILD the UFM so the
+  // compiler sees the learned contract (UfmControl is immutable once built).
+  // PROBE=0 skips it.
   if (process.env['PROBE'] !== '0') {
-    const byId = new Map(controls.map((c) => [c.id, c]));
-    const combos = mapping.mappings.filter((m) => byId.get(m.controlId)?.strategy.action === 'combobox');
+    const byLocator = new Map(controls.map((c) => [c.locator, c]));
+    const byId = new Map(ufm.controls.map((c) => [c.id, c]));
+    const combos = bindings.filter((b) => {
+      const spec = byId.get(b.controlId);
+      return spec && ['aria-combobox', 'async-search-select', 'creatable-select'].includes(spec.widgetClass);
+    });
     if (combos.length > 0) {
       console.log(`Probing ${combos.length} combobox widget(s) to learn interaction contracts (F6) ...`);
       // The probe locates controls via the monitor's proximity resolver (same as the
@@ -102,9 +149,11 @@ async function main(): Promise<void> {
       await page.evaluate('globalThis.__name = globalThis.__name || function (f) { return f; };');
     }
     const dom = monitorDomBridge(page);
-    for (const m of combos) {
-      const c = byId.get(m.controlId)!;
-      const value = String((record as Record<string, unknown>)[m.column] ?? '');
+    for (const b of combos) {
+      const spec = byId.get(b.controlId)!;
+      const c = byLocator.get(spec.locator);
+      if (!c) continue;
+      const value = String((record as Record<string, unknown>)[b.column] ?? '');
       const contract = await probeWidgetContract(page, dom, c.locator, value);
       if (contract) {
         c.widgetContract = contract;
@@ -113,21 +162,26 @@ async function main(): Promise<void> {
         console.log(`   · ${c.accessibleName}: no contract learned (runtime will use heuristics)`);
       }
     }
+    if (combos.length > 0) {
+      ufm = buildUFM({ portalId: portalArg, formId: formArg, controls: toUfmInput(), baseLocators: controls.map((c) => c.locator), rules: ruleModel });
+    }
   }
 
-  // 3. Deterministic assembly + coverage gate.
-  const { steps, pending } = assembleSteps(mapping.mappings, controls);
-  const coverage = computeCoverage(columns, controls, mapping, steps, pending);
+  // 3. G6 — the deterministic, fail-loud recipe compiler. successCheck is
+  // deliberately omitted (a ratification-time decision) — no-submit-target/
+  // no-success-check are therefore expected at draft stage and filtered out;
+  // every other error code is a real compile failure.
+  const readySelector = meta.heading ? `getByRole:heading[name="${meta.heading}"]` : 'h1';
+  const submitLocator = meta.submitName ? `getByRole:button[name="${meta.submitName}"]` : 'getByRole:button[name="Submit"]';
+  const compiled = compileRecipe(ufm, bindings, { readySelector, submitLocator });
+  const stepErrors = compiled.errors.filter((e) => e.code !== 'no-submit-target' && e.code !== 'no-success-check');
 
   const draft = {
     portalId: portalArg,
     entryUrl: '',
-    readySelector: meta.heading ? `getByRole:heading[name="${meta.heading}"]` : 'h1',
-    steps,
-    submit: {
-      locator: { primary: meta.submitName ? `getByRole:button[name="${meta.submitName}"]` : 'getByRole:button[name="Submit"]', fallbacks: [] },
-      idempotent: false,
-    },
+    readySelector,
+    steps: compiled.steps,
+    submit: { locator: { primary: submitLocator, fallbacks: [] }, idempotent: false },
   };
   const parsed = draftRecipeSchema.safeParse(draft);
   if (!parsed.success) {
@@ -135,48 +189,48 @@ async function main(): Promise<void> {
     for (const i of parsed.error.issues) console.error(`  - ${i.path.join('.') || '<root>'}: ${i.message}`);
   }
 
-  printCoverage(coverage);
+  printCompileReport(columns, proposal, compiled.report, stepErrors);
 
   // 4. Save draft + the structured model (provenance / re-mapping without re-capture).
   const modelPath = path.join(path.dirname(paths.fixture), `${formArg}.model.json`);
   mkdirSync(path.dirname(paths.draft), { recursive: true });
   mkdirSync(path.dirname(paths.fixture), { recursive: true });
   writeFileSync(paths.draft, JSON.stringify(draft, null, 2), 'utf8');
-  writeFileSync(modelPath, JSON.stringify({ meta, controls, frameFields }, null, 2), 'utf8');
+  writeFileSync(modelPath, JSON.stringify({ meta, controls, frameFields, ufm }, null, 2), 'utf8');
   console.log(`\nDraft saved → ${paths.draft}`);
   console.log(`Model saved → ${modelPath}`);
-  console.log(coverage.passed ? '\n✓ Coverage gate PASSED — ready to dry-run.' : '\n✗ Coverage gate FAILED — review unmatched below before dry-run (P2 exploration will reveal conditional controls).');
+  console.log(
+    stepErrors.length === 0 && parsed.success
+      ? '\n✓ Compile PASSED — ready to dry-run.'
+      : '\n✗ Compile FAILED — review the errors above before dry-run.',
+  );
   process.exit(0);
 }
 
-function printCoverage(c: ReturnType<typeof computeCoverage>): void {
-  console.log('\nCoverage report');
+function printCompileReport(columns: string[], proposal: AgentBindingProposal, report: CompileReport, errors: CompileError[]): void {
+  console.log('\nCompile report');
   console.log('─'.repeat(72));
-  console.log(`  CSV columns          : ${c.csvColumns}`);
-  console.log(`  Reachable controls   : ${c.reachableControls}`);
-  console.log(`  Mapped → steps       : ${c.mappedColumns}`);
-  console.log(`  Pending (widget TBD) : ${c.pending.length}`);
-  console.log(`  Unmatched            : ${c.unmatched.length}`);
-  console.log(`  Coverage             : ${(c.coveragePct * 100).toFixed(1)}%  (threshold ${(c.threshold * 100).toFixed(0)}%)  → ${c.passed ? 'PASS' : 'FAIL'}`);
-  if (c.pending.length) {
-    console.log('\n  Pending (mapped to a control we cannot yet drive):');
-    for (const p of c.pending) console.log(`    · ${p.column} → [${p.controlId}] ${p.widgetClass} (${p.reason})`);
+  console.log(`  CSV columns          : ${columns.length}`);
+  console.log(`  Bound controls       : ${report.boundControls}`);
+  console.log(`  Field steps          : ${report.fieldSteps}`);
+  console.log(`  Activation steps     : ${report.activationSteps}`);
+  console.log(`  Unresolved           : ${proposal.unresolved.length}`);
+  console.log(`  Dropped dead nodes   : ${report.droppedDeadNodes.length}  (captured but never bound or used as a trigger)`);
+  if (proposal.unresolved.length) {
+    console.log('\n  Unresolved (no control bound for this column/control):');
+    for (const u of proposal.unresolved) console.log(`    · ${u.column ?? u.controlId ?? '?'} — ${u.reason}`);
   }
-  if (c.unmatched.length) {
-    console.log('\n  Unmatched (no control for this column in the captured state):');
-    for (const u of c.unmatched) console.log(`    · ${u.column} — ${u.reason}`);
+  if (proposal.warnings.length) {
+    console.log('\n  Agent warnings:');
+    for (const w of proposal.warnings) console.log(`    · ${w}`);
   }
-  if (c.locatorIssues.length) {
-    console.log('\n  ⚠ LOCATOR ISSUES (mapped but NOT reliably buildable — F2 gate):');
-    for (const li of c.locatorIssues) console.log(`    · ${li.column} [${li.stepId}] — ${li.reason}: "${li.primary}"`);
+  if (errors.length) {
+    console.log('\n  ⚠ COMPILE ERRORS (must never silently pass):');
+    for (const e of errors) console.log(`    · [${e.code}] ${e.message}${e.column ? ` (column: ${e.column})` : ''}`);
   }
-  if (c.unmappedControls.length) {
-    console.log('\n  Controls with no column (informational):');
-    console.log('    ' + c.unmappedControls.map((u) => `${u.name}[${u.widgetClass}]`).join(', '));
-  }
-  if (c.problems.length) {
-    console.log('\n  ⚠ SILENT DROPS (must never happen):');
-    for (const p of c.problems) console.log(`    · ${p}`);
+  if (report.ordering.length) {
+    console.log('\n  Fill ordering constraints:');
+    for (const o of report.ordering) console.log(`    · ${o.before} → ${o.after}  (${o.reason})`);
   }
   console.log('─'.repeat(72));
 }
